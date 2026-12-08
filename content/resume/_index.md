@@ -32,8 +32,7 @@ title = "Resume"
                         href="https://deniskyashif.com">deniskyashif.com</a></span>
             </div>
         </div>
-        <img class="photo"
-            src="https://media.licdn.com/dms/image/v2/D4D03AQGYy-2-sEOkaQ/profile-displayphoto-crop_800_800/B4DZvxZj9XG8AI-/0/1769281569324?e=1782950400&v=beta&t=6zpsQKhnBYGMobN8ZyEeugsNPSXqJNgSy5kqu1pfBME"
+        <img class="photo" src="/images/me-avatar3.jpeg"
             alt="Denis Kyashif" />
     </header>
     <section>
