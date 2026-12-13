@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" font-family="Arial,sans-serif" font-size="18" fill="#303945" text-anchor="middle">
+  <defs><marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker></defs>
+  <rect width="760" height="340" fill="white"/>
+  <path stroke="#b9c3ce" d="M15 164H745"/>
+  <g font-weight="bold"><text x="380" y="28">Choreography</text><text x="380" y="194">Orchestration</text></g>
+  <g fill="#f2f5f7" stroke="#384251" stroke-width="2">
+    <rect x="20" y="72" width="170" height="52" rx="8"/><rect x="554" y="44" width="186" height="44" rx="8"/><rect x="554" y="108" width="186" height="44" rx="8"/>
+    <rect x="20" y="238" width="138" height="60" rx="8"/><rect x="289" y="226" width="182" height="84" rx="8"/><rect x="602" y="238" width="138" height="60" rx="8"/>
+  </g>
+  <g stroke="#374151" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M190 98H462V66H554"/><path d="M462 98V130H554"/><path d="M289 252H158"/><path d="M158 286H289"/><path d="M471 268H602"/></g>
+  <text x="105" y="104">Fulfillment</text><text x="327" y="87">OrderDispatched</text><text x="647" y="72">Ordering</text><text x="647" y="136">Notifications</text>
+  <text x="89" y="274">Inventory</text><text x="380" y="261" font-weight="bold">Fulfillment</text><text x="380" y="285">Process manager</text><text x="671" y="274">Warehouse</text>
+  <g font-size="15"><text x="223" y="241">1. Confirm hold</text><text x="223" y="309">2. Confirmed</text><text x="536" y="240">3. Prepare</text><text x="536" y="258">shipment</text></g>
+</svg>

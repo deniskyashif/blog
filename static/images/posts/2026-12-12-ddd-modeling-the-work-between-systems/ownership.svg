@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" font-family="Arial,sans-serif" font-size="18" fill="#303945" text-anchor="middle">
+  <rect width="760" height="316" fill="white"/>
+  <path d="M350 10V306" stroke="#bdc4cb"/>
+  <g fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4">
+    <rect x="34" y="30" width="282" height="115" rx="9"/><rect x="68" y="227" width="214" height="62" rx="9"/>
+    <rect x="410" y="30" width="290" height="115" rx="9"/><rect x="369" y="206" width="153" height="92" rx="9"/><rect x="543" y="206" width="204" height="92" rx="9"/>
+  </g>
+  <path fill="none" stroke="#374151" stroke-width="2" d="M175 145V227M446 206V176H645V206M555 145V176"/>
+  <g font-weight="bold"><text x="175" y="69">Fulfillment</text><text x="175" y="265">Inventory</text><text x="555" y="69">Delivery Resolution</text><text x="446" y="243">Ordering</text><text x="645" y="243">Fulfillment</text></g>
+  <text x="175" y="111">Warehouse change</text><text x="555" y="111">Customer resolution</text><text x="446" y="275">Replace item</text><text x="645" y="275">Warehouse change</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 345">
+  <rect width="760" height="345" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.4" d="M28 282l675 -3M114 313l244 1m94 -18h210M48 302h66m38 19h66"/>
+    <!-- Moving box and cactus -->
+    <path d="M535 205l104 -10 49 18 -5 74 -106 9 -43 -18Z M535 205l43 17 110 -9M578 222l-1 74"/>
+    <path d="M535 205l-25 13 43 19 25 -15 18 17 110 -10 -18 -16"/>
+    <path d="M610 275v-20m-6 6 6 -6 6 6m18 11v-19m-6 6 6 -6 6 6m-41 24 46 -4"/>
+    <path fill="#191919" d="M466 255q-28 1 -24 -27q8 -7 8 7q0 9 15 9v-36q7 -14 14 0v20q11 0 10 -13q9 -12 10 4q0 20 -20 20v26h-13Z"/>
+    <path d="M450 261h44l-7 33h-31ZM447 260h50v8h-50Z"/>
+    <!-- Chair -->
+    <path d="M181 212l-27 -89q-3 -12 11 -14l21 -2 30 103m-13 21 -13 77m74 -77 13 74M179 217h106v14H179Z"/>
+    <path fill="#191919" d="M207 187q-15 31 13 31l73 -2 47 76 18 -6 -31 -87q-4 -14 -34 -12Zm57 34 22 67 -16 6 -40 -73Z"/>
+    <path d="M270 291l17 -6q32 12 24 19l-38 1Zm68 -1 19 -6q34 8 28 17l-41 2Z"/>
+    <path d="M227 96q-38 13 -28 54l4 43 79 -3 -14 -74 -24 -17Z"/>
+    <path stroke-width="5" d="M207 114l58 4m-65 13 69 4m-69 14 72 3m-71 15 75 2m-73 15h75"/>
+    <!-- Emma -->
+    <g transform="translate(185 16)">
+      <path fill="#191919" d="M6 83Q3 7 51 8Q94 5 94 79L76 84 63 55 52 90Z"/>
+      <path d="M42 81l3 -16Q29 57 38 43Q59 40 70 24L84 42 83 54 91 61 82 63Q80 79 61 76l1 11q-13 10 -20 -6Z"/>
+      <g fill="none"><circle cx="63" cy="49" r="12"/><circle cx="88" cy="47" r="10"/><path d="M40 46l11 2m24 -1h3M67 49v2m23 -5v2M68 69q4 -4 8 -2"/></g>
+    </g>
+    <path fill="#191919" stroke="white" stroke-width="2" d="M201 60l17 -4 12 46 -17 4Z"/>
+    <path d="M204 91q-14 -22 2 -20l10 15q5 -11 8 2l-3 15 -9 45q-12 29 -26 7Z"/>
+    <path d="M272 128l24 32 34 12 -6 13 -43 -11 -13 -13"/>
+    <path d="M255 180h80l16 -59 61 1 -18 68H267Z"/><path fill="#191919" d="M335 180l16 -59 61 1 -18 68h-63Z"/><circle cx="372" cy="155" r="5" stroke="white"/>
+    <path fill="none" d="M303 50q-3 -20 12 -17q17 5 1 19l-2 8m-1 10v1"/>
+  </g>
+</svg>

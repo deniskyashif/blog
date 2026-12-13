@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" font-family="Arial,sans-serif" font-size="18" fill="#303945" text-anchor="middle">
+  <rect width="760" height="200" fill="white"/>
+  <g font-weight="bold"><text x="100" y="30">More prescribed</text><text x="645" y="30">More discretionary</text></g>
+  <path stroke="#303945" stroke-width="2" d="M24 53H736l-12 -6v12l12 -6M100 47v12M380 47v12M645 47v12"/>
+  <text x="100" y="84">Release a hold</text><text x="380" y="84">Reroute an order</text><text x="645" y="84">Resolve a complaint</text>
+  <rect x="22" y="103" width="478" height="37" rx="18" fill="#dbe6ef"/><rect x="260" y="148" width="478" height="37" rx="18" fill="#d8ede6"/>
+  <text x="261" y="128">Process modeling (BPMN)</text><text x="499" y="173">Case modeling (CMMN)</text>
+</svg>
