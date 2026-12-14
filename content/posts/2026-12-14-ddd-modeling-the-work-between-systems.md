@@ -377,7 +377,7 @@ The goodwill award is different *if* it's an independent gesture at the represen
 
 For each obligation we need to know who's responsible and where we record the outstanding work. For Emma's callback we already have an answer: Customer Support and the case record. Where do we put the code that coordinates a warehouse change?
 
-### Who owns the model?
+### Which owns the business decisions?
 
 In our example the people in Fulfillment define a shipping offer, decide how to compare alternatives and set the allowance. We can implement `WarehouseChange` as a process manager in Fulfillment's application layer, persist its state alongside Fulfillment's outbox and let the domain model determine whether an offer requires approval.
 
