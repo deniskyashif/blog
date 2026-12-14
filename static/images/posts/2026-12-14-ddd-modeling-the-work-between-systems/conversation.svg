@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 345">
+  <rect width="760" height="345" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Developer and notebook -->
+    <path fill="#191919" d="M29 306l8 -91 89 9 18 82Z"/>
+    <path d="M26 243Q23 134 82 119l34 7q40 21 42 111Z"/>
+    <path d="M80 104l-5 19q4 18 39 26l-3 -35Z"/>
+    <g transform="rotate(15 111 87)">
+      <path d="M77 82Q72 35 122 44q37 2 33 49l10 12 -13 2q-5 34 -43 23L88 116Z"/>
+      <path fill="#191919" d="M78 112Q49 79 65 55l-12 -3 21 -8q12 -22 44 -15l-4 -9q19 2 28 15 28 -3 19 19t-50 8l-11 30 -11 -2Z"/>
+      <path d="M98 98Q79 80 81 99q2 10 14 10"/>
+      <path fill="none" d="M95 90l18 2m22 0 8 -1m-28 -14 11 -5m18 2 10 3m-27 40q6 -5 12 -3"/>
+      <circle cx="124" cy="92" r="11"/><circle cx="153" cy="91" r="10"/>
+      <path d="M129 93v2m28 -3v2"/>
+    </g>
+    <path d="M53 168l8 50 61 -21 8 16 -69 33q-23 8 -25 -23l-3 -30"/>
+    <path d="M109 176l36 32 4 -5 -36 -31Z" fill="#191919"/>
+    <path d="M116 198l15 -11q11 -3 7 6 15 1 -9 20Z"/>
+    <path d="M126 230l30 -54 40 8 -24 56Z"/>
+    <path d="M156 183l4 -10m6 12 4 -10m6 12 4 -10m6 12 4 -10m-36 19 24 5m-29 4 19 4" stroke-width="2"/>
+    <path d="M175 220q-15 -17 -4 -15l10 7q20 3 -3 22l-10 -2Z"/>
+    <!-- Spreadsheet and chat -->
+    <path d="M543 266l-4 28 -40 9h145l-39 -9 -4 -28Z"/>
+    <rect x="422" y="115" width="298" height="158" rx="8"/>
+    <path d="M434 127h274v124H434Z"/><circle cx="571" cy="262" r="3"/>
+    <path stroke-width="1.4" d="M434 176h274m-274 31h274m-274 29h274M507 127v124m67 -124v124m47 -124v124"/>
+    <path fill="#191919" d="M434 127h274v22H434ZM507 176h67v31h-67Z"/>
+    <path d="M447 163h41m32 0h25m41 0 9 6 12 -13m-161 36h37m-36 29h41m32 0h32"/>
+    <path d="M601 163h95v75h-95Z"/>
+    <path d="M611 173h49v18h-32l-8 7v-7h-9Z"/>
+    <path fill="#191919" d="M640 203h46v17h-6v7l-10 -7h-30Z"/>
+    <path d="M624 182h2m8 0h2m8 0h2m9 30h18" stroke-width="2"/>
+    <!-- Support representative -->
+    <path d="M171 306l-10 -63q-2 -15 12 -15h46v78Z"/>
+    <g transform="translate(-136 -8)">
+      <path fill="#191919" d="M310 314l11 -76q6 -19 42 -25h34q37 6 39 25l14 76Z"/>
+      <path d="M363 191v22l-15 6 31 51 32 -51 -14 -6v-22Z"/>
+      <path fill="#191919" d="M334 198q-21 -34 4 -54 1 -23 34 -23 24 -20 43 8 31 -12 38 9 11 23 -22 25l-10 40Z"/>
+      <path d="M342 162q28 4 46 -22 6 24 29 23v14q16 -3 6 13l-8 3q-7 27 -35 29 -32 0 -38 -37Z"/>
+      <path fill="none" d="M357 170q6 -4 11 -2m27 -1 10 2m-39 8v3m35 -4v3m-19 -2 5 11 -6 2m-7 7q10 9 22 -3"/>
+      <path fill="none" d="M332 177q-3 -65 49 -64 48 1 49 65m-5 11q-1 22 -33 21"/>
+      <rect x="326" y="168" width="13" height="26" rx="5"/><rect x="423" y="168" width="13" height="26" rx="5"/><path d="M393 210h-6" stroke-width="6"/>
+    </g>
+    <path d="M289 224l63 28 100 -43 9 16 -103 56q-7 4 -16 0l-62 -28"/>
+    <path d="M452 209l9 -14q6 -6 6 5l26 -11q10 -2 6 6l-22 12q13 12 -16 18Z"/>
+    <path d="M192 240l-4 46q-1 18 18 18h106v-18l-93 -7 1 -34"/>
+    <path d="M312 286q14 -10 29 3 15 0 12 14h-41Z"/>
+    <path d="M354 303l12 -14h95l14 14ZM18 306h724m-540 14h331"/>
+    <!-- Conversation -->
+    <path d="M235 14H671q32 0 32 32v7q0 32 -32 32H348l-43 29 13 -29h-83q-32 0 -32 -32v-7q0 -32 32 -32Z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="22" text-anchor="middle" fill="#191919">
+    <text x="453" y="43">Then I copy the order number and</text>
+    <text x="453" y="69">the shipping quote into Excel…</text>
+    <text x="540" y="199" fill="white" font-weight="bold">€45</text>
+  </g>
+</svg>

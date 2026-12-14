@@ -37,7 +37,11 @@ Let's ask someone from Customer Support what happens when a reserved item turns 
 
 That sounds straightforward enough. We ask the representative to show us how she'd do it for Emma's order. She looks up the date we promised Emma, finds another warehouse with a desk in stock and checks when the next truck leaves. She can get the desk there on time, but it'll cost us an extra €45.
 
-She asks the warehouse to set the desk aside, copies the order number and shipping quote into an Excel spreadsheet and posts a link in a group chat. We ask what she's waiting for.
+She asks the warehouse to set the desk aside and shows us what she does next.
+
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/conversation.svg" alt="A developer takes notes as the support representative points to the €45 quote on her screen and says, ‘Then I copy the order number and the shipping quote into Excel…’" />
+
+She posts a link to the spreadsheet in a group chat. We ask what she's waiting for.
 
 > Anything over €20 needs an approval from a manager.
 
@@ -74,13 +78,17 @@ Before we retire the spreadsheet, we'd better understand who's going to take ove
 
 Whenever we see someone copying information between applications, it's worth asking what happens between reading it in one and entering it into the other. Sometimes the answer is *nothing*. We've found a missing integration.
 
-But suppose the date the representative reads is the warehouse's earliest dispatch date. The date she enters is the day we're promising delivery to the customer. How does she get from one to the other? Does the carrier deliver on Saturdays? Does it depend on the postcode?
+But suppose the representative reads Friday in the warehouse application and enters Monday in the customer support application. Why Monday?
 
-Suppose we'd been given a requirement to synchronize the two dates. We could have implemented it perfectly and started making promises to customers that we couldn't keep.
+Friday is the earliest the warehouse can dispatch the desk. The carrier takes one working day to deliver and doesn't deliver on weekends. Monday is the earliest delivery date we can promise the customer.
+
+Now suppose we'd been asked to keep the shipping dates in the two applications in sync. Had we simply copied the date from one to the other, we'd have promised the customer delivery on Friday, the very day the desk leaves the warehouse.
+
+What looked like a missing integration turned out to be a business rule.
 
 In Domain-Driven Design we develop a **ubiquitous language** with domain experts. The terms we use when we talk about the work should carry through to the model and the code.
 
-When the warehouse says it can *dispatch on Friday*, we'd like to see `dispatchOn(Friday)` in the code. When Customer Support says it can *promise delivery by Saturday*, we'd expect `promiseDeliveryBy(Saturday)`. Calling both dates `shippingDate` makes it harder to tell which one we mean and hides the rules that connect them.
+When the warehouse says it can *dispatch on Friday*, we'd like to see `dispatchOn(Friday)` in the code. When Customer Support says it can *promise delivery by Monday*, we'd expect `promiseDeliveryBy(Monday)`. Calling both dates `shippingDate` makes it harder to tell which one we mean and hides the rules that connect them.
 
 ## Are we automating the right thing?
 
@@ -160,7 +168,7 @@ Cutoff:        16:50
 Offer expires: 16:50
 ```
 
-How did we get there? The process manager picks the cheapest remaining quote that meets the delivery promise. Each request to hold stock gets a new attempt ID, so a reply from an earlier attempt doesn't get applied to the current one.
+How did we get there? The process manager picks the cheapest remaining quote that meets the delivery promise and asks Inventory to hold the desk.
 
 ```text
 on ReservedItemDamaged(orderId):
@@ -179,7 +187,13 @@ findAlternative():
         to Inventory
 ```
 
-Inventory echoes the process and attempt IDs in its reply. A stock hold is Inventory's agreement to set aside the desk until a given time. It returns the hold ID, which we'll use to confirm or release it, and the time it expires. Fulfillment combines that information with its quote: the shipping offer expires at the earlier of the hold expiry and the warehouse cutoff. If Inventory can't hold the desk, we try the next option.
+Fulfillment may be looking for alternative warehouses for hundreds of orders at the same time. When Inventory replies that it has set aside a desk, how do we know which warehouse change to resume?
+
+We include the `processId` in the request and Inventory returns it in the reply. This is known as **message correlation**. The process ID serves as our [Correlation Identifier](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html).
+
+But what if we've already given up on that warehouse and tried another one? Both attempts belong to the same process. That's why each request to hold stock gets a new `attemptId`. Inventory returns it too, so we can tell whether the reply belongs to the current attempt.
+
+A stock hold is Inventory's agreement to set aside the desk until a given time. Inventory returns the hold ID, which we'll use to confirm or release it, and the time it expires. Fulfillment combines that information with its quote: the shipping offer expires at the earlier of the hold expiry and the warehouse cutoff. If Inventory can't hold the desk, we try the next option.
 
 ```text
 on StockHeld(processId, attemptId, holdId, holdExpiresAt):
@@ -247,9 +261,9 @@ on ShipmentRejected(processId, attemptId, reason: cutoffPassed) for currentAttem
 
 The release operations close any outstanding approval request and wait for Inventory to acknowledge the release before we proceed. Once we've asked Inventory to confirm the hold, a delayed approval timer can no longer interrupt us. We wait for the outcome. Otherwise we might set aside a second desk while the first one is already on its way to the loading bay.
 
-The manager may respond half an hour later, long after the application has restarted. We persist the process state, including the current attempt, offer and any outstanding timers, so we can find it by `processId` and pick up where we left off.
+The manager may respond half an hour later. In the meantime, the application may have restarted. We persist the process state, including the current attempt, offer and any outstanding timers. When the decision arrives, we use the `processId` to retrieve the process and the `offerId` to check whether the decision concerns the current offer.
 
-Each time we handle a message, we can persist the process state and outgoing messages in one local transaction using the outbox. The next message might arrive on another machine half an hour later. There's no need to keep the original request open.
+Each time we handle a message, we can persist the process state and outgoing messages in one local transaction using the outbox. The next message might arrive on another machine. There's no need to keep the original request open.
 
 ### What happens to work we've already done?
 
