@@ -2,10 +2,7 @@
   <rect width="760" height="345" fill="white"/>
   <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <path stroke-width="1.4" d="M28 282l675 -3M114 313l244 1m94 -18h210M48 302h66m38 19h66"/>
-    <!-- Moving box and cactus -->
-    <path d="M535 205l104 -10 49 18 -5 74 -106 9 -43 -18Z M535 205l43 17 110 -9M578 222l-1 74"/>
-    <path d="M535 205l-25 13 43 19 25 -15 18 17 110 -10 -18 -16"/>
-    <path d="M610 275v-20m-6 6 6 -6 6 6m18 11v-19m-6 6 6 -6 6 6m-41 24 46 -4"/>
+    <!-- Cactus -->
     <path fill="#191919" d="M466 255q-28 1 -24 -27q8 -7 8 7q0 9 15 9v-36q7 -14 14 0v20q11 0 10 -13q9 -12 10 4q0 20 -20 20v26h-13Z"/>
     <path d="M450 261h44l-7 33h-31ZM447 260h50v8h-50Z"/>
     <!-- Chair -->
