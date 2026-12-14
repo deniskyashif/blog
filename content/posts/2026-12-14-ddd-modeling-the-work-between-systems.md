@@ -2,6 +2,8 @@
 title: "Modeling the Work Between Systems"
 date: 2026-12-14T08:00:00+03:00
 draft: false
+images:
+  - "/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/featured.png"
 summary: "What people do when our systems fall short, and what that tells us about our domain model."
 tags: ["domain-driven-design", "software-architecture", "business-processes", "enterprise-integration", "product-development"]
 ---

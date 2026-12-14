@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 800 420">
+  <rect width="800" height="420" fill="white"/>
+  <g stroke="#191919" stroke-width="3.5" fill="white" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M37 327H763m-447 13h166" stroke-width="2"/>
+    <!-- Order -->
+    <path d="M122 281l-5 37 -35 7h124l-36 -7 -5 -37Z"/>
+    <rect x="47" y="139" width="194" height="151" rx="9"/>
+    <path d="M58 151h172v112H58Z"/>
+    <path fill="#191919" d="M58 151h172v18H58Z"/>
+    <path stroke="white" stroke-dasharray="1 8" d="M68 160h22"/>
+    <circle cx="144" cy="276" r="3"/>
+    <path d="M73 199l26 -13 26 13v31l-26 14 -26 -14Zm0 0 26 14 26 -14m-26 14v31m-13 -51 26 13v10M144 194h69m-69 14h46m-46 14h61"/>
+    <path stroke="#dc601d" stroke-width="7" d="M145 240h30"/>
+    <!-- Mechanical processor and confirmation slip -->
+    <path fill="#191919" d="M321 301h29v24h-29Zm129 0h29v24h-29Z"/>
+    <rect x="301" y="143" width="198" height="170" rx="18"/>
+    <path stroke-width="8" d="M342 163h116"/>
+    <path d="M356 163V68l11 6 11 -6 11 6 11 -6 11 6 11 -6 11 6 11 -6v95Z"/>
+    <path fill="none" stroke="#dc601d" stroke-width="9" d="M379 117l15 15 27 -34"/>
+    <path d="M334 112l-15 -6m17 -12 -9 -11m139 29 15 -6m-17 -12 9 -11"/>
+    <rect x="317" y="184" width="166" height="111" rx="9"/>
+    <g transform="translate(374 239)" fill="#dc601d">
+      <path d="M-7 -43h14l2 11 8 3 9 -6 10 10 -7 9 4 9 10 1v13l-11 2 -3 8 6 9 -10 10 -9 -7 -8 4 -2 10h-13l-2 -11 -8 -3 -9 6 -10 -10 7 -9 -4 -9 -10 -1v-13l11 -2 3 -8 -6 -9 10 -10 9 7 8 -4Z"/>
+      <circle r="15" fill="white"/>
+    </g>
+    <path d="M435 215h29m-29 12h29m-29 12h29"/>
+    <circle cx="449" cy="267" r="9" fill="#191919"/>
+    <!-- Emma's desk -->
+    <path d="M560 216h194v15H560Zm10 15h14v95h-14Zm160 0h14v95h-14Z"/>
+    <path d="M580 207h109l-7 9h-96Z"/>
+    <path fill="#191919" d="M611 207l-16 -60h76l16 60Z"/>
+    <circle cx="641" cy="177" r="5" fill="white" stroke="none"/>
+    <path fill="#191919" d="M717 190v-16q-22 0 -19 -20 5 -8 8 0 0 11 11 11v-29q5 -11 11 0v17q10 0 10 -11 9 -8 9 5 0 15 -19 15v28Z"/>
+    <path d="M704 191h37l-5 25h-27Zm-2 -4h41v7h-41Z"/>
+    <path stroke="#dc601d" stroke-width="5" fill="none" d="M157 112Q223 42 300 119m-26 -4 26 4 -5 -25M500 119Q574 42 644 112m-26 -4 26 4 -5 -25"/>
+  </g>
+</svg>
