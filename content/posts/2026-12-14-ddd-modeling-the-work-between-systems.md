@@ -2,7 +2,7 @@
 title: "Modeling the Work Between Systems"
 date: 2026-12-14T08:00:00+03:00
 draft: false
-summary: "An exercise in domain discovery: what a spreadsheet, a shipping quote and a missing desk can teach us about the work between bounded contexts."
+summary: "What people do when our systems fall short, and what that tells us about our domain model."
 tags: ["domain-driven-design", "software-architecture", "business-processes", "enterprise-integration", "product-development"]
 ---
 
