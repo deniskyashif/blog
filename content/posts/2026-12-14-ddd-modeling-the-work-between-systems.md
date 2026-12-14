@@ -277,7 +277,9 @@ We can implement message-driven sagas using [NServiceBus](https://docs.particula
 
 ## Bringing the work to the people
 
-Suppose we've retired the spreadsheet. The manager now opens the Fulfillment application every few minutes to check for pending approvals. They do the same in Customer Support for exceptional refunds and in Sales for discounts.
+Suppose we've retired the spreadsheet. One down, 999 to go.
+
+The manager now opens the Fulfillment application every few minutes to check for pending approvals. They do the same in Customer Support for exceptional refunds and in Sales for discounts.
 
 Each application knows when it needs the manager's attention. Why is it the manager's job to keep asking? When Fulfillment requests approval, we can send an email or, with only ten minutes to act, a push notification to the manager's phone:
 
