@@ -352,7 +352,8 @@
 <p>A sequence of local transactions with compensating actions for failure paths is known as a <strong>saga</strong>. Here we have an orchestrated saga, implemented using a process manager. A saga can also be choreographed, and a process manager can coordinate work that requires no compensation at all.</p>
 <p>We can implement message-driven sagas using <a href="https://docs.particular.net/nservicebus/sagas/">NServiceBus</a> or <a href="https://masstransit.io/documentation/patterns/saga">MassTransit</a> in .NET and <a href="https://docs.axoniq.io/axon-framework-reference/4.12/sagas/">Axon Framework</a> in Java. Another option is to write a durable workflow using <a href="https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview">Azure Durable Functions</a>. The choice of what to compensate, when to give up looking for another warehouse and who should take over belongs to the business running the process.</p>
 <h2 id="bringing-the-work-to-the-people">Bringing the work to the people</h2>
-<p>Suppose we&rsquo;ve retired the spreadsheet. The manager now opens the Fulfillment application every few minutes to check for pending approvals. They do the same in Customer Support for exceptional refunds and in Sales for discounts.</p>
+<p>Suppose we&rsquo;ve retired the spreadsheet. One down, 999 to go.</p>
+<p>The manager now opens the Fulfillment application every few minutes to check for pending approvals. They do the same in Customer Support for exceptional refunds and in Sales for discounts.</p>
 <p>Each application knows when it needs the manager&rsquo;s attention. Why is it the manager&rsquo;s job to keep asking? When Fulfillment requests approval, we can send an email or, with only ten minutes to act, a push notification to the manager&rsquo;s phone:</p>
 <blockquote>
 <p><strong>Warehouse change · ORD-8472</strong></p>
@@ -519,7 +520,7 @@ Review request</p>
 
         <footer>
 	<span>
-		&copy;&nbsp;<time datetime="2026-12-14 14:09:04.835086 &#43;0200 EET m=&#43;0.260382585">2026</time>&nbsp;<a href="/about">Denis Kyashif</a>
+		&copy;&nbsp;<time datetime="2026-12-14 14:38:54.963478 &#43;0200 EET m=&#43;0.260486710">2026</time>&nbsp;<a href="/about">Denis Kyashif</a>
 	</span>
     <br/>
 </footer>
