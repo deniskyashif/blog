@@ -414,7 +414,7 @@ Review request</p>
 <p>If the conversation ended now, what would the business still owe the customer?</p>
 </blockquote>
 <p>For each obligation we need to know who&rsquo;s responsible and where we record the outstanding work. For Emma&rsquo;s callback we already have an answer: Customer Support and the case record. Where do we put the code that coordinates a warehouse change?</p>
-<h3 id="who-owns-the-model">Who owns the model?</h3>
+<h3 id="which-owns-the-business-decisions">Which owns the business decisions?</h3>
 <p>In our example the people in Fulfillment define a shipping offer, decide how to compare alternatives and set the allowance. We can implement <code>WarehouseChange</code> as a process manager in Fulfillment&rsquo;s application layer, persist its state alongside Fulfillment&rsquo;s outbox and let the domain model determine whether an offer requires approval.</p>
 <p>Now suppose we have a department that handles delivery exceptions across several fulfillment networks. Its staff negotiate substitutions, make commitments to customers and apply their own compensation policies. To them an <em>offer</em> might include a different product and a voucher. To Fulfillment it&rsquo;s a way to ship the same product from another warehouse.</p>
 <img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/ownership.svg" alt="A warehouse change belongs to Fulfillment. In a business with a separate Delivery Resolution context, that context coordinates customer offers and delegates shipping to Fulfillment." />
@@ -519,7 +519,7 @@ Review request</p>
 
         <footer>
 	<span>
-		&copy;&nbsp;<time datetime="2026-12-14 13:58:00.229356 &#43;0200 EET m=&#43;0.117357917">2026</time>&nbsp;<a href="/about">Denis Kyashif</a>
+		&copy;&nbsp;<time datetime="2026-12-14 14:09:04.835086 &#43;0200 EET m=&#43;0.260382585">2026</time>&nbsp;<a href="/about">Denis Kyashif</a>
 	</span>
     <br/>
 </footer>
