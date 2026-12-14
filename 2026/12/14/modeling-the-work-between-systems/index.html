@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+		
+		
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7Z9LV9QY4"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-X7Z9LV9QY4');
+        }
+      </script>
+		
+		<meta property="og:url" content="https://deniskyashif.com/2026/12/14/modeling-the-work-between-systems/">
+	<meta property="og:site_name" content="Denis Kyashif&#39;s Blog">
+	<meta property="og:title" content="Modeling the Work Between Systems">
+	<meta property="og:description" content="What people do when our systems fall short, and what that tells us about our domain model.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-14T08:00:00+03:00">
+		<meta property="article:modified_time" content="2026-12-14T08:00:00+03:00">
+		<meta property="article:tag" content="Domain-Driven-Design">
+		<meta property="article:tag" content="Software-Architecture">
+		<meta property="article:tag" content="Business-Processes">
+		<meta property="article:tag" content="Enterprise-Integration">
+		<meta property="article:tag" content="Product-Development">
+		<meta property="og:image" content="https://deniskyashif.com/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/featured.png">
+
+	
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>Modeling the Work Between Systems &middot; Denis Kyashif&#39;s Blog</title>
+
+		
+		<link rel="stylesheet" href="/css/style.css">
+		<link rel="stylesheet" href="/css/fonts.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre&#43;Baskerville:400,400i,700">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto&#43;Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="/assets/my.css">
+		
+		<link rel="icon" href="/favicon.ico"/>
+		<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+		
+		<link href="" rel="alternate" type="application/rss+xml" title="Denis Kyashif&#39;s Blog" />
+
+		
+		<script>document.documentElement.classList.add("light");</script>
+	</head>
+
+    <body>
+        <a href="https://github.com/deniskyashif/blog" class="github-corner" target="_blank" aria-label="View source on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" style="fill:#4a9ae1; color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+
+<nav class="nav">
+	<div class="nav-container">
+        <a href="/">
+			<h2 class="nav-title">Denis Kyashif&#39;s Blog</h2>
+		</a>
+		<ul>
+    <li><a href="/">Posts</a></li>
+    <li><a href="/talks">Talks</a></li>
+    <li><a href="/about">About</a></li>
+</ul>
+
+	</div>
+</nav>
+
+        
+
+<main>
+	
+
+
+        <div class="post">
+		<div class="post-info">
+    <time datetime="2026-12-14 08:00:00 &#43;0300 &#43;0300">December 14, 2026</time>
+
+    
+    <div class="tags">
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/domain-driven-design/" class="tag">domain-driven-design</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/software-architecture/" class="tag">software-architecture</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/business-processes/" class="tag">business-processes</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/enterprise-integration/" class="tag">enterprise-integration</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/product-development/" class="tag">product-development</a>
+        
+        
+    </div>
+</div>
+
+		<h1 class="post-title">Modeling the Work Between Systems</h1>
+<div class="post-line"></div>
+
+		
+
+<div class="series-disclaimer" role="note" aria-label="Series disclaimer">
+  <p>
+    This article is a part of an ongoing series on Domain-Driven Design.<br />You can check out the rest of the series <a href="/tags/domain-driven-design/">here</a>.
+  </p>
+</div>
+
+
+
+		<p>In <a href="/2026/07/25/modeling-facts-and-reactions-with-domain-events/">Modeling Facts and Reactions with Domain Events</a>, we saw how a model records a business fact and lets each interested party decide how to react. In <a href="/2026/08/29/crossing-boundaries-with-integration-events/">Crossing Boundaries with Integration Events</a>, we followed one such fact from Ordering to Fulfillment and looked at what it takes to deliver it reliably.</p>
+<p>In both articles we looked at the system <strong>from the inside out</strong>. We started with a domain model, explored how different parts of it interact and gradually expanded our view to include other bounded contexts.</p>
+<p>This time, let&rsquo;s work <strong>from the outside in</strong>. We&rsquo;ll use a single customer&rsquo;s order as an exercise in <strong>domain discovery</strong>. What is the business trying to accomplish? How do people and software work together to get there? How much of that work would we recognize in our domain model?</p>
+<p>Let&rsquo;s extend the example from the previous article a little. Ordering takes the customer&rsquo;s order and Fulfillment arranges for the goods to be shipped. Fulfillment asks Inventory to reserve the items and, once they&rsquo;re reserved, instructs the warehouse staff through their warehouse management system.</p>
+<img id="fig1" src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/dispatch.svg" alt="Ordering hands the order to Fulfillment, which reserves stock with Inventory, requests shipment and reports dispatch to Ordering." />
+<p class="text-center"><small>Figure 1: From taking an order to dispatching it.</small></p>
+<p>It&rsquo;s Tuesday. We&rsquo;ve promised to deliver an oak desk to Emma on Wednesday. She&rsquo;s just received a message saying there&rsquo;s a problem with her order and calls to find out what&rsquo;s happened. We can tell her that Fulfillment received the order, Inventory reserved a desk and the warehouse reported that the last one on the shelf was damaged.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/emma.svg" alt="Emma calls from her empty office with a laptop balanced on her knees." />
+<p>She has a reasonable follow-up question:</p>
+<blockquote>
+<p>So who&rsquo;s getting me another desk?</p>
+</blockquote>
+<p>We can account for every message we&rsquo;ve exchanged so far and still have trouble answering Emma&rsquo;s question. <strong>A business process exists whether we&rsquo;ve modeled it in software or not.</strong> If our systems don&rsquo;t coordinate the work, the people using them will often find a way to do it themselves.</p>
+<h2 id="how-does-the-business-actually-work">How does the business actually work?</h2>
+<p>Let&rsquo;s ask someone from Customer Support what happens when a reserved item turns out to be damaged.</p>
+<blockquote>
+<p>We find another warehouse that can ship it.</p>
+</blockquote>
+<p>That sounds straightforward enough. We ask the representative to show us how she&rsquo;d do it for Emma&rsquo;s order. She looks up the date we promised Emma, finds another warehouse with a desk in stock and checks when the next truck leaves. She can get the desk there on time, but it&rsquo;ll cost us an extra €45.</p>
+<p>She asks the warehouse to set the desk aside, copies the order number and shipping quote into an Excel spreadsheet and posts a link in a group chat. We ask what she&rsquo;s waiting for.</p>
+<blockquote>
+<p>Anything over €20 needs an approval from a manager.</p>
+</blockquote>
+<p>Why does she keep refreshing the warehouse application?</p>
+<blockquote>
+<p>They&rsquo;ll only hold it for 30 minutes. Sometimes I get the thumbs-up and the desk is already gone.</p>
+</blockquote>
+<p>And the spreadsheet? Couldn&rsquo;t she just post the quote in the chat?</p>
+<blockquote>
+<p>My shift ends in ten minutes. How would the next person know which orders we&rsquo;re still waiting on?</p>
+</blockquote>
+<p>Let&rsquo;s get the warehouse staff, representatives and managers together and walk through a few orders, including one where the approval came too late. In a large organization it&rsquo;s quite common for each department to know its part of a process without anyone having the complete picture. Some of the rules are in the training material. Others are part of the company&rsquo;s <em>tribal knowledge</em>.</p>
+<p>We can use <a href="https://www.eventstorming.com/">EventStorming</a> to put what happened on a timeline. Let&rsquo;s ask the manager to mark when they approved the expense and the representative to mark when she learned about it. We might find <em>Hold expired</em> right between the two.</p>
+<h2 id="when-people-become-the-integration-layer">When people become the integration layer</h2>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/integration.svg" alt="A support representative moves information between applications as the clock ticks." />
+<p>The spreadsheet and the chat are absent from the official description of Fulfillment. Remove either tomorrow and we&rsquo;d have trouble getting desks to customers. We&rsquo;ve discovered a <strong>shadow process</strong>.</p>
+<h3 id="the-spreadsheet-as-a-source-of-domain-knowledge">The spreadsheet as a source of domain knowledge</h3>
+<p>The good news is that the story behind a single row in the spreadsheet can tell us a great deal about how the business works. Let&rsquo;s ask the representative to explain each column.</p>
+<table>
+	<thead>
+			<tr>
+					<th>What we see in the spreadsheet</th>
+					<th>What the business uses it for</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Order number and shipping quote</td>
+					<td>Match a decision to a particular offer</td>
+			</tr>
+			<tr>
+					<td>Empty approval column</td>
+					<td>Find work that&rsquo;s still pending</td>
+			</tr>
+			<tr>
+					<td>Manager&rsquo;s initials and a timestamp</td>
+					<td>Record who decided and when</td>
+			</tr>
+			<tr>
+					<td>Notes for the next shift</td>
+					<td>Hand over unfinished work</td>
+			</tr>
+	</tbody>
+</table>
+<p>Before we retire the spreadsheet, we&rsquo;d better understand who&rsquo;s going to take over each of those jobs.</p>
+<p>Whenever we see someone copying information between applications, it&rsquo;s worth asking what happens between reading it in one and entering it into the other. Sometimes the answer is <em>nothing</em>. We&rsquo;ve found a missing integration.</p>
+<p>But suppose the date the representative reads is the warehouse&rsquo;s earliest dispatch date. The date she enters is the day we&rsquo;re promising delivery to the customer. How does she get from one to the other? Does the carrier deliver on Saturdays? Does it depend on the postcode?</p>
+<p>Suppose we&rsquo;d been given a requirement to synchronize the two dates. We could have implemented it perfectly and started making promises to customers that we couldn&rsquo;t keep.</p>
+<p>In Domain-Driven Design we develop a <strong>ubiquitous language</strong> with domain experts. The terms we use when we talk about the work should carry through to the model and the code.</p>
+<p>When the warehouse says it can <em>dispatch on Friday</em>, we&rsquo;d like to see <code>dispatchOn(Friday)</code> in the code. When Customer Support says it can <em>promise delivery by Saturday</em>, we&rsquo;d expect <code>promiseDeliveryBy(Saturday)</code>. Calling both dates <code>shippingDate</code> makes it harder to tell which one we mean and hides the rules that connect them.</p>
+<h2 id="are-we-automating-the-right-thing">Are we automating the right thing?</h2>
+<p>We could give the manager an approval button and have the software do the bookkeeping. Before we do, let&rsquo;s find out why the threshold is €20. When did we last change it? How often does a manager decline? What does it cost us to miss a delivery while we wait?</p>
+<p>Suppose we go through last month&rsquo;s requests and find that managers approved almost every expense below €50. Let&rsquo;s start with the few they declined. Was there something about those orders that the amount alone doesn&rsquo;t tell us? It turns out the manager had found a cheaper warehouse that could meet the same deadline. Why wait for a manager to compare the alternatives?</p>
+<p>We started with a requirement to automate an approval. We might have discovered that what we actually need is a better way of comparing shipping options.</p>
+<p>Let&rsquo;s sit down with the representatives, managers, product team and engineers and try a different approach. Given the same orders, what would have happened if we&rsquo;d shown the representative the cheapest option that met the delivery promise <em>before</em> she put anything on hold? How many customers would have received their orders on time?</p>
+<p>Understanding how a process works is only part of the exercise. Questioning why it works that way and trying out better ways of working are part of <strong>product design</strong>.</p>
+<p>If we simply move the approval column from Excel to a web application and Emma still misses her delivery waiting for a decision nobody needed to make, what have we gained?</p>
+<h2 id="making-the-process-explicit">Making the process explicit</h2>
+<p>Let&rsquo;s keep the €20 allowance for now and try comparing the options up front. We draw the process as it happens today, including the chat and the handover, and then sketch how we&rsquo;d like it to work. The first time around we give the manager 30 minutes to decide. Someone from the warehouse asks when the last truck leaves.</p>
+<p>Let&rsquo;s put Tuesday&rsquo;s events on a timeline:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Time</th>
+					<th>What happened to Emma&rsquo;s order</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>16:40</td>
+					<td>The warehouse agreed to hold the desk until 17:10.</td>
+			</tr>
+			<tr>
+					<td>16:50</td>
+					<td>The warehouse stopped accepting shipments for the last truck.</td>
+			</tr>
+			<tr>
+					<td>17:00</td>
+					<td>The truck left.</td>
+			</tr>
+			<tr>
+					<td>17:05</td>
+					<td>The manager approved the extra €45.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Was the hold still valid at 17:05? Yes. Could we still get the desk to Emma on Wednesday? No. We&rsquo;ve been asking Inventory how long we have to make a shipping decision. Inventory could only tell us how long it would keep the desk for us.</p>
+<p>We agree with Fulfillment that a <em>shipping offer</em> expires at the earlier of the hold&rsquo;s expiry and the warehouse&rsquo;s cutoff for accepting the shipment. For Emma&rsquo;s order we had <strong>ten minutes</strong> to decide and get the shipment accepted. That&rsquo;s a rule we can now test.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/approval.svg" alt="A viable offer above €20 needs a manager's decision. A timeout releases the hold and restarts the search. A rejection releases it and refers the order to Support. If no offer remains, Support takes over." />
+<p class="text-center"><small>Figure 2: Changing warehouses, from Fulfillment's point of view.</small></p>
+<p>In <a href="https://www.omg.org/spec/BPMN/">Business Process Model and Notation (BPMN)</a> the diamonds in Fig. 2 represent choices. The little clock attached to the manager&rsquo;s task is an <em>interrupting boundary timer</em>. If the offer expires while we&rsquo;re waiting, we withdraw the request, release the hold and look for another viable offer. If no warehouse can meet the deadline, we refer the order to Customer Support.</p>
+<p>The last step of booking the shipment is a subprocess we&rsquo;ll look at shortly. A new representative can already see why a manager&rsquo;s approval at 17:05 won&rsquo;t help. Until we spoke to the warehouse staff, we didn&rsquo;t know that either.</p>
+<p>Let&rsquo;s keep these models in a shared, searchable repository. The team that owns a process keeps its model up to date; anyone following the work across teams can find it. Record the reasons for the rules alongside the diagram. Why does the offer expire at 16:50 when the warehouse will hold the desk until 17:10? Keeping the answer with the model preserves knowledge that might otherwise get lost in a chat thread or when someone leaves.</p>
+<h2 id="who-decides-what-happens-next">Who decides what happens next?</h2>
+<p>Let&rsquo;s go back to <a href="#fig1">Fig. 1</a>. Once the warehouse dispatches the order, Fulfillment publishes <code>OrderDispatched</code> and Ordering updates the order.</p>
+<p>If we want to notify the customer when the order ships, we can introduce another consumer of <code>OrderDispatched</code>. Nobody preparing the shipment needs to know about it. When participants coordinate by reacting independently to events, we call it <strong>choreography</strong>.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/choreography.svg" alt="Fulfillment publishes OrderDispatched. Ordering and Notifications react independently." />
+<p class="text-center"><small>Figure 3: Choreography — reacting independently to a business event.</small></p>
+<p>The outbox and inbox from the previous article help us deliver and process each message reliably. Every message could arrive exactly as intended and we&rsquo;d still need to decide what to do about a late approval. Keep in mind though that <strong>delivery is not coordination.</strong></p>
+<h3 id="give-the-process-an-owner">Give the process an owner</h3>
+<p>A <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html">Process Manager</a> remembers how far a particular process has progressed and uses that information to decide what to do next. When a participant directs the work this way, we call it <strong>orchestration</strong>.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/orchestration.svg" alt="The Fulfillment process manager asks Inventory to confirm a stock hold and waits for confirmation before asking the warehouse to prepare the shipment." />
+<p class="text-center"><small>Figure 4: Orchestration — Fulfillment coordinates the preparation of a shipment.</small></p>
+<p>We can use both. Fulfillment can orchestrate a warehouse change and later publish <code>OrderDispatched</code> without knowing who reacts to it.</p>
+<p>In our example, Fulfillment is responsible for getting the goods to the customer. It&rsquo;s a natural home for the process of finding an alternative warehouse. Inventory still decides whether it can hold a desk and whether a particular hold is valid. Fulfillment decides what to do with the answer.</p>
+<p>When Fulfillment learns that Emma&rsquo;s reserved desk is damaged, it starts a <code>WarehouseChange</code> process. The process has its own identifier so we can find it again when someone replies. Shortly after we get the hold at 16:40, it might look like this:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Process:       WC-42
+</span></span><span class="line"><span class="cl">Order:         ORD-8472
+</span></span><span class="line"><span class="cl">State:         AwaitingApproval
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Current offer: OFF-17
+</span></span><span class="line"><span class="cl">Warehouse:     Warehouse B
+</span></span><span class="line"><span class="cl">Extra cost:    €45
+</span></span><span class="line"><span class="cl">Stock hold:    H-93
+</span></span><span class="line"><span class="cl">Hold expires:  17:10
+</span></span><span class="line"><span class="cl">Cutoff:        16:50
+</span></span><span class="line"><span class="cl">Offer expires: 16:50
+</span></span></code></pre></div><p>How did we get there? The process manager picks the cheapest remaining quote that meets the delivery promise. Each request to hold stock gets a new attempt ID, so a reply from an earlier attempt doesn&rsquo;t get applied to the current one.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on ReservedItemDamaged(orderId):
+</span></span><span class="line"><span class="cl">    processId = startWarehouseChange(orderId)
+</span></span><span class="line"><span class="cl">    findAlternative()
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">findAlternative():
+</span></span><span class="line"><span class="cl">    quote = cheapestRemainingQuoteMeetingDeliveryPromise(orderId)
+</span></span><span class="line"><span class="cl">    if quote is missing:
+</span></span><span class="line"><span class="cl">        referToCustomerSupport()
+</span></span><span class="line"><span class="cl">        return
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    currentAttempt = newAttempt(quote)
+</span></span><span class="line"><span class="cl">    state = AwaitingStockHold
+</span></span><span class="line"><span class="cl">    send HoldStock(processId, currentAttempt.id, orderId, quote.warehouseId)
+</span></span><span class="line"><span class="cl">        to Inventory
+</span></span></code></pre></div><p>Inventory echoes the process and attempt IDs in its reply. A stock hold is Inventory&rsquo;s agreement to set aside the desk until a given time. It returns the hold ID, which we&rsquo;ll use to confirm or release it, and the time it expires. Fulfillment combines that information with its quote: the shipping offer expires at the earlier of the hold expiry and the warehouse cutoff. If Inventory can&rsquo;t hold the desk, we try the next option.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on StockHeld(processId, attemptId, holdId, holdExpiresAt):
+</span></span><span class="line"><span class="cl">    require state == AwaitingStockHold
+</span></span><span class="line"><span class="cl">    require attemptId == currentAttempt.id
+</span></span><span class="line"><span class="cl">    currentOffer = shippingOffer(currentAttempt.quote, holdId, holdExpiresAt)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    if now &gt;= currentOffer.expiresAt:
+</span></span><span class="line"><span class="cl">        releaseAndSearchAgain()
+</span></span><span class="line"><span class="cl">    else if currentOffer.extraCost &lt;= allowance:
+</span></span><span class="line"><span class="cl">        requestConfirmation(currentOffer)
+</span></span><span class="line"><span class="cl">    else:
+</span></span><span class="line"><span class="cl">        requestApproval(currentOffer)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">requestApproval(offer):
+</span></span><span class="line"><span class="cl">    state = AwaitingApproval
+</span></span><span class="line"><span class="cl">    schedule ApprovalTimedOut(processId, offer.id) at offer.expiresAt
+</span></span><span class="line"><span class="cl">    publish WarehouseApprovalRequested(processId, offer)
+</span></span></code></pre></div><p>An application that listens for <code>WarehouseApprovalRequested</code> creates a work item and notifies the manager. The event tells it that a decision is needed. When the manager clicks <em>Approve</em>, the application sends a separate <code>ApproveWarehouseChange</code> command back to Fulfillment. The process ID identifies the warehouse change; the offer ID identifies the specific expense the manager has agreed to. An approval for a €45 offer shouldn&rsquo;t authorize a later €80 offer for the same order.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on ApproveWarehouseChange(processId, offerId):
+</span></span><span class="line"><span class="cl">    require state == AwaitingApproval
+</span></span><span class="line"><span class="cl">    require offerId == currentOffer.id
+</span></span><span class="line"><span class="cl">    require manager can approve currentOffer.extraCost
+</span></span><span class="line"><span class="cl">    if now &gt;= currentOffer.expiresAt:
+</span></span><span class="line"><span class="cl">        releaseAndSearchAgain()
+</span></span><span class="line"><span class="cl">    else:
+</span></span><span class="line"><span class="cl">        requestConfirmation(currentOffer)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">requestConfirmation(offer):
+</span></span><span class="line"><span class="cl">    state = AwaitingConfirmation
+</span></span><span class="line"><span class="cl">    send ConfirmHold(processId, offer.id, offer.holdId) to Inventory
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">on HoldConfirmed(processId, offerId) for currentOffer while AwaitingConfirmation:
+</span></span><span class="line"><span class="cl">    state = AwaitingWarehouse
+</span></span><span class="line"><span class="cl">    send PrepareShipment(processId, currentAttempt.id, orderId,
+</span></span><span class="line"><span class="cl">                         currentOffer.shipmentSlot) to Warehouse
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">on ShipmentAccepted(processId, attemptId) for currentAttempt while AwaitingWarehouse:
+</span></span><span class="line"><span class="cl">    state = PreparingShipment
+</span></span></code></pre></div><p>Notice the extra step between approval and preparing the shipment. A manager can authorize the expense, but only Inventory can tell us whether we still have the desk. Even checking the expiry time just before sending <code>ConfirmHold</code> would leave a gap in which the hold could expire. Inventory resolves confirmation and expiry against the same hold and replies with <code>HoldConfirmed</code> or <code>HoldConfirmationRejected</code>. Similarly, the warehouse decides whether it can still accept the shipment for that truck.</p>
+<p>We can now read the coordination rules in one place. Let&rsquo;s look at a few ways an attempt can end:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on ApprovalTimedOut(processId, offerId) for currentOffer while AwaitingApproval:
+</span></span><span class="line"><span class="cl">    releaseAndSearchAgain()
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">on DeclineWarehouseChange(processId, offerId) for currentOffer while AwaitingApproval:
+</span></span><span class="line"><span class="cl">    releaseAndReferToSupport()
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">on HoldConfirmationRejected(processId, offerId, reason: expired) for currentOffer
+</span></span><span class="line"><span class="cl">    while AwaitingConfirmation:
+</span></span><span class="line"><span class="cl">    findAlternative()
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">on ShipmentRejected(processId, attemptId, reason: cutoffPassed) for currentAttempt
+</span></span><span class="line"><span class="cl">    while AwaitingWarehouse:
+</span></span><span class="line"><span class="cl">    releaseAllocationAndSearchAgain()
+</span></span></code></pre></div><p>The release operations close any outstanding approval request and wait for Inventory to acknowledge the release before we proceed. Once we&rsquo;ve asked Inventory to confirm the hold, a delayed approval timer can no longer interrupt us. We wait for the outcome. Otherwise we might set aside a second desk while the first one is already on its way to the loading bay.</p>
+<p>The manager may respond half an hour later, long after the application has restarted. We persist the process state, including the current attempt, offer and any outstanding timers, so we can find it by <code>processId</code> and pick up where we left off.</p>
+<p>Each time we handle a message, we can persist the process state and outgoing messages in one local transaction using the outbox. The next message might arrive on another machine half an hour later. There&rsquo;s no need to keep the original request open.</p>
+<h3 id="what-happens-to-work-weve-already-done">What happens to work we&rsquo;ve already done?</h3>
+<p>Suppose the manager declines. Inventory has already committed a local transaction setting the desk aside. Fulfillment can&rsquo;t roll that transaction back. It can ask Inventory to <code>ReleaseHold(holdId)</code> and wait for confirmation that the desk is no longer held.</p>
+<p>Releasing the hold is a <strong>compensating action</strong>. Retrying a message asks a participant to carry out the same operation again. Compensation asks it to perform a new business operation that addresses the effects of an earlier one. If the hold has already expired, Inventory can tell us there&rsquo;s nothing left to release. If we confirmed the hold but missed the truck, we have an allocation to release instead. Once the desk has left the warehouse, we might have to arrange a return.</p>
+<p>A sequence of local transactions with compensating actions for failure paths is known as a <strong>saga</strong>. Here we have an orchestrated saga, implemented using a process manager. A saga can also be choreographed, and a process manager can coordinate work that requires no compensation at all.</p>
+<p>We can implement message-driven sagas using <a href="https://docs.particular.net/nservicebus/sagas/">NServiceBus</a> or <a href="https://masstransit.io/documentation/patterns/saga">MassTransit</a> in .NET and <a href="https://docs.axoniq.io/axon-framework-reference/4.12/sagas/">Axon Framework</a> in Java. Another option is to write a durable workflow using <a href="https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview">Azure Durable Functions</a>. The choice of what to compensate, when to give up looking for another warehouse and who should take over belongs to the business running the process.</p>
+<h2 id="bringing-the-work-to-the-people">Bringing the work to the people</h2>
+<p>Suppose we&rsquo;ve retired the spreadsheet. The manager now opens the Fulfillment application every few minutes to check for pending approvals. They do the same in Customer Support for exceptional refunds and in Sales for discounts.</p>
+<p>Each application knows when it needs the manager&rsquo;s attention. Why is it the manager&rsquo;s job to keep asking? When Fulfillment requests approval, we can send an email or, with only ten minutes to act, a push notification to the manager&rsquo;s phone:</p>
+<blockquote>
+<p><strong>Warehouse change · ORD-8472</strong></p>
+<p>The reserved desk is damaged. Warehouse B is the cheapest option we&rsquo;ve found that can still deliver on Wednesday. It costs an extra €45.</p>
+<p><strong>Decision required before 16:50.</strong><br>
+Review request</p>
+</blockquote>
+<p>Who should receive it: a particular manager or whoever is on duty? If the shift changes while we&rsquo;re waiting, the incoming manager needs to see the request. If the offer expires, the request should disappear from their pending work. A notification gets someone&rsquo;s attention; a work item keeps track of what still needs a decision and who owns it. We&rsquo;ve just rediscovered the handover the spreadsheet gave us.</p>
+<h2 id="when-we-know-the-goal-but-not-the-steps">When we know the goal but not the steps</h2>
+<p>So far we could describe the process before a particular order entered it. What happens when we don&rsquo;t even know which questions we&rsquo;ll need to ask?</p>
+<p>Let&rsquo;s get back to Emma. We missed Tuesday&rsquo;s truck and couldn&rsquo;t find another warehouse that could deliver on Wednesday. It&rsquo;s now Thursday and a representative from Customer Support calls her.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/monday.svg" alt="Emma points to Monday on the calendar and considers the same desk in two different finishes." />
+<blockquote>
+<p>I&rsquo;m opening my office on Monday. I need a desk by then. It doesn&rsquo;t have to be the oak one if that&rsquo;s what&rsquo;s holding things up.</p>
+</blockquote>
+<p>We&rsquo;ve just learned two things the fulfillment process didn&rsquo;t know. Monday is the deadline that matters to Emma, and she&rsquo;s willing to consider a different product. A failed attempt to deliver a particular desk by Wednesday has become a question about how to get her a suitable desk before Monday.</p>
+<p>Perhaps there&rsquo;s a different finish available locally. Perhaps Emma can collect the original model from a nearby store. Perhaps the oak desk is part of a matching set, in which case we&rsquo;d better ask what she&rsquo;d be happy to substitute before we change anything.</p>
+<p>We could add branches to the process model. If customers frequently ask to collect delayed orders, we probably should model that option. But consider the difference between two activities the representative performs:</p>
+<ul>
+<li>Copying a tracking number from one application to another because the systems don&rsquo;t share it.</li>
+<li>Finding out whether the delivery date, the finish or the ability to collect matters most to Emma.</li>
+</ul>
+<p>The first is avoidable work which we delegate to a system. The second can change what a successful outcome means. If Emma can collect a desk on Friday, we might stop looking for a warehouse that can deliver it on Saturday. We couldn&rsquo;t have learned that by checking more warehouses.</p>
+<h3 id="from-processes-to-cases">From processes to cases</h3>
+<p><strong>Adaptive Case Management</strong> (ACM) gives us a useful way to think about this kind of work. Instead of starting with the next activity in a sequence, we start with a <strong>case</strong>: the situation we&rsquo;re trying to resolve, the information we&rsquo;ve gathered, the people involved and the actions available to them.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Case: Late delivery for order ORD-8472
+</span></span><span class="line"><span class="cl">Owner: Customer support
+</span></span><span class="line"><span class="cl">Goal: Agree on a desk Emma can receive before Monday
+</span></span><span class="line"><span class="cl">Known: Original unit damaged; a different finish may be acceptable
+</span></span><span class="line"><span class="cl">Open: Which alternatives can arrive in time? Which would Emma accept?
+</span></span><span class="line"><span class="cl">Commitment: Call Emma back by 16:00 on Friday
+</span></span><span class="line"><span class="cl">Possible actions: Arrange collection, substitute an item, cancel the order
+</span></span></code></pre></div><p><a href="https://www.omg.org/spec/CMMN/">Case Management Model and Notation (CMMN)</a> lets us describe this kind of work, including activities that a case worker can select as circumstances change. A case can contain well-defined processes. Once Emma chooses a substitute, the procedure for replacing an order line may be fully deterministic.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/case.svg" alt="The case worker can plan a search for a substitute or arrange collection. Agreement with the customer is a milestone, while the promised callback is required." />
+<p class="text-center"><small>Figure 5: Part of a case plan for a delayed delivery in CMMN.</small></p>
+<p>In Fig. 5 the exclamation mark indicates a required task. The dashed outlines indicate <em>discretionary tasks</em>. The representative can add them to the plan as she learns more. There&rsquo;s no arrow telling her to look for a substitute before arranging collection. The rounded capsule represents a <em>milestone</em>. We can agree on what constitutes a resolution without prescribing how to arrive at one.</p>
+<p>Where should we record Emma&rsquo;s willingness to consider a different finish? Updating the order would be premature. She hasn&rsquo;t chosen one yet. Adding it to her customer profile would suggest a general preference. She might only be willing to compromise because she&rsquo;s opening an office on Monday. It belongs to this case.</p>
+<p>The distinction matters at shift change. The next representative needs to know what Emma agreed to, what we&rsquo;ve promised her and which actions are outstanding. Even if we haven&rsquo;t found a desk by Friday afternoon, we still owe her a call.</p>
+<h2 id="processes-cases-and-business-capabilities">Processes, cases and business capabilities</h2>
+<p>How much of the path to an outcome can we specify before the work begins?</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/spectrum.svg" alt="From releasing a hold through rerouting an order to resolving a complaint, discretion increases. Process and case modeling overlap." />
+<p class="text-center"><small>Figure 6: How much of the work can we prescribe in advance?</small></p>
+<p>Moving to the right, the representative has more discretion over which activity to undertake next. BPMN is useful for describing a sequence of activities and the conditions under which they take place. CMMN lets us describe the choices available as a case evolves. Even at the far right, we might know exactly when to open a case, who&rsquo;s responsible for it and when to escalate it.</p>
+<h3 id="moving-work-to-the-left">Moving work to the left</h3>
+<p>Where we place an activity on this spectrum depends in part on how well we understand it. Ask three experienced representatives how they find a substitute and they might all tell us it depends on the order. Sit down with them and go through a few cases, and we might find they all start by looking for the same model in another finish, checking nearby stores and comparing collection dates.</p>
+<p>What looked like a judgment call contains a repeatable search that&rsquo;s become part of the team&rsquo;s tribal knowledge. We can automate that search and show the results, leaving the representative free to find out what Emma would accept. We&rsquo;ve moved some of the work to the left.</p>
+<p>We should also pay attention when people work around a process we&rsquo;ve implemented. If representatives keep a separate spreadsheet or go back to chat, what can they do there that our software doesn&rsquo;t let them do? That&rsquo;s a reason to revisit the model with the people doing the work. Domain discovery is part of ongoing product design: as we learn more, we can simplify the process and give people tools that preserve the decisions they need to make.</p>
+<p>Another way to look at the problem is to ask what the business needs to be able to do. One of our <strong>business capabilities</strong> is resolving delivery exceptions. To support it, we can give the representative operations for finding equivalent products, comparing delivery options, arranging collection and requesting a replacement. We can model each operation without prescribing the order in which she&rsquo;ll use them.</p>
+<p>How much freedom she has to negotiate a resolution tells us very little about the guarantees we need once she acts. A replacement she&rsquo;s promised Emma deserves the same care as an order placed through checkout.</p>
+<h2 id="where-does-the-workflow-belong">Where does the workflow belong?</h2>
+<p>While we&rsquo;re looking through the training material for new representatives, we come across the following instructions for customers who&rsquo;d rather cancel:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">1. Cancel the order.
+</span></span><span class="line"><span class="cl">2. Release the inventory reservation.
+</span></span><span class="line"><span class="cl">3. Consider awarding 100 goodwill points for the inconvenience.
+</span></span></code></pre></div><p>The representative gets interrupted after step one. Who releases the stock? Now cancel the same order through the website. Who even knows there&rsquo;s a second step?</p>
+<p>If cancelling an order always requires releasing its reservation, model that obligation once. Ordering might publish <code>OrderCancelled</code> and Inventory release the corresponding reservation idempotently. If the business considers cancellation incomplete until the release is confirmed, a process manager can track the intervening state. Either arrangement works regardless of how cancellation was initiated.</p>
+<p>The goodwill award is different <em>if</em> it&rsquo;s an independent gesture at the representative&rsquo;s discretion. A failed award doesn&rsquo;t imply that we should reinstate the order. If we change our terms to guarantee 100 points for every qualifying cancellation, the award becomes another obligation the business must track.</p>
+<blockquote>
+<p>If the conversation ended now, what would the business still owe the customer?</p>
+</blockquote>
+<p>For each obligation we need to know who&rsquo;s responsible and where we record the outstanding work. For Emma&rsquo;s callback we already have an answer: Customer Support and the case record. Where do we put the code that coordinates a warehouse change?</p>
+<h3 id="who-owns-the-model">Who owns the model?</h3>
+<p>In our example the people in Fulfillment define a shipping offer, decide how to compare alternatives and set the allowance. We can implement <code>WarehouseChange</code> as a process manager in Fulfillment&rsquo;s application layer, persist its state alongside Fulfillment&rsquo;s outbox and let the domain model determine whether an offer requires approval.</p>
+<p>Now suppose we have a department that handles delivery exceptions across several fulfillment networks. Its staff negotiate substitutions, make commitments to customers and apply their own compensation policies. To them an <em>offer</em> might include a different product and a voucher. To Fulfillment it&rsquo;s a way to ship the same product from another warehouse.</p>
+<img src="/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/ownership.svg" alt="A warehouse change belongs to Fulfillment. In a business with a separate Delivery Resolution context, that context coordinates customer offers and delegates shipping to Fulfillment." />
+<p class="text-center"><small>Figure 7: Two possible homes for coordinating the work.</small></p>
+<p>We&rsquo;ve found a change in language and a group of people responsible for a different set of decisions. In DDD those are good reasons to explore a separate <strong>bounded context</strong>, say <em>Delivery Resolution</em>. Its process manager might ask Fulfillment for a shipping option and Ordering to replace an order line. Fulfillment would still handle the warehouse change.</p>
+<p>Fulfillment and Delivery Resolution can use the same workflow engine. Fulfillment owns the workflow for changing warehouses; Delivery Resolution owns the workflow for negotiating a replacement with the customer. When deciding where a workflow belongs, ask <strong>which bounded context owns the business decisions it implements</strong>.</p>
+<h2 id="back-to-the-business">Back to the business</h2>
+<p>We started with a missing desk. Following the work took us to a spreadsheet, an approval policy, a warehouse cutoff and a handover between shifts. We questioned a business rule, modeled a process and saw when it was time to talk to the customer about what she needed.</p>
+<p>Whether we&rsquo;re product managers, business analysts or software engineers, we should all take part in that discovery. Some of the most useful things we learned came from sitting with the people doing the work and asking them to show us how they do it.</p>
+<p>On Friday morning the next representative reads the notes from Thursday&rsquo;s call. There&rsquo;s a white desk of the same model at a nearby store. She calls Emma well before 16:00 and Emma agrees to collect it that afternoon. By the time her office opens on Monday, Emma has somewhere to put her laptop.</p>
+<p>Remember the approval button we were about to build? Had we shown Emma the white desk on Tuesday, she might have chosen it before we&rsquo;d even asked a manager to spend another €45. We can try this with the next few customers over the phone before we build anything.</p>
+<p>How do we help a representative explore the available options across several systems? And when a business process needs a decision from someone, how do we bring the work to them? In the next article we&rsquo;ll explore an architecture that supports both and see where an AI agent can help.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://www.eventstorming.com/">EventStorming</a> by Alberto Brandolini</li>
+<li><a href="https://www.omg.org/spec/BPMN/">Business Process Model and Notation (BPMN)</a> by the Object Management Group</li>
+<li><a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html">Enterprise Integration Patterns: Process Manager</a> by Gregor Hohpe and Bobby Woolf</li>
+<li><a href="https://microservices.io/patterns/data/saga.html">Saga</a> by Chris Richardson</li>
+<li><a href="https://social-biz.org/books/"><em>Mastering the Unpredictable</em></a> by Keith D. Swenson et al.</li>
+<li><a href="https://www.omg.org/spec/CMMN/">Case Management Model and Notation (CMMN)</a> by the Object Management Group</li>
+<li><a href="https://processautomationbook.com/"><em>Practical Process Automation</em></a> by Bernd Ruecker</li>
+</ul>
+
+
+		<section class="social-share">
+    
+    
+    <a href="mailto:?subject=Check out 'Modeling%20the%20Work%20Between%20Systems' by Denis%20Kyashif&amp;body=https%3a%2f%2fdeniskyashif.com%2f2026%2f12%2f14%2fmodeling-the-work-between-systems%2f" target="_blank" class="share-btn email" title="Share via Email" aria-label="Share via Email">
+        <i class="fa fa-2x fa-envelope"></i>
+    </a>
+    
+    
+    
+    <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2fdeniskyashif.com%2f2026%2f12%2f14%2fmodeling-the-work-between-systems%2f&amp;title=Modeling%20the%20Work%20Between%20Systems" target="_blank" class="share-btn linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+        <i class="fa fa-2x fa-linkedin"></i>
+    </a>
+    
+    
+    
+    
+    
+    <a href="//reddit.com/submit?url=https%3a%2f%2fdeniskyashif.com%2f2026%2f12%2f14%2fmodeling-the-work-between-systems%2f&amp;title=Modeling%20the%20Work%20Between%20Systems" target="_blank" class="share-btn reddit" title="Share on Reddit" aria-label="Share on Reddit">
+        <i class="fa fa-2x fa-reddit-alien"></i>
+    </a>
+    
+    
+    
+    <a href="//news.ycombinator.com/submitlink?u=https%3a%2f%2fdeniskyashif.com%2f2026%2f12%2f14%2fmodeling-the-work-between-systems%2f&amp;t=Modeling%20the%20Work%20Between%20Systems" target="_blank" class="share-btn hacker-news" title="Share on Hacker News" aria-label="Share on Hacker News">
+        <i class="fa fa-2x fa-hacker-news"></i>
+    </a>
+    
+    
+    
+    <a href="//lobste.rs/stories/new?url=https%3a%2f%2fdeniskyashif.com%2f2026%2f12%2f14%2fmodeling-the-work-between-systems%2f&amp;title=Modeling%20the%20Work%20Between%20Systems" target="_blank" class="share-btn lobsters" title="Share on Lobsters" aria-label="Share on Lobsters">
+        <span class="share-glyph" aria-hidden="true">L</span>
+    </a>
+    
+     
+    
+    <a href="https://bsky.app/intent/compose?text=Modeling%20the%20Work%20Between%20Systems https%3a%2f%2fdeniskyashif.com%2f2026%2f12%2f14%2fmodeling-the-work-between-systems%2f" target="_blank" class="share-btn bluesky" title="Share on Bluesky" aria-label="Share on Bluesky">
+        <span class="share-glyph" aria-hidden="true">B</span>
+    </a>
+    
+    
+    
+    
+    
+</section>
+
+
+
+
+
+
+	</div>
+
+	<div class="pagination">
+		<a href="/2026/08/29/crossing-boundaries-with-integration-events/" class="left arrow">&#8592;</a>
+
+		<a href="#" class="top">Top</a>
+	</div>
+	<div class="comments">
+		<script src="https://giscus.app/client.js"
+        data-repo="deniskyashif/blog"
+        data-repo-id="MDEwOlJlcG9zaXRvcnkxNjcwMDY3NzQ="
+        data-category="General"
+        data-category-id="DIC_kwDOCfRSNs4DB_xM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+	</div>
+</main>
+
+
+        <footer>
+	<span>
+		&copy;&nbsp;<time datetime="2026-12-14 10:56:47.971645 &#43;0200 EET m=&#43;0.105465459">2026</time>&nbsp;<a href="/about">Denis Kyashif</a>
+	</span>
+    <br/>
+</footer>
+
+    </body>
+</html>

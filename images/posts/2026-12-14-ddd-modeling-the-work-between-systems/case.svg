@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" font-family="Arial,sans-serif" font-size="18" fill="#303945" text-anchor="middle">
+  <rect width="760" height="320" fill="white"/>
+  <g stroke="#303945" stroke-width="2" fill="white">
+    <path fill="#e7edf2" d="M14 50V12H243L268 50Z"/><path d="M14 50H746V306H14Z"/>
+    <path d="M355 50v26h50V50M355 59h50M370 50v9M390 50v9M375 64l5 6 5 -6"/>
+    <rect x="46" y="110" width="200" height="86" rx="10" fill="#edf8f4"/>
+    <g stroke-dasharray="7 5"><rect x="280" y="110" width="200" height="86" rx="10"/><rect x="514" y="110" width="200" height="86" rx="10"/></g>
+    <rect x="237" y="235" width="286" height="48" rx="24"/>
+    <path d="M225 259l12 -9 12 9 -12 9Z"/>
+    <g id="person"><path d="M56 136q0 -9 7 -9a5 5 0 1 1 5 0q7 0 7 9Z"/></g>
+    <use href="#person" x="234"/><use href="#person" x="468"/>
+  </g>
+  <text x="130" y="38" font-weight="bold">Delayed delivery</text>
+  <text x="146" y="159">Call Emma back</text><text x="146" y="189" font-weight="bold">!</text>
+  <text x="380" y="159">Find a substitute</text><text x="614" y="159">Arrange collection</text>
+  <text x="380" y="265">Resolution agreed</text>
+</svg>

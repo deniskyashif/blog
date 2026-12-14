@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">
+  <defs><marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker></defs>
+  <rect width="800" height="350" fill="white"/>
+  <path stroke="#8b939b" stroke-dasharray="5 5" d="M80 48v290M333 48v290M520 48v290M720 48v290"/>
+  <path fill="#374151" d="M10 8h140v40H10zM263 8h140v40H263zM450 8h140v40H450zM650 8h140v40H650z"/>
+  <g fill="white" font-weight="bold"><text x="80" y="34">Ordering</text><text x="333" y="34">Fulfillment</text><text x="520" y="34">Inventory</text><text x="720" y="34">Warehouse</text></g>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#a)">
+    <path d="M80 94H333"/><path d="M333 140H520"/><path d="M520 186H333"/><path d="M333 232H720"/><path d="M720 278H333"/><path d="M333 324H80"/>
+  </g>
+  <g fill="#273241"><text x="206" y="84">OrderReadyForFulfillment</text><text x="426" y="130">ReserveStock</text><text x="426" y="176">StockReserved</text><text x="620" y="222">PrepareShipment</text><text x="620" y="268">ShipmentDispatched</text><text x="206" y="314">OrderDispatched</text></g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760">
+  <rect width="760" height="345" fill="white"/>
+  <g stroke="#191919" fill="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g id="screen">
+      <path d="M123 255l-5 41 -36 6h122l-38 -7 -4 -40Z"/>
+      <rect x="30" y="118" width="220" height="151" rx="8"/>
+      <path d="M41 131h198v113H41Z"/><circle cx="142" cy="256" r="3"/>
+    </g>
+    <use href="#screen" x="480"/>
+    <path d="M41 155h198M41 177h198M41 199h198M41 221h198M107 131v113M175 131v113" stroke-width="1.4"/>
+    <path fill="#191919" d="M42 132h196v23H42Z"/>
+    <path d="M54 166h34m26 0h15m-75 22h24m37 0h43m22 0h25M58 210h32m24 0h12"/>
+    <path d="M535 143h115v42h-90l-13 12v-12h-12Z"/><circle cx="571" cy="165" r="2"/><circle cx="592" cy="165" r="2"/><circle cx="613" cy="165" r="2"/>
+    <path fill="#191919" d="M635 197h71v28h-9v11l-15 -11h-47Z"/><path stroke="white" d="M662 211l7 6 11 -13"/>
+    <!-- Clock -->
+    <circle cx="380" cy="56" r="43"/><circle cx="380" cy="56" r="37"/>
+    <path d="M380 24v4m32 28h-4m-28 32v-4m-32 -28h4M380 35v21l20 8M327 45l-18 -8m18 23 -16 2m120 -16 16 -7m-14 22 13 3"/>
+    <!-- Representative -->
+    <path fill="#191919" d="M310 307l11 -69q6 -19 42 -25h34q37 6 39 25l14 69Z"/>
+    <path d="M363 191v22l-15 6 31 51 32 -51 -14 -6v-22Z"/>
+    <path fill="#191919" d="M334 198q-21 -34 4 -54 1 -23 34 -23 24 -20 43 8 31 -12 38 9 11 23 -22 25l-10 40Z"/>
+    <path d="M342 162q28 4 46 -22 6 24 29 23v14q16 -3 6 13l-8 3q-7 27 -35 29 -32 0 -38 -37Z"/>
+    <path d="M353 172l10 -4m29 -1 11 5m-44 6v3m37 -3v3m-20 -3 -4 12 7 1m-8 12q8 -7 18 -1"/>
+    <path fill="none" d="M332 177q-3 -65 49 -64 48 1 49 65m-5 11q-1 22 -33 21"/>
+    <rect x="326" y="168" width="13" height="26" rx="5"/><rect x="423" y="168" width="13" height="26" rx="5"/><path d="M393 210h-6" stroke-width="6"/>
+    <path d="M329 239l-54 39 -59 -53 -13 14 59 65h22l54 -33m94 -32 44 35 64 -60 14 16 -62 74h-22l-48 -34"/>
+    <g id="slip" transform="rotate(-16 208 206)"><path d="M175 175h59v57h-59Z"/><path d="M186 189h30m-30 11h38m-38 11h22"/></g>
+    <path d="M203 239q-25 -10 -16 -24l14 9q-5 -21 6 -15l10 17Z"/>
+    <path d="M540 214l10 -16q8 -6 5 9l12 -7q17 11 -13 30Z"/>
+    <path d="M18 306h724m-500 13h281M168 106q62 -64 129 -2l-18 -3m18 3 -4 -18M468 106q64 -64 127 -2l-19 -2m19 2 -4 -18"/>
+  </g>
+</svg>

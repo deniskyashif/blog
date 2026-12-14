@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 605" width="820" font-family="Arial,sans-serif" font-size="17" fill="#303945" text-anchor="middle">
+  <defs>
+    <marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="7" refY="3.5"><path fill="#303945" d="M0 0L7 3.5 0 7Z"/></marker>
+    <g id="xor" stroke="#303945" fill="white" stroke-width="2"><path d="M0 -26L26 0 0 26 -26 0Z"/><path stroke-width="3" d="M-8 -8L8 8M8 -8L-8 8"/></g>
+  </defs>
+  <rect width="820" height="605" fill="white"/>
+  <path d="M8 8H812V49H8Z" fill="#e7edf2"/>
+  <path fill="none" stroke="#303945" d="M8 8H812V597H8ZM8 49H812M555 8V597"/>
+  <g font-weight="bold"><text x="282" y="35">Fulfillment</text><text x="683" y="35">Manager</text></g>
+  <g stroke="#303945" stroke-width="2" fill="#fff">
+    <circle cx="90" cy="108" r="17"/><rect x="204" y="75" width="180" height="66" rx="10"/>
+    <rect x="30" y="184" width="140" height="62" rx="10"/><circle cx="100" cy="306" r="17" stroke-width="5"/>
+    <rect x="597" y="285" width="176" height="70" rx="10" fill="#edf8f4"/>
+    <path d="M606 308q0 -9 7 -9a5 5 0 1 1 5 0q7 0 7 9Z"/>
+    <circle cx="685" cy="285" r="19"/><circle cx="685" cy="285" r="15"/><path d="M685 274V285L693 289"/>
+    <rect x="423" y="77" width="114" height="62" rx="10"/>
+    <rect x="401" y="403" width="136" height="64" rx="10"/>
+    <rect x="212" y="492" width="164" height="68" rx="10"/>
+    <path d="M286 540h16v16h-16ZM289 548h10M294 543v10"/>
+    <circle cx="294" cy="581" r="11" stroke-width="4"/>
+  </g>
+  <use href="#xor" x="294" y="215"/><use href="#xor" x="294" y="320"/><use href="#xor" x="685" y="435"/>
+  <g fill="none" stroke="#303945" stroke-width="2" marker-end="url(#a)">
+    <path d="M107 108H204"/><path d="M294 141V189"/><path d="M268 215H170"/><path d="M100 246V287"/>
+    <path d="M294 241V294"/><path d="M320 320H597"/><path d="M294 346V492"/>
+    <path d="M685 266V108H537"/><path d="M423 108H384"/>
+    <path d="M685 355V409"/><path d="M659 435H537"/><path d="M401 435H302a8 8 0 0 0 -16 0H36V246"/>
+    <path d="M685 461V526H376"/><path d="M294 560V570"/>
+  </g>
+  <text x="90" y="150">Damage reported</text><text x="294" y="104">Find and hold</text><text x="294" y="125">best alternative</text>
+  <text x="400" y="221">Offer available?</text><text x="218" y="204">No</text><text x="321" y="273">Yes</text>
+  <text x="100" y="211">Refer to</text><text x="100" y="232">Support</text>
+  <text x="206" y="326">Above €20?</text><text x="450" y="309">Yes</text><text x="320" y="387">No</text>
+  <text x="685" y="320">Review extra</text><text x="685" y="341">expense</text>
+  <text x="745" y="197">Offer</text><text x="745" y="218">expires</text><text x="480" y="104">Release</text><text x="480" y="125">hold</text>
+  <text x="598" y="424">Declined</text><text x="469" y="441">Release hold</text><text x="603" y="515">Approved</text>
+  <text x="294" y="523">Book shipment</text>
+</svg>

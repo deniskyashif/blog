@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760">
+  <rect width="760" height="330" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 307l705 -2" stroke-width="1.5"/>
+    <path fill="#191919" d="M336 305l-4 -72 7 -25 63 -3q13 29 14 100Z"/>
+    <path d="M350 130q-44 14 -27 51l11 41 76 -1 -13 -72 -28 -16Z"/>
+    <path stroke-width="5" d="M333 148l62 4m-71 12 75 5m-76 13 79 4m-74 13 77 3m-72 14h74"/>
+    <g transform="translate(309 48)">
+      <path fill="#191919" d="M6 83Q3 7 51 8Q94 5 94 79L76 84 63 55 52 90Z"/>
+      <path d="M42 81l3 -16Q29 57 38 43Q59 40 70 24L84 42 83 54 91 61 82 63Q80 79 61 76l1 11q-13 10 -20 -6Z"/>
+      <g fill="none"><circle cx="63" cy="49" r="12"/><circle cx="88" cy="47" r="10"/><path d="M40 46l11 2m24 -1h3M67 49v2m23 -5v2M68 66q4 6 8 1"/></g>
+    </g>
+    <path fill="#191919" stroke="white" stroke-width="2" d="M325 92l17 -4 12 46 -17 4Z"/>
+    <path d="M328 123q-14 -22 2 -20l10 15q5 -11 8 2l-3 15 -9 45q-12 29 -26 7Z"/>
+    <!-- Wall calendar -->
+    <path d="M529 55l171 3 -4 159 -171 -3Z"/><path fill="#191919" d="M529 55l171 3 -1 28 -171 -3Z"/>
+    <path d="M558 65v-19m109 19v-19"/>
+    <text x="613" y="121" fill="#191919" stroke="none" font-family="Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle">MONDAY</text>
+    <path fill="none" d="M594 150l16 -10v48m-14 0h30m-47 -43q42 -31 70 7t-39 47q-65 1 -27 -52"/>
+    <path d="M389 160l57 32 79 -30q5 -15 19 -11l21 8q7 6 -13 6 -1 16 -22 13l-84 39 -54 -33"/>
+    <!-- Alternatives -->
+    <circle cx="288" cy="79" r="4"/><circle cx="265" cy="72" r="8"/>
+    <path d="M92 54Q106 9 151 35Q192 8 209 61Q265 68 234 126Q263 176 219 190Q239 248 178 244Q149 281 113 243Q58 266 62 208Q16 180 54 146Q20 107 58 89Q48 49 92 54Z"/>
+    <g id="legs"><path d="M85 101v35h8v-35m98 0v35h8v-35M76 90l20 -15h124l-17 15Z"/></g>
+    <path d="M76 90h127v12H76Zm127 0 17 -15v12l-17 15Z"/>
+    <use href="#legs" y="86"/>
+    <path fill="#191919" d="M76 176l20 -15h124v12l-17 15H76Z"/>
+    <path stroke="white" stroke-width="1.5" d="M85 179h114l16 -14m-120 9 58 -1m-14 -6h54"/>
+  </g>
+</svg>

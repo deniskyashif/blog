@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Business-Processes on Denis Kyashif&#39;s Blog</title>
+		<link>https://deniskyashif.com/tags/business-processes/</link>
+		<description>Recent content in Business-Processes on Denis Kyashif&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0300</lastBuildDate>
+		
+			<atom:link href="https://deniskyashif.com/tags/business-processes/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Modeling the Work Between Systems</title>
+				<link>https://deniskyashif.com/2026/12/14/modeling-the-work-between-systems/</link>
+				<pubDate>Mon, 14 Dec 2026 08:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/2026/12/14/modeling-the-work-between-systems/</guid>
+				<description>What people do when our systems fall short, and what that tells us about our domain model.</description>
+			</item>
+	</channel>
+</rss>
