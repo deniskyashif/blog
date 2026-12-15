@@ -100,7 +100,7 @@ We started with a requirement to automate an approval. We might have discovered 
 
 Let's sit down with the representatives, managers, product team and engineers and try a different approach. Given the same orders, what would have happened if we'd shown the representative the cheapest option that met the delivery promise *before* she put anything on hold? How many customers would have received their orders on time?
 
-Understanding how a process works is only part of the exercise. Questioning why it works that way and trying out better ways of working are part of **product design**.
+Understanding how a process works is only part of the exercise. Questioning why it works that way and trying out better ways of working are part of **product design**. Taking every request at face value is how we end up building [Homer Simpson's car](https://en.wikipedia.org/wiki/Oh_Brother,_Where_Art_Thou%3F) — faithfully delivering everything that was asked for and nothing anyone actually needed.
 
 If we simply move the approval column from Excel to a web application and Emma still misses her delivery waiting for a decision nobody needed to make, what have we gained?
 
