@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 310" fill="#191919" font-family="Arial,sans-serif" font-size="21">
+  <rect width="760" height="310" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path fill="#191919" d="M46 32Q46 18 62 18L707 16Q724 16 725 34L722 251Q722 265 706 266L61 267Q47 267 47 252Z"/>
+    <path d="M39 25Q39 11 55 11L700 9Q717 9 718 27L715 244Q715 258 699 259L144 260L96 292L106 260H54Q40 260 40 245Z"/>
+    <path d="M40 68Q341 65 717 67M380 87l-1 151" stroke-width="2"/>
+    <g id="desk"><path d="M155 105l16-17h92l-9 17Z"/><path d="M155 105h99v8h-99Zm99 0 9-17v8l-9 17ZM161 113v32h6v-32m72 0v32h6v-32m-66 0v19m74-19v19"/></g>
+    <path stroke-width="1.5" d="M175 95q20-4 36 0t38-1m-81 6q19-3 33 0m18 0h21"/>
+    <g transform="translate(338 0)"><use href="#desk"/><path fill="#191919" d="M155 105l16-17h92v8l-9 17h-99Z"/><path fill="none" stroke="white" stroke-width="1.6" d="M159 105h94l7-13"/></g>
+    <path d="M660 40l9 9 18-21m-35 12 9 9"/>
+  </g>
+  <text x="65" y="47" font-size="23" font-weight="bold">ORD-8472 · Before Monday</text>
+  <g text-anchor="middle">
+    <g font-weight="bold"><text x="210" y="175">Oak · Amsterdam</text><text x="548" y="175">Black · Utrecht</text></g>
+    <text x="210" y="205">Saturday delivery</text><text x="548" y="205">Friday collection</text>
+    <text x="210" y="235">€45 extra</text><text x="548" y="235">14:00–18:00 · Free</text>
+  </g>
+</svg>

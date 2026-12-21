@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 242" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" fill="#303945">
+  <rect width="760" height="242" fill="white"/>
+  <g font-weight="bold"><text x="115" y="28">More prescribed</text><text x="640" y="28">More discretionary</text></g>
+  <path stroke="#303945" stroke-width="2" d="M24 51H736l-12 -6v12l12 -6M115 45v12M380 45v12M640 45v12"/>
+  <text x="115" y="82">Look up stock</text><text x="380" y="82">Fulfill a replacement</text><text x="640" y="82">Resolve a complaint</text>
+  <g font-size="16"><text x="115" y="106">Operation</text><text x="380" y="106">Process</text><text x="640" y="106">Case</text></g>
+  <rect x="16" y="127" width="728" height="100" rx="15" fill="#dbe6ef"/>
+  <text x="380" y="154" font-weight="bold">How can the agent help?</text>
+  <path stroke="#8196a8" d="M235 166v47m287 -47v47"/>
+  <text x="115" y="195">Invoke a tool</text>
+  <text x="380" y="184">Request a replacement</text><text x="380" y="207">or check its progress</text>
+  <text x="635" y="184">Help Bob compare</text><text x="635" y="207">alternatives</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 544" width="1150" font-family="Arial,sans-serif" font-size="17" fill="#303945" text-anchor="middle">
+  <defs>
+    <marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker>
+    <marker id="s" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker>
+  </defs>
+  <rect width="1150" height="544" fill="white"/>
+  <line x1="80" y1="56" x2="80" y2="530" stroke="#8b939b" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="418" y1="56" x2="418" y2="530" stroke="#8b939b" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="748" y1="56" x2="748" y2="530" stroke="#8b939b" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="925.5" y1="56" x2="925.5" y2="530" stroke="#8b939b" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="1069.5" y1="56" x2="1069.5" y2="530" stroke="#8b939b" stroke-width="1" stroke-dasharray="5 5"/>
+  <rect x="5" y="14" width="150" height="42" fill="#374151"/>
+  <text x="80" y="41" fill="white" font-weight="bold">Bob’s browser</text>
+  <rect x="347" y="14" width="142" height="42" fill="#374151"/>
+  <text x="418" y="41" fill="white" font-weight="bold">Orchestrator</text>
+  <rect x="654.5" y="14" width="187" height="42" fill="#374151"/>
+  <text x="748" y="41" fill="white" font-weight="bold">Identity provider</text>
+  <rect x="865.5" y="14" width="120" height="42" fill="#374151"/>
+  <text x="925.5" y="41" fill="white" font-weight="bold">Orders</text>
+  <rect x="1009.5" y="14" width="120" height="42" fill="#374151"/>
+  <text x="1069.5" y="41" fill="white" font-weight="bold">Customer</text>
+  <path d="M83 92H415" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="249" y="83" font-size="16">Request + access token for Orchestrator</text>
+  <path d="M421 140H745" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="583" y="131" font-size="16" text-anchor="middle">Token for Orders on behalf of Bob</text>
+  <path d="M745 188H421" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="583" y="179" font-size="16" text-anchor="middle">Access token for Orders</text>
+  <path d="M421 236H922.5" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="671.75" y="227" font-size="16">RequestReplacement + Orders token</text>
+  <path d="M922.5 284H421" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="671.75" y="275" font-size="16" text-anchor="middle">Accepted</text>
+  <path d="M421 332H745" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="583" y="323" font-size="16" text-anchor="middle">Token for Customer on behalf of Bob</text>
+  <path d="M745 380H421" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="583" y="371" font-size="16" text-anchor="middle">Access token for Customer</text>
+  <path d="M421 428H1066.5" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="743.75" y="419" font-size="16">AwardGoodwillPoints + Customer token</text>
+  <path d="M1066.5 476H421" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="743.75" y="467" font-size="16" text-anchor="middle">Updated balance</text>
+</svg>

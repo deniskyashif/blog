@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 320">
+  <rect width="760" height="320" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- On his way out -->
+    <path d="M18 292h310m-244 12h108M236 292V26h92v266M328 27l-69 23v232l69 10Z"/>
+    <circle cx="275" cy="170" r="5"/><path stroke-width="2" d="M290 94h23l-10-9m10 9-10 9"/>
+    <path fill="#191919" d="M133 195l-20 32-53 19 3 13 65-10 25-22 47 57 15-6-34-75Z"/>
+    <path d="M198 282l16-6q32 2 26 13l-39 2Zm-135-40 3 20q-4 25-14 20l-6-36Z"/>
+    <path fill="#191919" d="M144 105q-30 10-29 58l-20 41 95 10-13-95-11-14Z"/>
+    <path d="M142 93v17l-10 5 33 33 12-32-7-6-1-18Z"/>
+    <g transform="translate(-133 -54) scale(.78)">
+      <path fill="#191919" d="M334 198q-21 -34 4 -54 1 -23 34 -23 24 -20 43 8 31 -12 38 9 11 23 -22 25l-10 40Z"/>
+      <path d="M342 162q28 4 46 -22 6 24 29 23Q419 222 380 222q-32 0 -38 -37Z"/>
+      <path fill="none" d="M357 170q6 -4 11 -2m27 -1 10 2m-39 8v3m35 -4v3m-19 -2 5 11 -6 2m-7 10q10 9 20 -3"/>
+    </g>
+    <path d="M143 133l-20 46-46 17-5-16 32-16 16-38M180 126l27 21 29-6 5 15-36 14-22-10M237 142q6-16 9-6 18 1-5 20Z"/>
+    <g transform="rotate(-12 76 192)"><path d="M56 207v-17h33v17"/><rect x="29" y="202" width="84" height="49" fill="#191919" stroke="white" rx="5"/><path stroke="white" d="M35 217h72m-39-3h7v8h-7Z"/><path d="M68 183q-17 16 5 16 16-1 9-12Z"/></g>
+    <!-- Time passes -->
+    <circle cx="380" cy="67" r="39"/><path d="M380 35v4m32 28h-4m-28 32v-4m-32-28h4M380 91V67l13 13M380 122v165"/>
+    <!-- Warehouse -->
+    <path stroke-width="1.6" d="M423 291h321m-206 13h153M441 192V35h282v157M441 97h282M453 97V54h57v43m-28-43v16m36 27V44h68v53m-34-53v19m96 34V55h63v42m-31-42v15"/>
+    <path fill="#191919" d="M559 218l-13 62h19l26-54 26 54h20l-12-68Z"/>
+    <path d="M546 277q-27 6-19 13h38v-13Zm70 0v13h40q5-8-20-13ZM539 202l9-51q5-18 37-18 40 0 45 24l8 50Z"/>
+    <path fill="#191919" d="M558 142l12-7 14 36 17-36 13 6-14 45h-28Z"/>
+    <path d="M555 96q0 47 33 46t28-41Z"/>
+    <path fill="#191919" d="M544 98q0-38 38-39t38 39l-80 5q-13-6 4-5Z"/>
+    <path stroke="white" d="M576 68q-10 6-10 22m18-22v21"/><path d="M565 110v2m28-3v2m-15 3-3 7h5m-8 6q10 7 16-2"/>
+    <path d="M486 228v47h12v-47m195 0v47h12v-57M460 176h241v52H460Zm0 0 21-16h234l-14 16m0 52 14-14v-54M471 228v62h12v-62m195 0v62h12v-62"/>
+    <path d="M547 151l-39 10 9 19 21-5 14-9m76-15 35 9-7 20-19-5-12-9M508 162q-17 2-12 19 13 18 21-1Zm155-2q19 4 13 21-9 17-20-1Z"/>
+    <rect x="517" y="185" width="130" height="34" rx="3"/>
+  </g>
+  <text x="582" y="208" font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold" font-size="19">ORD-8472</text>
+</svg>

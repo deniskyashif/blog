@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 234" fill="#191919" font-family="Arial,sans-serif" font-size="21">
+  <rect width="720" height="234" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#191919" d="M50 37Q50 21 68 21L659 19Q678 19 678 37L676 198Q676 216 658 216L68 219Q50 219 50 201Z"/>
+    <path d="M43 30Q43 14 61 14L652 12Q671 12 671 30L669 191Q669 209 651 209L61 212Q43 212 43 194Z"/>
+    <path d="M44 71Q336 69 670 71"/>
+    <path d="M70 50l4-5v-8a12 12 0 0 1 24 0v8l5 5Zm12 5q4 7 8 0M64 29l-5-6m49 5 5-7"/>
+    <circle cx="492" cy="107" r="14"/><path d="M492 98v10l7 4"/>
+    <rect x="71" y="146" width="171" height="45" rx="16" transform="rotate(-.7 156 168)"/>
+    <rect x="269" y="146" width="195" height="45" rx="16" fill="#191919" transform="rotate(.5 366 168)"/>
+    <rect x="491" y="146" width="149" height="45" rx="16" transform="rotate(-.6 565 168)"/>
+    <path d="M211 177l9 43 8-17 18-1Z"/>
+  </g>
+  <text x="132" y="51" font-weight="bold" font-size="24">ORD-8472 · Warehouse approval</text>
+  <text x="72" y="114">AMS-01 · €45 additional shipping</text><text x="518" y="114" font-size="19">Expires 16:50</text>
+  <g text-anchor="middle"><text x="156" y="176">Investigate</text><text x="366" y="176" font-weight="bold" fill="white">Approve €45</text><text x="565" y="176">Decline</text></g>
+</svg>

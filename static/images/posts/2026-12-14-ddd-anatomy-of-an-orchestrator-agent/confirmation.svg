@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 270" font-family="Arial,sans-serif" font-size="20" fill="#191919">
+  <rect width="640" height="270" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path fill="#191919" d="M57 35Q56 20 72 20L570 18Q591 18 590 36L589 236Q589 254 573 254L72 256Q57 256 57 240Z"/>
+    <path d="M50 28Q49 13 65 13L563 11Q584 11 583 29L582 229Q582 247 566 247L65 249Q50 249 50 233Z"/>
+    <path d="M51 69Q280 67 582 69M17 45l18 3m-8-24 12 11m-19 32 16-6"/>
+    <path d="M96 26l5 10 12 2-9 8 2 12-10-6-11 6 2-12-9-8 13-2Z"/>
+    <path d="M73 187Q288 189 559 186" stroke-width="1.6" stroke-dasharray="5 6"/>
+    <rect x="295" y="198" width="113" height="39" rx="14" transform="rotate(-1 352 218)"/>
+    <rect x="420" y="198" width="138" height="39" rx="14" fill="#191919" transform="rotate(.5 489 218)"/>
+    <path d="M537 225l5 39 9-13 17 1Z"/>
+  </g>
+  <text x="131" y="48" font-size="23" font-weight="bold">Award goodwill points?</text>
+  <text x="82" y="102">Customer</text><text x="82" y="134">Points</text><text x="82" y="166">Award ID</text>
+  <g text-anchor="end" font-weight="bold"><text x="548" y="102">CUST-901</text><text x="548" y="134">100</text><text x="548" y="166">ORD-8472</text></g>
+  <g text-anchor="middle"><text x="352" y="225">Reject</text><text x="489" y="225" fill="white" font-weight="bold">Approve</text></g>
+</svg>

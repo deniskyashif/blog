@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" width="560" font-family="Arial,sans-serif" font-size="17" fill="#303945" text-anchor="middle">
+  <defs>
+    <marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker>
+    <marker id="s" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker>
+  </defs>
+  <rect width="560" height="470" fill="white"/>
+  <rect x="210" y="15" width="140" height="44" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="280" y="43">Alice</text>
+  <rect x="30" y="110" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="140" y="140">Investigate</text>
+  <rect x="310" y="110" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="420" y="140">Approve or decline</text>
+  <rect x="30" y="200" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="140" y="220">Agent runtime</text>
+  <text x="140" y="239" font-size="14">Uses a language model</text>
+  <rect x="310" y="200" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="420" y="220">Work API</text>
+  <text x="420" y="239" font-size="14">No language model</text>
+  <rect x="30" y="290" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="140" y="320">GetDeliveryOptions</text>
+  <rect x="310" y="290" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="420" y="319" font-size="16">DecideWarehouseChange</text>
+  <rect x="30" y="365" width="500" height="40" rx="8" fill="#dbe6ef" stroke="#384251" stroke-width="2"/>
+  <text x="280" y="391">Shared tool registry and MCP client</text>
+  <rect x="200" y="430" width="160" height="34" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
+  <text x="280" y="453">Fulfillment</text>
+  <path d="M250 59V85H140V110" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M310 59V85H420V110" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M140 158V200" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M420 158V200" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M140 248V290" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M420 248V290" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M140 338V365" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M420 338V365" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M280 405V430" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+</svg>

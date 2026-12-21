@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 285">
+  <rect width="760" height="285" fill="white"/>
+  <g fill="white" stroke="#191919" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bob's vacant chair and headset -->
+    <g stroke-width="2.5" transform="translate(0 10) scale(.83)">
+      <path d="M16 247h252m-204 12h116M87 187h182v10H87Zm34 10v49m127-49v49M172 187l17-11v-22h25v22l16 11Z"/>
+      <path d="M29 208l-5-108q-1-15 12-15h66q13 0 12 16l-6 107ZM29 208h90v10H29Zm12 10-5 28m69-28 5 28"/>
+      <rect x="136" y="69" width="132" height="92" rx="6"/><path fill="#191919" d="M144 77h116v72H144Z"/>
+      <path fill="none" stroke-width="4" d="M42 120q-4-48 27-48t28 49m0 9q-1 14-22 15"/>
+      <rect x="35" y="114" width="14" height="20" rx="4"/><rect x="89" y="114" width="14" height="20" rx="4"/>
+      <path stroke="white" fill="none" d="M196 107v10m-5-8a8 8 0 1 0 10 0"/>
+    </g>
+    <!-- Alice and coffee -->
+    <path d="M309 253l-6-77q-1-11 13-11h68v88Z"/>
+    <path fill="#191919" d="M337 163Q297 41 393 38q54-2 58 74 3 39 16 59Z"/>
+    <circle cx="345" cy="52" r="27" fill="#191919"/>
+    <path d="M319 254l11-67q1-26 50-36l38 1q38 3 49 40l14 62Z"/>
+    <path d="M376 125v27l-14 6 36 42 30-44-16-6v-22Z"/>
+    <path d="M362 98q-21-8-10 12l10 6q12 33 43 27 36-2 38-40l-1-23q-27-4-41-21-19 14-39 21Z"/>
+    <g fill="none"><circle cx="391" cy="102" r="15"/><circle cx="427" cy="100" r="13"/><path d="M361 95l15 5m30 2 8-1m-18 1v2m35-5v2m-32 23q9 4 17-4m-6-14-3 8 6 1m-28-35 10-2m20 1 9 1"/></g>
+    <circle cx="356" cy="117" r="4"/>
+    <path fill="#191919" d="M358 183l41 28 39-34 12 78h-97Z"/>
+    <path d="M338 183l-23 34-15-31-19 7 15 52q10 15 27 5l27-37"/>
+    <path d="M284 160q16-8 18 5t-18 12M246 149h40l-3 39q-16 11-34 0Z"/>
+    <path d="M284 171q29-2 16 16l-18 6q-11-8 2-22Z"/>
+    <path fill="none" stroke-width="2" d="M258 139q8-8 0-16t1-17m13 33q7-6 1-12t1-11"/>
+    <!-- Laptop and pending work -->
+    <path d="M450 191l17 29 35 6-3 18h-51l-14-19"/>
+    <path d="M491 229q18-13 28 0l10 15h-41Z"/>
+    <path d="M412 244h106l26-102h147l-24 112H430Z"/>
+    <path fill="#191919" d="M518 244l26-102h147l-24 112H516Z"/>
+    <circle cx="604" cy="198" r="8"/>
+    <path d="M507 17h188q28 0 28 28v32q0 25-28 25h-62l-32 29 4-29h-98q-26 0-26-25V45q0-28 26-28Z"/>
+    <path d="M238 255h502m-409 13h182m-6-156-8 11m0-19-17 2m222 33 12-8m-9 20 17 2"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#191919"><text x="602" y="50" font-size="19">ORD-8472</text><text x="602" y="80" font-weight="bold" font-size="23">Approve €45?</text></g>
+</svg>
