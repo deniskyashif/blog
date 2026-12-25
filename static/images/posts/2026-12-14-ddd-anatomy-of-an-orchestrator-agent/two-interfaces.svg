@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" font-family="Arial,sans-serif" font-size="17" fill="#303945" text-anchor="middle">
   <defs>
-    <marker id="a" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker>
-    <marker id="s" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#374151" d="M0 0L8 4 0 8Z"/></marker>
+    <marker id="a" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="12" refY="6"><path fill="#374151" d="M0 0L12 6 0 12Z"/></marker>
   </defs>
   <rect width="860" height="230" fill="white"/>
   <rect x="220" y="10" width="620" height="210" rx="9" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
@@ -13,15 +12,15 @@
   <rect x="240" y="40" width="150" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="315" y="71">HTTP endpoint</text>
   <rect x="240" y="150" width="150" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
-  <text x="315" y="181">MCP server</text>
+  <text x="315" y="181">MCP tool</text>
   <rect x="430" y="95" width="190" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="525" y="126">RequestReplacement</text>
   <path d="M650 100v40a85 10 0 0 0 170 0v-40" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <ellipse cx="735" cy="100" rx="85" ry="10" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="735" y="130">Orders database</text>
-  <path d="M190 65H240" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M190 175H240" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M390 65H415V110H440" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M390 175H415V130H440" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M620 120H650" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M190 65H236" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M190 175H236" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M390 65H402V110H426" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M390 175H402V130H426" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M620 120H646" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
 </svg>

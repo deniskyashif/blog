@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" viewBox="0 0 960 518" fill="#191919" font-family="Arial,sans-serif" font-size="19" role="img" aria-labelledby="title desc">
+  <title id="title">Alice's workbench</title>
+  <desc id="desc">An investigation compares two desks. The original offer and the manager's decision controls remain visible beside it.</desc>
+  <rect width="960" height="518" fill="white"/>
+  <g stroke="#191919" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="21" y="22" width="925" height="482" rx="16"/>
+    <path fill="white" d="M32 14L922 12Q938 12 938 29L936 478Q936 495 919 495L31 497Q14 497 14 478L16 31Q16 14 32 14Z"/>
+    <path fill="none" d="M17 68Q475 70 937 67M589 69L588 495"/>
+    <path fill="#dbe6ef" d="M95 125H550Q566 125 566 140V192Q566 205 550 205H535L542 221L514 205H95Q79 205 79 189V141Q79 125 95 125Z"/>
+    <rect x="38" y="236" width="522" height="158" rx="12" fill="white"/>
+    <path stroke-width="2" d="M298 247L299 382"/>
+    <g id="desk" fill="white"><path d="M121 269L137 251H216L205 269Z"/><path d="M121 269H205V276H121ZM205 269L216 251V258L205 276ZM127 276V301H133V276M193 276V301H199V276M144 276V288M209 271V288"/></g>
+    <use href="#desk" x="260"/><path d="M381 269L397 251H476L465 269Z"/>
+    <rect x="38" y="423" width="522" height="49" rx="22" fill="white"/>
+    <path fill="none" d="M528 459V436M517 447L528 436L539 447"/>
+    <rect x="613" y="126" width="300" height="315" rx="12" fill="white"/>
+    <path fill="none" stroke-width="2" d="M630 181H895"/>
+    <rect x="631" y="310" width="264" height="44" rx="9" fill="#dbe6ef"/>
+    <rect x="631" y="372" width="147" height="46" rx="9"/>
+    <rect x="790" y="372" width="105" height="46" rx="9" fill="white"/>
+  </g>
+  <g font-weight="bold" font-size="22"><text x="38" y="49">Customer Support</text><text x="38" y="106">Investigation · ORD-8472</text><text x="614" y="106">Work inbox (1)</text></g>
+  <text x="911" y="48" text-anchor="end">Alice · Store manager</text>
+  <text x="100" y="157">Can we deliver before Monday for less than €45?</text><text x="100" y="185">What if Emma collects the desk?</text>
+  <g text-anchor="middle">
+    <g font-weight="bold"><text x="168" y="328">Oak · Amsterdam</text><text x="429" y="328">Black · Utrecht</text></g>
+    <text x="168" y="354">Saturday delivery</text><text x="429" y="354">Friday collection</text>
+    <text x="168" y="379">€45 extra</text><text x="429" y="379">14:00–18:00 · Free</text>
+    <text x="763" y="339">Investigate</text><text x="704" y="402" fill="white" font-weight="bold">Approve €45</text><text x="842" y="402">Decline</text>
+  </g>
+  <text x="59" y="454" fill="#555">Ask a follow-up…</text>
+  <text x="633" y="161" font-weight="bold">ORD-8472 · Shipping</text>
+  <text x="633" y="212">Oak desk from Amsterdam</text><text x="633" y="245">Additional cost: €45</text><text x="633" y="278">Hold expires at 16:50</text>
+</svg>

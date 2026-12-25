@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" viewBox="0 0 990 544" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" fill="#303945" role="img" aria-labelledby="title desc">
+  <title id="title">One tool contract, three implementations</title>
+  <desc id="desc">The orchestrator discovers and invokes tools. Each server determines how to perform the operation and what to return.</desc>
+  <defs><marker id="a" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path fill="#374151" d="M0 0L7 3.5 0 7Z"/></marker></defs>
+  <rect width="990" height="544" fill="white"/>
+  <rect x="15" y="12" width="960" height="54" rx="10" fill="#374151" stroke="#374151" stroke-width="2"/>
+  <text x="495" y="45" font-size="18" font-weight="bold" fill="white">Orchestrator · MCP clients</text>
+  <path d="M170 66V125" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="240" y="101" font-size="16">tools/call</text>
+  <rect x="15" y="125" width="310" height="265" rx="10" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="170" y="154" font-size="19" font-weight="bold">Inventory</text>
+  <rect x="27" y="170" width="286" height="46" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="170" y="199" font-size="17" font-weight="bold">GetStockLevel</text>
+  <path d="M170 216V246" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="27" y="246" width="286" height="74" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
+  <text x="170" y="277" font-size="18">Stock query</text>
+  <text x="170" y="300" font-size="16">Read the warehouse balance</text>
+  <text x="170" y="346" font-size="15">Response to the caller</text>
+  <text x="170" y="373" font-size="17" font-weight="bold">Stock snapshot</text>
+  <path d="M495 66V125" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="565" y="101" font-size="16">tools/call</text>
+  <rect x="340" y="125" width="310" height="265" rx="10" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="495" y="154" font-size="19" font-weight="bold">Orders</text>
+  <rect x="352" y="170" width="286" height="46" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="495" y="199" font-size="17" font-weight="bold">RequestReplacement</text>
+  <path d="M495 216V246" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="352" y="246" width="286" height="74" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
+  <text x="495" y="277" font-size="18">Accept the request</text>
+  <text x="495" y="300" font-size="16">Record the event in the outbox</text>
+  <text x="495" y="346" font-size="15">Response to the caller</text>
+  <text x="495" y="373" font-size="17" font-weight="bold">Request accepted</text>
+  <path d="M495 390V456" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="510" y="429" text-anchor="start" font-size="16">OrderReadyForFulfillment</text>
+  <rect x="340" y="456" width="310" height="72" rx="10" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="495" y="484" font-size="19" font-weight="bold">Fulfillment</text>
+  <text x="495" y="511" font-size="17">Start the saga</text>
+  <path d="M820 66V125" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="890" y="101" font-size="16">tools/call</text>
+  <rect x="665" y="125" width="310" height="265" rx="10" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="820" y="154" font-size="19" font-weight="bold">Customer · proposed</text>
+  <rect x="677" y="170" width="286" height="46" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="820" y="199" font-size="17" font-weight="bold">InvestigateCustomerHistory</text>
+  <path d="M820 216V246" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="677" y="246" width="286" height="74" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
+  <text x="820" y="277" font-size="18">Specialized agent</text>
+  <text x="820" y="300" font-size="16">Search correspondence</text>
+  <text x="820" y="346" font-size="15">Response to the caller</text>
+  <text x="820" y="373" font-size="17" font-weight="bold">Findings with references</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 440" fill="#191919" font-family="Arial,sans-serif" font-size="20" role="img" aria-labelledby="title desc">
+  <title id="title">Bob's workbench</title>
+  <desc id="desc">Bob asks about replacements for order ORD-8472. Two options meet Emma's deadline. Neither desk has been reserved.</desc>
+  <rect width="760" height="440" fill="white"/>
+  <g stroke="#191919" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="21" y="22" width="725" height="404" rx="16"/>
+    <path fill="white" d="M32 14L722 12Q738 12 738 29L736 400Q736 417 719 417L31 419Q14 419 14 400L16 31Q16 14 32 14Z"/>
+    <path fill="none" d="M17 68Q375 70 737 67"/>
+    <path fill="#dbe6ef" d="M162 90H696Q712 90 712 106V151Q712 166 696 166H681L688 181L660 166H162Q146 166 146 150V106Q146 90 162 90Z"/>
+    <rect x="40" y="192" width="670" height="116" rx="12" fill="white"/>
+    <path fill="none" stroke-width="2" d="M41 233Q376 231 709 233M190 193V307M375 193L374 307M559 193V307"/>
+    <path fill="none" stroke-width="1.2" stroke-opacity=".35" d="M41 271Q376 269 709 271"/>
+    <rect x="40" y="350" width="670" height="48" rx="23" fill="white"/>
+    <path fill="none" d="M678 385V362M667 373L678 362L689 373"/>
+  </g>
+  <text x="40" y="49" font-size="22" font-weight="bold">Customer Support</text>
+  <text x="710" y="48" text-anchor="end">Bob</text>
+  <text x="167" y="120">Emma's desk on ORD-8472 was damaged.</text>
+  <text x="167" y="148">What could she get before Monday? Include collection.</text>
+  <g font-weight="bold">
+    <text x="59" y="219">Finish</text><text x="209" y="219">Warehouse</text><text x="394" y="219">Option</text><text x="578" y="219">When</text>
+  </g>
+  <text x="59" y="261">Oak</text><text x="209" y="261">Amsterdam</text><text x="394" y="261">Delivery</text><text x="578" y="261">Saturday</text>
+  <text x="59" y="292">Black</text><text x="209" y="292">Utrecht</text><text x="394" y="292">Collection</text><text x="578" y="292">Friday</text>
+  <text x="42" y="334" font-size="18">Neither desk has been reserved.</text>
+  <text x="60" y="381" fill="#555">Ask a follow-up…</text>
+</svg>
