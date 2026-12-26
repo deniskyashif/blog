@@ -37,7 +37,7 @@
   <path d="M820 66V125" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
   <text x="890" y="101" font-size="16">tools/call</text>
   <rect x="665" y="125" width="310" height="265" rx="10" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
-  <text x="820" y="154" font-size="19" font-weight="bold">Customer · proposed</text>
+  <text x="820" y="154" font-size="19" font-weight="bold">Customer</text>
   <rect x="677" y="170" width="286" height="46" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
   <text x="820" y="199" font-size="17" font-weight="bold">InvestigateCustomerHistory</text>
   <path d="M820 216V246" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>

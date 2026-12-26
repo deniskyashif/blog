@@ -22,7 +22,7 @@
   <rect x="348" y="132" width="264" height="54" rx="10" fill="#374151" stroke="#374151" stroke-width="2"/>
   <text x="480" y="165" font-size="18" font-weight="bold" fill="white">Fulfillment saga</text>
   <path d="M480 186V210" fill="none" stroke="#374151" stroke-width="2"/>
-  <text x="480" y="231" font-size="17" font-weight="bold">Fulfillment’s service identity</text>
+  <text x="480" y="231" font-size="17" font-weight="bold">Fulfillment’s workload identity</text>
   <path d="M480 242V270" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <rect x="348" y="270" width="264" height="70" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
   <text x="480" y="299" font-size="18">Inventory</text>

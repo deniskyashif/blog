@@ -1,44 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" viewBox="0 0 980 520" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" fill="#303945" role="img" aria-labelledby="title desc">
-  <title id="title">The agent harness inside the orchestrator</title>
-  <desc id="desc">The runtime uses the session, the model and a selection of tools. The registry supplies descriptions and dispatches calls through MCP clients.</desc>
+  <title id="title">The orchestrator agent and its dependencies</title>
+  <desc id="desc">The Chat API loads and saves the session and runs the agent. The context provider matches skills and selects tools from the registry. The runtime calls the model and uses the registry to invoke tools through MCP clients.</desc>
   <defs><marker id="a" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path fill="#374151" d="M0 0L7 3.5 0 7Z"/></marker></defs>
   <rect width="980" height="520" fill="white"/>
-  <path d="M222 12H948Q958 12 958 22V386Q958 396 948 396H510V510H212V22Q212 12 222 12Z" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
-  <text x="585" y="42" font-size="20" font-weight="bold">Agent harness in the orchestrator application</text>
+  <path d="M262 12H948Q958 12 958 22V386Q958 396 948 396H490V510H252V22Q252 12 262 12Z" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="605" y="42" font-size="20" font-weight="bold">Orchestrator application</text>
   <rect x="14" y="67" width="154" height="74" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
   <text x="91" y="98" font-size="18">Workbench</text>
-  <text x="91" y="121" font-size="16">Bob’s question</text>
+  <text x="91" y="121" font-size="16">(Browser)</text>
   <rect x="14" y="190" width="154" height="66" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
   <text x="91" y="229" font-size="17">Language model</text>
-  <rect x="246" y="67" width="210" height="74" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
-  <text x="351" y="98" font-size="18">Chat API</text>
-  <text x="351" y="121" font-size="16">Check session owner</text>
-  <path d="M168 104H246" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-  <rect x="246" y="190" width="210" height="66" rx="10" fill="#374151" stroke="#374151" stroke-width="2"/>
-  <text x="351" y="229" font-size="18" font-weight="bold" fill="white">Agent runtime</text>
-  <path d="M351 141V190" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-  <path d="M168 223H246" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-  <rect x="542" y="67" width="374" height="74" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
-  <text x="729" y="98" font-size="18" font-weight="bold">Session store</text>
-  <text x="729" y="121" font-size="16">Conversation history and pending requests</text>
-  <path d="M456 104H542" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-  <rect x="542" y="190" width="374" height="66" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
-  <text x="729" y="229" font-size="17" font-weight="bold">Context assembly and tool selection</text>
-  <path d="M729 141V190" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M542 223H456" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <rect x="679" y="312" width="237" height="60" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
-  <text x="797" y="348" font-size="18">Skills and permissions</text>
-  <path d="M798 312V256" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <rect x="246" y="312" width="210" height="60" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
-  <text x="351" y="348" font-size="18">Tool registry</text>
-  <path d="M351 256V312" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <text x="403" y="289" font-size="16">Invoke</text>
-  <path d="M456 342H590V256" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <text x="524" y="334" font-size="16">Descriptions</text>
-  <rect x="246" y="440" width="210" height="60" rx="10" fill="#374151" stroke="#374151" stroke-width="2"/>
-  <text x="351" y="476" font-size="18" font-weight="bold" fill="white">MCP clients</text>
-  <path d="M351 372V440" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-  <path d="M456 470H602" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="276" y="67" width="190" height="74" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="371" y="98">Chat API</text>
+  <text x="371" y="121" font-size="16">Check session owner</text>
+  <path d="M168 104H276" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="210" y="95" font-size="16">HTTP</text>
+  <rect x="276" y="190" width="190" height="66" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="371" y="218" font-weight="bold">Agent runtime</text>
+  <text x="371" y="240" font-size="16">Execution loop</text>
+  <path d="M371 141V190" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="400" y="171" font-size="16">Run</text>
+  <path d="M276 223H168" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="210" y="214" font-size="16">Generate</text>
+  <rect x="620" y="67" width="308" height="74" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="774" y="98" font-weight="bold">Session store</text>
+  <text x="774" y="121" font-size="16">History and pending proposals</text>
+  <path d="M466 104H620" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="543" y="95" font-size="16">Load / Save</text>
+  <rect x="620" y="190" width="308" height="66" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="774" y="218" font-weight="bold">Context provider</text>
+  <text x="774" y="240" font-size="16">Skill matching and tool selection</text>
+  <path d="M466 223H620" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="543" y="214" font-size="16">Prepare context</text>
+  <rect x="679" y="312" width="237" height="60" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="797" y="348">Skills</text>
+  <path d="M798 256V312" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="835" y="289" font-size="16">Match</text>
+  <rect x="276" y="312" width="190" height="60" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="371" y="348">Tool registry</text>
+  <path d="M371 256V312" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="408" y="289" font-size="16">Invoke</text>
+  <path d="M650 256V342H466" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="558" y="334" font-size="16">List tools</text>
+  <rect x="276" y="440" width="190" height="60" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
+  <text x="371" y="476" font-size="18" font-weight="bold">MCP clients</text>
+  <path d="M371 372V440" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M466 470H602" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <text x="556" y="457" font-size="16">MCP</text>
   <rect x="602" y="433" width="344" height="74" rx="10" fill="white" stroke="#374151" stroke-width="2"/>
   <text x="774" y="464" font-size="18">Bounded contexts</text>

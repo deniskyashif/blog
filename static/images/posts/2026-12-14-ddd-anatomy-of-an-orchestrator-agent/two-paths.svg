@@ -16,21 +16,20 @@
   <rect x="310" y="200" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="420" y="220">Work API</text>
   <text x="420" y="239" font-size="14">No language model</text>
-  <rect x="30" y="290" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
-  <text x="140" y="320">GetDeliveryOptions</text>
-  <rect x="310" y="290" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
-  <text x="420" y="319" font-size="16">DecideWarehouseChange</text>
-  <rect x="30" y="365" width="500" height="40" rx="8" fill="#dbe6ef" stroke="#384251" stroke-width="2"/>
-  <text x="280" y="391">Shared tool registry and MCP client</text>
-  <rect x="200" y="430" width="160" height="34" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
-  <text x="280" y="453">Fulfillment</text>
+  <rect x="30" y="290" width="500" height="40" rx="8" fill="#dbe6ef" stroke="#384251" stroke-width="2"/>
+  <text x="280" y="316">Shared tool registry and MCP client</text>
+  <rect x="10" y="355" width="540" height="105" rx="10" fill="#f2f5f7" stroke="#384251" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="280" y="381" font-weight="bold">Fulfillment</text>
+  <rect x="30" y="397" width="220" height="48" rx="8" fill="white" stroke="#384251" stroke-width="2"/>
+  <text x="140" y="427">GetDeliveryOptions</text>
+  <rect x="310" y="397" width="220" height="48" rx="8" fill="white" stroke="#384251" stroke-width="2"/>
+  <text x="420" y="427" font-size="16">DecideWarehouseChange</text>
   <path d="M250 59V85H140V110" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M310 59V85H420V110" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M140 158V200" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M420 158V200" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M140 248V290" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M420 248V290" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M140 338V365" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M420 338V365" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
-  <path d="M280 405V430" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M140 330V397" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M420 330V397" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
 </svg>

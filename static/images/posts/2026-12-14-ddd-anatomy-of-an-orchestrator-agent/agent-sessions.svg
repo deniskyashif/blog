@@ -23,6 +23,5 @@
   <path d="M578 223H646V181H697" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <text x="428" y="167" font-size="16" font-weight="bold">Shared session database</text>
   <rect x="697" y="105" width="165" height="112" rx="10" fill="#374151" stroke="#374151" stroke-width="2"/>
-  <text x="779" y="155" font-size="18" font-weight="bold" fill="white">Shared agent</text>
-  <text x="779" y="178" font-size="16" fill="white">RunAsync</text>
+  <text x="779" y="165" font-size="18" font-weight="bold" fill="white">Agent</text>
 </svg>

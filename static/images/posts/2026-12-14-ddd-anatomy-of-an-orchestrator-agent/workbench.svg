@@ -19,7 +19,7 @@
     <rect x="631" y="372" width="147" height="46" rx="9"/>
     <rect x="790" y="372" width="105" height="46" rx="9" fill="white"/>
   </g>
-  <g font-weight="bold" font-size="22"><text x="38" y="49">Customer Support</text><text x="38" y="106">Investigation · ORD-8472</text><text x="614" y="106">Work inbox (1)</text></g>
+  <g font-weight="bold" font-size="22"><text x="38" y="49">Workbench</text><text x="38" y="106">Alice’s investigation · ORD-8472</text><text x="614" y="106">Work inbox (1)</text></g>
   <text x="911" y="48" text-anchor="end">Alice · Store manager</text>
   <text x="100" y="157">Can we deliver before Monday for less than €45?</text><text x="100" y="185">What if Emma collects the desk?</text>
   <g text-anchor="middle">

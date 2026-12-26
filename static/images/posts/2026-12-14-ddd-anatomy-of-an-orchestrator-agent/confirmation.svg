@@ -13,5 +13,5 @@
   <text x="131" y="48" font-size="23" font-weight="bold">Award goodwill points?</text>
   <text x="82" y="102">Customer</text><text x="82" y="134">Points</text><text x="82" y="166">Award ID</text>
   <g text-anchor="end" font-weight="bold"><text x="548" y="102">CUST-901</text><text x="548" y="134">100</text><text x="548" y="166">ORD-8472</text></g>
-  <g text-anchor="middle"><text x="352" y="225">Reject</text><text x="489" y="225" fill="white" font-weight="bold">Approve</text></g>
+  <g text-anchor="middle"><text x="352" y="225">Cancel</text><text x="489" y="225" fill="white" font-weight="bold">Confirm</text></g>
 </svg>
