@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 800 420">
+  <title>A robot conductor coordinates Orders, Inventory, Fulfillment and Customer</title>
+  <defs>
+    <g id="app">
+      <rect width="138" height="112" rx="9"/>
+      <path fill="#191919" d="M0 19V9Q0 0 9 0H129Q138 0 138 9V19Z"/>
+      <path stroke="white" stroke-dasharray="1 7" d="M11 10h18"/>
+    </g>
+  </defs>
+  <rect width="800" height="420" fill="white"/>
+  <g stroke="#191919" stroke-width="3.5" fill="white" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#dc601d" stroke-width="5" fill="none">
+      <path d="M217 114H284Q306 114 306 136V149Q306 165 322 165H350M583 114H516Q494 114 494 136V149Q494 165 478 165H450"/>
+      <path d="M193 294H220Q238 294 238 312T256 330H356M607 294H580Q562 294 562 312T544 330H444"/>
+    </g>
+    <!-- Orders and Inventory -->
+    <g transform="translate(79 58)">
+      <use xlink:href="#app"/>
+      <path d="M44 34l5 3 5-3 5 3 5-3 5 3 5-3 5 3 5-3 5 3 5-3v63l-5-3-5 3-5-3-5 3-5-3-5 3-5-3-5 3-5-3-5 3Z"/>
+      <path d="M56 49h26M56 59h17"/>
+      <path stroke="#dc601d" stroke-width="5" d="M59 76l7 7 13-15"/>
+    </g>
+    <g transform="translate(583 58)">
+      <use xlink:href="#app"/>
+      <path d="M40 49l29-15 29 15v33L69 98 40 82Zm0 0 29 16 29-16M69 65v33"/>
+      <path fill="#dc601d" d="M51 43l10-5 29 15v15l-10 5V59Z" stroke-width="2.5"/>
+    </g>
+    <!-- Customer and Fulfillment -->
+    <g transform="translate(55 238)">
+      <use xlink:href="#app"/>
+      <circle cx="69" cy="52" r="16"/>
+      <path fill="#dc601d" d="M37 95C39 63 99 63 101 95Z"/>
+    </g>
+    <g transform="translate(607 238)">
+      <use xlink:href="#app"/>
+      <path d="M81 54h17l12 16v14H81Zm2 16h27"/>
+      <path fill="#dc601d" d="M33 43h49v41H33Z"/>
+      <path d="M21 56h25M26 68h14" stroke="white" stroke-width="9"/>
+      <path d="M21 56h25M26 68h14"/>
+      <circle cx="48" cy="85" r="9"/><circle cx="95" cy="85" r="9"/>
+    </g>
+    <!-- Conductor -->
+    <path d="M400 126V86M375 91l-9-10m59 10 9-10m-34-27V43"/>
+    <circle cx="400" cy="76" r="11" fill="#dc601d"/>
+    <rect x="323" y="147" width="154" height="39" rx="10" fill="#dc601d"/>
+    <rect x="380" y="209" width="40" height="42"/>
+    <rect x="336" y="115" width="128" height="103" rx="27"/>
+    <rect x="349" y="133" width="102" height="50" rx="21" fill="#191919"/>
+    <path stroke="white" stroke-width="9" d="M380 152v12m40-12v12"/>
+    <path d="M390 197q10 9 20 0"/>
+    <!-- Raised arms and baton -->
+    <path stroke-width="5" d="M272 214l-32-75"/>
+    <path d="M246 182l-12-7m40 3 3-15M550 175l7-14m7 24 13-7"/>
+    <path d="M273 235l5 35 74-20 6 28-83 16q-16 3-18-13l-6-42ZM527 237l-6 33-74-20-6 28 83 16q16 3 18-13l7-42Z" fill="#191919"/>
+    <path d="M252 239q-12-6-9-20l5-12q3-7 12-4l10 4q10 4 6 15l-5 13Zm279-1-12-12q-11-14-3-15l11 6-1-17q0-10 8-6l4 15 4-18q5-8 9-1l-2 22 8-10q8-5 7 5l-9 23-9 10Z"/>
+    <path d="M247 220l12 5m-8-15 12 5M247 239l28-7 3 12-28 7Zm278-7 28 7-3 12-28-7Z"/>
+    <path fill="#191919" d="M331 350l8-75q2-24 28-31l33-7 33 7q26 7 28 31l8 75Z"/>
+    <path d="M365 245l35 88 35-88-35-9Z"/>
+    <path fill="#dc601d" d="M400 251l-22-10v25l22-9 22 9v-25Z"/>
+    <circle cx="400" cy="254" r="6" fill="#dc601d"/>
+    <path d="M400 277v1m0 12v1" stroke-width="5"/>
+    <path stroke="white" fill="none" stroke-width="2.5" d="M355 264l-5 15 13 2-7 9 31 42m58-68 5 15-13 2 7 9-31 42"/>
+    <path stroke-width="2" d="M302 350h196m-153 12h110"/>
+  </g>
+</svg>

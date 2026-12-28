@@ -11,7 +11,7 @@
   <rect x="20" y="14" width="120" height="42" fill="#374151"/>
   <text x="80" y="41" fill="white" font-weight="bold">Bob</text>
   <rect x="335.5" y="14" width="133" height="42" fill="#374151"/>
-  <text x="402" y="41" fill="white" font-weight="bold">Application</text>
+  <text x="402" y="41" fill="white" font-weight="bold">Orchestrator</text>
   <rect x="652" y="14" width="160" height="42" fill="#374151"/>
   <text x="732" y="41" fill="white" font-weight="bold">Language model</text>
   <rect x="836" y="14" width="120" height="42" fill="#374151"/>

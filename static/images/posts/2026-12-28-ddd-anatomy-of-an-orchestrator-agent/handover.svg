@@ -11,8 +11,8 @@
   <line x1="952" y1="56" x2="952" y2="626" stroke="#8b939b" stroke-width="1" stroke-dasharray="5 5"/>
   <rect x="20" y="14" width="120" height="42" fill="#374151"/>
   <text x="80" y="41" fill="white" font-weight="bold">Bob</text>
-  <rect x="238" y="14" width="120" height="42" fill="#374151"/>
-  <text x="298" y="41" fill="white" font-weight="bold">Agent</text>
+  <rect x="231.5" y="14" width="133" height="42" fill="#374151"/>
+  <text x="298" y="41" fill="white" font-weight="bold">Orchestrator</text>
   <rect x="432" y="14" width="120" height="42" fill="#374151"/>
   <text x="492" y="41" fill="white" font-weight="bold">Orders</text>
   <rect x="667.5" y="14" width="133" height="42" fill="#374151"/>

@@ -8,7 +8,7 @@
   <rect x="20" y="40" width="170" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="105" y="71">Web application</text>
   <rect x="20" y="150" width="170" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
-  <text x="105" y="181">Agent application</text>
+  <text x="105" y="181">Orchestrator</text>
   <rect x="240" y="40" width="150" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="315" y="71">HTTP endpoint</text>
   <rect x="240" y="150" width="150" height="50" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>

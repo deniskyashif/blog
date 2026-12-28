@@ -7,7 +7,7 @@
   <text x="619" y="43" font-size="18" font-weight="bold" fill="white">Unified workbench</text>
   <text x="619" y="66" font-size="16" fill="white">Conversation · Structured results · Work inbox · Decisions</text>
   <rect x="220" y="146" width="798" height="278" rx="10" fill="#f5f7fa" stroke="#374151" stroke-width="2" stroke-dasharray="7 4"/>
-  <text x="512" y="174" font-size="18" font-weight="bold">Orchestrator application</text>
+  <text x="512" y="174" font-size="18" font-weight="bold">Orchestrator</text>
   <rect x="243" y="192" width="276" height="76" rx="10" fill="#dbe6ef" stroke="#374151" stroke-width="2"/>
   <text x="381" y="224" font-size="17" font-weight="bold">Chat API and agent runtime</text>
   <text x="381" y="247" font-size="16">Session store · Skills · Tools</text>
