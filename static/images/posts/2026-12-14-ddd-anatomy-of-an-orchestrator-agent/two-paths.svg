@@ -16,14 +16,17 @@
   <rect x="310" y="200" width="220" height="48" rx="8" fill="#f2f5f7" stroke="#384251" stroke-width="2"/>
   <text x="420" y="220">Work API</text>
   <text x="420" y="239" font-size="14">No language model</text>
-  <rect x="30" y="290" width="500" height="40" rx="8" fill="#dbe6ef" stroke="#384251" stroke-width="2"/>
-  <text x="280" y="316">Shared tool registry and MCP client</text>
+  <rect x="30" y="290" width="220" height="40" rx="8" fill="#dbe6ef" stroke="#384251" stroke-width="2"/>
+  <text x="140" y="316">MCP client</text>
+  <rect x="310" y="290" width="220" height="40" rx="8" fill="#dbe6ef" stroke="#384251" stroke-width="2"/>
+  <text x="420" y="316">HTTP client</text>
   <rect x="10" y="355" width="540" height="105" rx="10" fill="#f2f5f7" stroke="#384251" stroke-width="2" stroke-dasharray="7 4"/>
   <text x="280" y="381" font-weight="bold">Fulfillment</text>
   <rect x="30" y="397" width="220" height="48" rx="8" fill="white" stroke="#384251" stroke-width="2"/>
   <text x="140" y="427">GetDeliveryOptions</text>
   <rect x="310" y="397" width="220" height="48" rx="8" fill="white" stroke="#384251" stroke-width="2"/>
-  <text x="420" y="427" font-size="16">DecideWarehouseChange</text>
+  <text x="420" y="417" font-size="16">ApproveShippingExpense</text>
+  <text x="420" y="437" font-size="16">DeclineShippingExpense</text>
   <path d="M250 59V85H140V110" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M310 59V85H420V110" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
   <path d="M140 158V200" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>

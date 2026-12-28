@@ -244,6 +244,8 @@ Imagine fifty applications exposing a hundred operations each. If Bob's looking 
 
 Before each turn, a **context provider** checks which tools we've enabled for the agent and keeps only those the current user is authorized to invoke. A **tool selector** then ranks them by matching words in Bob's message against tool names and descriptions. We take the best match from each server in turn so a dozen similar operations from Orders don't crowd out Inventory.
 
+What if the Inventory team adds a tool while the orchestrator is running? An MCP server can [notify its clients when its list of tools changes](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification). When we receive `notifications/tools/list_changed`, we ask that server for its tools again and update its entries in the registry. The new tool could be available on Bob's next turn.
+
 ## Teaching the agent how we work
 
 Bob would tell a new colleague to suggest collection even when the customer hasn't asked about it. Some of this *tribal knowledge* makes it into a support playbook. Much of it lives in the heads of experienced representatives. It's useful advice even when we can't spell out exactly when to follow it in application logic.
@@ -283,10 +285,28 @@ Customer's agent can have its own skill for examining correspondence. The orches
 
 ## Anatomy of an orchestrator agent
 
-Let's put the pieces together. Once at startup we connect to the MCP servers, populate the registry, load the skills and create the agent with its context provider.
+Let's put the pieces together.
 
 <img id="fig6" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/orchestrator-anatomy.svg" alt="The browser calls the Chat API, which loads Bob's session and runs the agent. The context provider uses the registry to select tools. The runtime calls the model and uses the registry to invoke tools through MCP clients." />
 <p class="text-center"><small>Figure 6: The orchestrator agent and its dependencies. Arrows point from the caller to the component it uses. Responses are omitted.</small></p>
+
+Remember `createAgent`? Here's how we assemble the agent at startup:
+
+```text
+on applicationStartup:
+    registry = discoverTools(mcpClients)
+    skills = loadSkills("skills/")
+    contextProvider = createContextProvider(registry, skills)
+
+    agent = createAgent(
+        model = languageModel,
+        instructions =
+            "Help Customer Support representatives investigate orders.",
+        contextProvider = contextProvider,
+        execute = call => execute(call, registry, toolPolicy))
+```
+
+Notice that we're no longer giving the agent a fixed set of tools.
 
 When Bob sends a message from his browser, the Chat API checks that the session belongs to him, loads it and passes it to the agent runtime along with his question.
 
@@ -348,18 +368,18 @@ Emma would like to keep the oak finish. Bob asks:
 
 > Request a replacement for ORD-8472 and award Emma 100 goodwill points for the inconvenience.
 
-We're about to change the state of two systems. Who should appear in the records as having awarded the points?
+With **delegated permissions**, the orchestrator acts on Bob's behalf. Customer can let him award points while Fulfillment still requires a manager to approve the extra €45 for Saturday delivery.
 
-If we gave the orchestrator a service account with access to every operation, Customer would see the same caller whether the person at the keyboard worked in Customer Support or in the warehouse. Let's have the orchestrator act **on behalf of the authenticated user** so Customer can check Bob's permissions.
-
-Bob's browser sends an access token intended for the orchestrator. Orders and Customer are different resources. We need a token for each of them. Microsoft Entra ID supports the [OAuth 2.0 On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow). Keycloak, Okta and [Auth0](https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange) support a different grant for the same purpose, [OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693).
+Bob's browser sends an access token intended for the orchestrator. When we invoke a tool, we exchange it for a token intended for the application we're calling. Microsoft Entra ID supports the [OAuth 2.0 On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow), while providers such as [Auth0](https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange) support [OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693).
 
 <img id="fig7" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" alt="The orchestrator obtains separate access tokens for Orders and Customer on Bob's behalf." />
 <p class="text-center"><small>Figure 7: Calling two systems on behalf of the same user.</small></p>
 
-The application attaches the appropriate token to each outgoing MCP request. The model never sees it. Each receiving system authenticates the caller and applies its own authorization rules.
+**The language model never sees the tokens.** The runtime attaches them to outgoing MCP requests.
 
-For instance, Alice, the store manager, can review pending shipping expenses. Bob can't. Here's part of the tool definition Fulfillment publishes:
+Alice, the store manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
+
+MCP lets us attach application-specific metadata to a tool definition using `_meta`. Fulfillment uses it to advertise the role required to list pending approvals:
 
 ```json
 {
@@ -368,44 +388,67 @@ For instance, Alice, the store manager, can review pending shipping expenses. Bo
 }
 ```
 
-The key inside `_meta` is our convention. It helps the context provider leave this tool out of Bob's conversation. Fulfillment still checks the role in the delegated token on every call.
+The key inside `_meta` is our convention. Our identity provider includes the user's workbench roles in the access token issued to the orchestrator. The context provider can therefore filter tools without obtaining a token for Fulfillment. Alice has `Fulfillment.Approve`. Bob doesn't.
 
-### Before we make a change
+What if a bug lets Bob invoke the tool anyway? **Fulfillment validates the access token and checks the required role on every call.**
 
-Bob has permission to award points. How do we know the model picked the right customer?
+## Confirming the user's intent
+
+Bob asked for 100 goodwill points. Suppose the model proposes awarding 1,000. Customer might accept either amount.
+
+**Authorization tells us whether Bob may award points. It doesn't tell us how many he meant to award.**
 
 Remember `execute(call)` in the agent loop? This is where we can intercept a proposed invocation and show Bob the arguments before we send anything to Customer.
 
 <img src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/confirmation.svg" alt="Bob can check the customer, number of points and award identifier before confirming the goodwill award." />
 
-We ask Bob to confirm each operation separately. Which calls require confirmation? The orchestrator can use MCP's `readOnlyHint` and `destructiveHint` annotations as a starting point. Awarding points changes Emma's balance even though it isn't destructive. In the sample we explicitly set `Tools:Policies:Customer_AwardGoodwillPoints:RequiresApproval` to `true` in the orchestrator's configuration.
+Which calls should Bob have to confirm? MCP defines a set of [tool annotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations) that describe the effects of an operation. Here's part of the definition Customer publishes:
 
-Here's how we'd expand `execute` in the loop:
-
-```text
-function execute(call):
-    checkAllowed(user, call)
-    if requiresConfirmation(call):
-        requestId = session.saveProposal(call)
-        decision = suspendForConfirmation(requestId, call)
-        call = session.takeProposal(requestId)
-        if decision != "Confirm":
-            return cancelled()
-        checkAllowed(user, call)
-    return invoke(call, user)
+```json
+{
+  "name": "AwardGoodwillPoints",
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true
+  }
+}
 ```
 
-`checkAllowed` checks the orchestrator's policy and Bob's current permissions. Bob's confirmation tells us he wants to award the points. Customer has the final say on whether he's allowed to.
+Awarding points isn't destructive, but it changes Emma's balance. Let's require confirmation unless a trusted server explicitly marks a tool as read-only. That way, if Customer introduces `IssueRefund` tomorrow, Bob will have to confirm it too.
 
-`suspendForConfirmation` spans two HTTP requests. The runtime saves the loop's progress and returns the proposal to the workbench. No thread waits for Bob. When he responds, the browser sends back just the request identifier and his decision.
+**The server describes what the tool does. The orchestrator decides when to ask for confirmation.**
 
-The runtime resumes in Bob's session, retrieves and removes the saved proposal in one operation and rechecks his permissions before invoking it with the arguments he reviewed. Either way, the loop adds a `toolResult` for the original call, so the model learns whether the operation ran or Bob cancelled it.
+We ask Bob to confirm the replacement and the award separately. Here's the exchange for the award:
 
-If the replacement succeeds but the award fails, we tell Bob exactly that. The two operations are independent. Customer uses the award ID as an *idempotency key*. We allow one goodwill award per order, so the order number doubles as the award ID. Retrying the same award after a lost response won't credit Emma twice.
+```text
+Workbench → Chat API    Award Emma 100 goodwill points for ORD-8472.
+Chat API → Workbench    Confirm AwardGoodwillPoints("CUST-901", 100, "ORD-8472")?
+                        Request ID: R-42
+
+Workbench → Chat API    Confirm R-42
+Chat API → Customer     AwardGoodwillPoints("CUST-901", 100, "ORD-8472")
+Customer → Chat API     Awarded
+Chat API → Workbench    Emma has received 100 goodwill points.
+```
+
+The first HTTP request ends when the Chat API saves the proposal in Bob's session and returns it to the workbench. No thread waits for Bob. When he clicks *Confirm*, the browser sends back the request identifier and his decision. The runtime retrieves and removes the saved proposal in one operation. That way we invoke the tool with the arguments Bob reviewed.
+
+We check the orchestrator's policy and Bob's permissions before showing him the proposal and again when he confirms it. If either check fails, the call never leaves the orchestrator. Customer still has the final say on whether Bob may award the points.
+
+The agent loop resumes in the same session. The model learns the result of the call or that Bob cancelled it.
+
+The two operations are independent. If the replacement succeeds but the award fails, we tell Bob exactly that. Customer allows one goodwill award per order and uses the order number as an *idempotency key*. Retrying the call won't give Emma points twice.
+
+Bob can confirm that he wants to request a replacement. He still can't authorize the extra €45 it might cost to deliver it.
 
 ## When the work outlasts the conversation
 
-How long should Bob wait for a reply? Orders can accept his request in a fraction of a second. Getting a replacement to Emma could take days or even weeks. We need a way to carry on after the conversation ends.
+Bob confirms the replacement request and the agent invokes `RequestReplacement` on his behalf. Remember what happens behind this tool? Orders accepts the request and publishes an event that starts a *saga* in Fulfillment.
+
+How much of this work should Bob have to wait for?
+
+Orders can accept the request in a fraction of a second. Getting a replacement to Emma could take days or even weeks. We need a way to carry on after the conversation ends.
 
 Orders accepts the request. Bob signs out.
 
@@ -434,11 +477,13 @@ on StockHeld(offer):
     schedule OfferTimeout(offer.id) at offer.expiresAt
 ```
 
-Amsterdam can supply an oak desk, but shipping it costs an extra €45. That's above Bob's €20 allowance. Fulfillment persists the pending offer, publishes the request for approval and schedules a timeout. The handler can now return.
+Shipping the desk from Amsterdam costs an extra €45. That's above Bob's €20 allowance. Fulfillment saves the offer, requests approval and schedules a timeout.
 
-There's no thread waiting for Alice, no open HTTP request and no language model periodically checking for a decision. The next message might arrive twenty minutes later, after Fulfillment has restarted. The order number tells us which process to resume and the offer identifier tells us which hold the decision concerns.
+There's no thread waiting for Alice, no open HTTP request and no language model periodically checking for a decision. We could restart Fulfillment while Alice is having lunch and pick up where we left off.
 
-If Alice approves, Fulfillment asks Inventory to confirm the hold. Once Inventory confirms, Fulfillment marks the order ready for dispatch. If Alice declines or the offer expires, Fulfillment asks Inventory to release the desk. Bob needed permission to request a replacement. He didn't need permission to reserve stock. Fulfillment takes responsibility for that part of the work under its own identity.
+If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk.
+
+**Bob's conversation has ended. The business process hasn't.**
 
 ## Bringing the work to the user
 
@@ -450,12 +495,12 @@ Alice opens the workbench. There's a €45 shipping expense waiting for her. She
 
 Fulfillment already knows which offers are awaiting approval and when they expire. A query for those still pending gives us Alice's **work inbox**. We don't have to keep a second list of tasks in sync with the saga.
 
-Let's add a **Work API** to the orchestrator alongside the Chat API. When the browser calls `GET /api/work`, the Work API uses the registry and MCP client to invoke `ListPendingApprovals` on Alice's behalf. We know exactly which operation to call. There's no reason to involve the language model.
+Let's add a **Work API** to the orchestrator alongside the Chat API. When the browser calls `GET /api/work`, the Work API calls `GET /pending-approvals` in Fulfillment on Alice's behalf.
 
 <img id="fig9" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" alt="The orchestrator receives an event and notifies the workbench. The inbox queries the Work API, which calls Fulfillment on Alice's behalf." />
-<p class="text-center"><small>Figure 9: The notification tells the client when to look. Fulfillment tells it what needs attention.</small></p>
+<p class="text-center"><small>Figure 9: The notification tells the workbench when to refresh the inbox. Fulfillment tells it what needs attention.</small></p>
 
-The orchestrator subscribes to integration events announcing changes to outstanding work. Its notification hub sends a short message to the workbench: `changed`. That's enough to tell the workbench to call `GET /api/work` again and replace the contents of the inbox. We could deliver the notification over WebSockets, Server-Sent Events or HTTP long polling.
+The orchestrator subscribes to integration events announcing changes to outstanding work. Its notification hub sends a short message to the workbench: `WorkChanged`. That's enough to tell the workbench to call `GET /api/work` again and replace the contents of the inbox. We could deliver the notification over WebSockets, Server-Sent Events or HTTP long polling.
 
 If Alice's laptop was asleep when an offer arrived and expired, she doesn't need to replay both notifications. A fresh query on reconnect gives her everything she needs. When another bounded context contributes work, we can add a subscription and a query in the orchestrator. The browser still talks to one backend.
 
@@ -475,28 +520,42 @@ We've already built a mechanism for asking Bob to confirm a tool invocation. Why
 | **Pending state** | Agent session | Fulfillment database |
 | **On acceptance** | Invoke the tool | Resume the process |
 
-Alice can approve the offer without ever starting a conversation. When she clicks *Approve €45*, the Work API invokes `DecideWarehouseChange` directly, reusing the MCP client and delegated authentication we set up for the agent.
+Alice can approve the expense without ever starting a conversation. Here's the part of Fulfillment's HTTP API the Work API uses on her behalf:
 
-<img id="fig10" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/two-paths.svg" alt="Investigate goes through the agent runtime. Approve and Decline go through the Work API. Both paths reach Fulfillment." />
-<p class="text-center"><small>Figure 10: Two ways to use the same MCP infrastructure. Only one involves a language model.</small></p>
+```text
+GET  /pending-approvals
+POST /shipping-offers/{offerId}/approve
+POST /shipping-offers/{offerId}/decline
+```
+
+Notice how we express business intent here too. Alice approves or declines a shipping expense. She doesn't set the status of a fulfillment record.
+
+Why aren't we using MCP here? We could. An MCP client doesn't need a language model. But when Alice clicks *Approve €45*, we already know which operation to invoke, what arguments to supply and how to interpret the response. An HTTP client will do.
+
+<img id="fig10" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/two-paths.svg" alt="The agent investigates delivery options through MCP. The Work API submits Alice's decision through Fulfillment's HTTP API." />
+<p class="text-center"><small>Figure 10: Both paths use Alice's delegated permissions. Only the investigation involves a language model.</small></p>
 
 Alice has permission to approve the expense. Should that give the agent investigating cheaper alternatives permission to approve it on her behalf?
 
-We want Alice to submit the decision herself. Fulfillment marks `DecideWarehouseChange` with `"eshop.nexus/userOnly": true` in `_meta`. That's our convention. The registry reads the flag and the context provider uses it in the filter we saw earlier:
+Remember the two adapters in Fig. 4? We don't have to expose every operation through both. Alice can ask the agent to list pending expenses through `ListPendingApprovals`. Fulfillment exposes the two commands only through its HTTP API, which we haven't given the agent access to. When Alice submits her decision, Fulfillment checks her permission and verifies that the offer is still pending and hasn't expired.
 
-```text
-availableToModel(tool, user) = not tool.userOnly and allowed(user, tool)
-```
+**We can give Alice access to a business capability without giving her agent access to it.**
 
-The runtime rejects calls to tools it didn't offer the model. The Work API can still invoke the tool when Alice clicks a button. Fulfillment verifies her permission and accepts a decision only if the offer is pending and hasn't expired.
+### What if Alice finds a better option?
+
+Emma could collect a black desk in Utrecht on Friday at no extra cost. Can Alice choose that instead?
+
+Not with the operations we've exposed so far. Declining the €45 expense releases the oak desk in Amsterdam. It doesn't reserve the black one in Utrecht. And before we switch desks, someone ought to call Emma. Is she happy with a different finish if she has to collect the desk herself?
+
+Suppose Emma agrees while the original offer is still pending. We could give Customer Support a `RequestCollection` operation. Fulfillment could then secure the desk in Utrecht before releasing the one in Amsterdam.
 
 ## State and authority
 
 Take another look at Alice's investigation. Where did *before Monday* come from this time? The expiry on the offer tells us when the warehouse will release the desk. It tells us nothing about Emma's office opening. Alice hasn't inherited Bob's conversation.
 
-Suppose we restart the orchestrator between shifts. Here's what we need to recover:
+Let's take stock of everything we need to remember about Emma's replacement. **Which application is responsible for remembering what?**
 
-| What do we need? | Where do we find it? |
+| What do we need to remember? | Where does it live? |
 | --- | --- |
 | What Bob meant by *the black one* | Bob's persisted session in the orchestrator |
 | A proposed award awaiting confirmation | The same session |
@@ -535,10 +594,10 @@ Asking Customer's agent to investigate a promise of compensation doesn't give it
 
 We've used the word *orchestration* to describe two different parts of our application. Let's put them in the same picture.
 
-<img id="fig12" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/two-orchestrations.svg" alt="The Chat and Work APIs share MCP clients. Orders, Inventory and Fulfillment exchange messages. The orchestrator subscribes to events to refresh the workbench." />
+<img id="fig12" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/two-orchestrations.svg" alt="The agent uses MCP clients. The Work API calls Fulfillment's HTTP API. Orders, Inventory and Fulfillment exchange messages. The orchestrator subscribes to events to refresh the workbench." />
 <p class="text-center"><small>Figure 12: Conversational orchestration and durable business process orchestration.</small></p>
 
-Start at the top. The workbench gives us a conversation, structured results and an inbox. The Chat API and the Work API share access to the same business capabilities. Only the conversation needs the agent to figure out which ones to combine.
+Start at the top. The workbench gives us a conversation, structured results and an inbox. Behind the Chat API, the agent figures out which tools to combine. The Work API already knows which HTTP endpoints to call to fill the inbox and submit Alice's decision.
 
 Now follow `RequestReplacement` into Orders. The handover happens when Orders commits the replacement together with the outgoing `OrderReadyForFulfillment` message. The `Accepted` response tells the agent that this happened. Losing the response wouldn't undo the handover.
 
@@ -553,54 +612,48 @@ There's a difference between *not knowing what will happen next* and *not knowin
 
 **Consider an agent when it's easier to describe the goal than to prescribe how to reach it. Model a process manager when the business cares how we coordinate the steps and what happens if one of them never completes.**
 
-We can use both. Fulfillment could ask an agent to compare offers from hundreds of carriers and recommend one. The process manager would still check the allowance, arrange the hold and remember when to release it.
+**An agent can start a business process, and a process manager can invoke an agent as one of its steps.** We've seen the former when Bob requested a replacement. For the latter, Fulfillment could ask an agent to compare offers from hundreds of carriers and recommend one. The process manager would still check the allowance, arrange the hold and remember when to release it.
 
 <img id="fig13" src="/images/posts/2026-12-14-ddd-anatomy-of-an-orchestrator-agent/spectrum.svg" alt="An agent can invoke a stock query, start a fulfillment process or help a case worker explore alternatives." />
 <p class="text-center"><small>Figure 13: A single conversation can take us across the <a href="/2026/12/14/modeling-the-work-between-systems/#processes-cases-and-business-capabilities">spectrum of work</a>.</small></p>
 
-Does the orchestrator introduce a fifth bounded context? A bounded context defines where a particular domain model applies. So far our orchestrator has combined capabilities from four bounded contexts without introducing a domain model of its own.
+**Does the orchestrator introduce a fifth bounded context?** So far, no. It combines capabilities from four bounded contexts without introducing a domain model of its own.
 
-Now suppose Customer Support starts assigning *cases*, handing them over between shifts and closing them only when we've kept our promises. There's a domain model of Customer Support's own work emerging here. The workbench could serve that bounded context too. The skill helps Bob investigate. The case tells the next representative what we still owe Emma.
+Suppose Customer Support starts assigning *cases*, handing them over between shifts and closing them only when we've kept our promises. Now we have a domain model of Customer Support's own work. The workbench could serve that bounded context too. The skill helps Bob investigate. The case tells the next representative what we still owe Emma.
 
-Here's one way to test our boundaries. Suppose the shipping allowance changes from €20 to €50. How many teams have to deploy something before Alice stops seeing new requests for €45? Just one. Fulfillment decides whether to ask for approval. The workbench displays whatever's pending. Neither the browser nor the agent needs to know the allowance.
+Here's one way to test our boundaries. If the shipping allowance changes from €20 to €50, how many teams have to deploy something before Alice stops seeing new requests for €45? Just one. Fulfillment owns that decision. Neither the agent nor the workbench needs to know the allowance.
+
+**Introducing an agent changes how Bob gets the work done, not who owns the business rules.**
 
 ## Trying it out
 
 I've put together a [sample application](https://github.com/deniskyashif/eshop-nexus) so you can take Bob's call yourself. Follow the [walkthrough](https://github.com/deniskyashif/eshop-nexus/blob/HEAD/doc/walkthroughs/durable-fulfillment.md) to investigate `ORD-8472`, request a replacement and sign out. Sign in as Alice. What's in her inbox?
 
-The sample uses Microsoft Agent Framework, the MCP C# SDK and an [NServiceBus saga](https://docs.particular.net/nservicebus/sagas/). By default the orchestrator offers the language model all the tools it's allowed to use. To try the ranking algorithm from Fig. 6, change `Tools:Selection:Mode` from `All` to `Search` in `src/EShop.Orchestrator/appsettings.json`.
+You'll notice two differences from Figure 12. In the sample, the Work API calls Fulfillment through MCP and Fulfillment hosts the SignalR notification hub.
 
-Unlike Fig. 9, the demo hosts its **SignalR** notification hub in Fulfillment. SignalR negotiates the transport. Independently, the [inbox](https://github.com/deniskyashif/eshop-nexus/blob/HEAD/src/chat-client/src/app/components/work-inbox.ts) refreshes on reconnect and every 15 seconds to catch missed updates.
-
-The UI supplies *before Monday* in Alice's suggested question. Try changing the deadline in Bob's conversation and you'll see why we need a case record. The Customer subagent and scheduled monitor are proposed extensions.
-
-Here's a useful exercise. **Switch the language model off.** Submit an order through the HTTP API. Can Alice still find the approval in her inbox? Does the stock become available again if she declines?
+Here's another exercise. **Take the language model out of the loop.** Run the [tests without a model](https://github.com/deniskyashif/eshop-nexus/blob/HEAD/doc/walkthroughs/durable-fulfillment.md#test-without-a-model). Can we still retrieve pending approvals through the Work API? Does the stock become available again if we decline an offer or let it expire?
 
 We can evaluate the agent separately. Did it consider collection? Did it change anything during the investigation? Did it tell Bob the replacement had been *requested* or did it tell him the desk was *on its way*?
 
 ## Back to the business
 
-Over time, applications like Inventory may serve more of their users through APIs than through their own screens. That gives us room to build the interaction layer around the job at hand. With a language model helping us assemble a view, Bob could get a side-by-side comparison of desks and Alice a list of expiring offers, both drawing on the same capabilities.
+We started with Bob copying a product number from one application into another. We've built an agent that can do that for him.
 
-How much of this work should we keep doing in a conversation? If representatives keep asking the agent to compare collection with expedited delivery, I'd take those examples back to the people who own Fulfillment. Perhaps we could offer the customer that choice before they have to call us at all.
+But why did Bob have to do it in the first place?
 
-That's a good outcome for an orchestrator agent: one less routine task for anyone, including the agent, to perform.
+Suppose Alice checks three dashboards every morning to find out which orders need her attention. We could give her an agent that checks them on her behalf. Or we could ask the people in Fulfillment how they know when an order needs attention. That's how we ended up with a work inbox. We didn't need a language model to build it.
 
-Bob and Alice can both close their browsers. Who should remember that we owe Emma a call on Friday? Customer Support. That's what we'd add a case record for.
+What if Bob and his colleagues keep asking the agent to compare collection with expedited delivery? Perhaps we've discovered a missing business capability. Could we offer customers that choice before they have to call us at all?
 
-### What we left out
+**An agent can help us discover work we shouldn't have to do.**
 
-We've barely touched on how to trace and evaluate an investigation, protect the agent from instructions embedded in customer correspondence or decide what it should remember across conversations. We've also assumed someone designed the workbench ahead of time. How much of it could we generate as the work unfolds and dynamically give each user a personalized view?
+I'd also question how much of the user interface we need to agree on upfront. With the help of a coding agent, Alice could build herself a screen that groups pending approvals by warehouse and highlights the offers about to expire. She could use the same Work API as our workbench and throw the screen away when she no longer needs it.
 
-We started with Bob copying a product number from one application into another. Have we just given Bob's old job to a language model?
+The easier it becomes to build and replace applications, the more important it becomes to understand the business, model its rules and expose its capabilities independently of any particular user interface.
 
-Partly. We've relied on Orders and Inventory using `DESK-OAK-140` to identify the same desk. What if Orders sells a desk as a single item while Inventory stocks the top and the legs separately? Where did Bob learn which parts to look for? How would the agent know?
+There's one assumption we've made throughout this article. Orders and Inventory both use `DESK-OAK-140` to identify the same desk. What if Orders sells the desk as a single item while Inventory stocks the top and the legs separately? Where did Bob learn which parts to look for? How would the agent know?
 
-Now suppose Alice asks:
-
-> Which customers have experienced more than two delayed deliveries in the last three months and haven't received any compensation?
-
-In the next article we'll explore what Domain-Driven Design can teach us about building a **context layer** for AI agents.
+**We've given the agent access to our applications. How do we help it make sense of what it finds there?**
 
 ## Further reading
 
