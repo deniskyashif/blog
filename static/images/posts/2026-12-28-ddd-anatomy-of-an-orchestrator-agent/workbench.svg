@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" viewBox="0 0 960 518" fill="#191919" font-family="Arial,sans-serif" font-size="19" role="img" aria-labelledby="title desc">
   <title id="title">Alice's workbench</title>
-  <desc id="desc">An investigation compares two desks. The original offer and the manager's decision controls remain visible beside it.</desc>
+  <desc id="desc">Alice compares two desks. The offer shows the requested delivery date of January 3 alongside the extra cost and the hold's expiry time.</desc>
   <rect width="960" height="518" fill="white"/>
   <g stroke="#191919" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="21" y="22" width="925" height="482" rx="16"/>
@@ -30,5 +30,8 @@
   </g>
   <text x="59" y="454" fill="#555">Ask a follow-up…</text>
   <text x="633" y="161" font-weight="bold">ORD-8472 · Shipping</text>
-  <text x="633" y="212">Oak desk from Amsterdam</text><text x="633" y="245">Additional cost: €45</text><text x="633" y="278">Hold expires at 16:50</text>
+  <text x="633" y="207">Oak desk from Amsterdam</text>
+  <text x="633" y="234">Delivery needed by Sun, Jan 3</text>
+  <text x="633" y="261">Additional cost: €45</text>
+  <text x="633" y="288">Hold expires at 16:50</text>
 </svg>

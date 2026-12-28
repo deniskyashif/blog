@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 440" fill="#191919" font-family="Arial,sans-serif" font-size="20" role="img" aria-labelledby="title desc">
   <title id="title">Bob's workbench</title>
-  <desc id="desc">Bob asks about replacements for order ORD-8472. Two options meet Emma's deadline. Neither desk has been reserved.</desc>
+  <desc id="desc">Two options meet Emma's deadline. Saturday delivery requires a manager's approval. Neither desk has been reserved.</desc>
   <rect width="760" height="440" fill="white"/>
   <g stroke="#191919" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="21" y="22" width="725" height="404" rx="16"/>
@@ -22,6 +22,6 @@
   </g>
   <text x="54" y="261">Oak</text><text x="149" y="261">Amsterdam</text><text x="306" y="261">Delivery</text><text x="442" y="261">Saturday</text><text x="611" y="261">€45 extra</text>
   <text x="54" y="292">Black</text><text x="149" y="292">Utrecht</text><text x="306" y="292">Collection</text><text x="442" y="292" font-size="17">Fri 14:00–18:00</text><text x="611" y="292">Free</text>
-  <text x="42" y="334" font-size="18">Neither desk has been reserved.</text>
+  <text x="42" y="334" font-size="18">Saturday delivery needs a manager’s approval. Neither desk has been reserved.</text>
   <text x="60" y="381" fill="#555">Ask a follow-up…</text>
 </svg>

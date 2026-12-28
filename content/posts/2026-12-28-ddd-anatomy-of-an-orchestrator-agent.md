@@ -4,7 +4,7 @@ date: 2026-12-28T10:00:00+03:00
 draft: false
 images:
   - "/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/featured.png"
-summary: "How we build an agent across bounded contexts, distinguish advice from business rules and decide which work must continue after the conversation ends."
+summary: "How to build an agent across bounded contexts and decide where its responsibilities end."
 tags: ["software-architecture", "domain-driven-design", "ai-agents", "enterprise-integration", "mcp", "distributed-systems"]
 ---
 
@@ -18,7 +18,7 @@ Over the years I've worked on quite a few systems integration projects. Even aft
 
 People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent doing either. I've come to believe that, for much of our business software, **the less time people spend using it, the better.**
 
-What if we could ask a question in our own words and let the software figure out which systems to consult?
+What if we could ask a question in our own words and let the software figure out which systems to consult and what action to take?
 
 ## A unified workbench
 
@@ -45,12 +45,14 @@ We could build a screen that retrieves the order, checks the stock and lists the
 
 In [Modeling the Work Between Systems](/2026/12/14/modeling-the-work-between-systems/) we explored how to discover the work people do across bounded contexts. Let's build a **workbench** that gives Bob a single place to do it.
 
-<img id="fig1" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/bob-workbench.svg" alt="Bob's workbench compares Saturday delivery of an oak desk with Friday collection of a black one." />
+<img id="fig1" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/bob-workbench.svg" alt="Bob compares Saturday delivery of an oak desk, which needs a manager's approval, with free Friday collection of a black one." />
 <p class="text-center"><small>Figure 1: Bob can compare the options and ask a follow-up question.</small></p>
 
 The workbench is our *interaction layer*. The browser talks to a single backend we'll call the *orchestrator*. The agent that helps Bob investigate Emma's options is one of its components.
 
 We don't have to replace the existing applications. The people counting desks in the warehouse may be perfectly happy with the Inventory screens. Bob just needs a way to check stock without switching applications.
+
+Finding Emma a desk is one thing. Getting it to her before Monday is another. Saturday delivery requires a manager's approval and Bob may have gone home by the time she replies. How much of this work should we leave to the agent?
 
 If you'd like to see where we're heading, here's [the complete architecture](#fig12).
 
@@ -80,7 +82,7 @@ Given Bob's question and this definition, a model that supports *tool calling* m
 { "name": "GetOrderDetails", "arguments": { "orderId": "ORD-8472" } }
 ```
 
-The model picked an operation and supplied the order number. So far nobody's looked up anything. **Our orchestrator executes the function** and sends the result back to the model.
+The model picked an operation and supplied the order number. So far nobody's looked up anything. Our orchestrator executes the function and sends the result back to the model.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" title="Open full-size diagram"><img id="fig2" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" alt="The model requests GetOrderDetails. The orchestrator calls Orders and returns the result to the model, which proposes FindAlternatives." /></a>
 <p class="text-center"><small>Figure 2: The product number returned by Orders supplies an argument for the next call.</small></p>
@@ -100,13 +102,13 @@ while withinExecutionLimits:
     for call in response.toolCalls:
         result = execute(call)
         messages.add(toolResult(call.id, result))
+
+return incomplete("Execution limit reached")
 ```
 
 Each result gives the model an opportunity to reconsider what to do next. If Inventory tells us there are no desks in stock, there's little point in checking delivery options. If Bob left out the order number, the next useful action might be to ask him for it.
 
-Give the model instructions about the work, such as *Help Customer Support representatives investigate orders*, and we have the beginnings of an **AI agent**: a model, instructions, tools and an execution loop.
-
-The software that runs the loop, manages the conversation and controls access to tools is often called an **agent harness**. Whether we build one ourselves or use a framework such as LangGraph, we'll have to fill in `availableTools` and `execute`.
+Give the model a system message and a few tools, and we have the beginnings of an **AI agent**. The software that runs the loop, manages the conversation and controls access to tools is often called an **agent harness**. Whether we build one ourselves or use a framework such as LangGraph, we'll have to fill in `availableTools` and `execute`.
 
 There's a problem with our implementation, though. Suppose the agent suggests two options: an oak desk available for delivery from Amsterdam and a black one Emma can collect in Utrecht. Bob follows up with:
 
@@ -132,7 +134,7 @@ The browser sends the session identifier back with Bob's next question. The orch
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-sessions.svg" title="Open full-size diagram"><img id="fig3" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-sessions.svg" alt="The orchestrator retrieves Bob's and Alice's separate sessions and passes each to the same agent." /></a>
 <p class="text-center"><small>Figure 3: Two conversations, one agent. A second conversation with Bob would get a third session.</small></p>
 
-**In our design, the agent is stateless across invocations. The conversation isn't.** We can persist sessions in a database shared by all instances of the orchestrator. Bob's next question can reach a different instance and he'll still be talking about the black desk.
+In our design, the agent is stateless across invocations. The conversation isn't. We can persist sessions in a database shared by all instances of the orchestrator. Bob's next question can reach a different instance and he'll still be talking about the black desk.
 
 ## Exposing business capabilities
 
@@ -163,11 +165,9 @@ CreateReplacementRecord(orderId, reason)
 NotifyFulfillment(orderId)
 ```
 
-Which status should the model supply? Should it create the replacement record before or after changing the status? What happens if it forgets to notify Fulfillment?
+Which status should the model supply? Should it create the replacement record before or after changing the status? What happens if it forgets to notify Fulfillment? We could give the agent step-by-step instructions, but we can't count on the model to follow them every time. We've already implemented the procedure in Orders.
 
-We could give the agent instructions explaining how to request a replacement. Where would we get those instructions from? We've already implemented the procedure in Orders.
-
-Bob already has a name for what he wants to accomplish: *request a replacement*. With `RequestReplacement`, the model only has to recognize Bob's intent and supply the order number. Orders checks whether the order qualifies, records the request and arranges for Fulfillment to hear about it.
+Bob already has a name for what he wants to accomplish: *request a replacement*. With `RequestReplacement`, the model supplies the order number and any preferences Bob specifies. Orders checks whether the order qualifies, records the request and arranges for Fulfillment to hear about it.
 
 If Orders introduces an additional fraud check tomorrow, we may not have to change a single instruction in the agent.
 
@@ -199,17 +199,19 @@ Suppose we pass it `CUST-901` and the question *What compensation was Emma promi
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" alt="The orchestrator calls InvestigateCustomerHistory once. Customer's agent searches conversations and retrieves transcripts before returning findings and references through the MCP server." /></a>
 
-**One agent's entire investigation can be a single tool call from another agent's perspective.** The transcripts stay in Customer's session. Only the findings and references go back into Bob's conversation.
+One agent's entire investigation can be a single tool call from another agent's perspective. The transcripts stay in Customer's session. Only the findings and references go back into Bob's conversation.
 
-What if Customer's agent needs Bob to make a choice before it can continue?
+Suppose one of Emma's emails says *Please refund me immediately*. That's evidence that Emma asked for a refund, not that anyone promised her one. Even if Customer's agent mistakes the request for an instruction, we've only given it tools to search and read correspondence. It can't issue a refund.
+
+Customer's agent might need Bob's help along the way:
 
 > I found two conversations about compensation. Should I investigate the refund, the goodwill points or both?
 
-Our example assumes the agent can finish on its own. To let it ask Bob, we could add support for [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation) to the orchestrator's MCP client. During the tool call, Customer's MCP server would send the question to the orchestrator. The workbench would show Bob who's asking and let him choose or decline. The orchestrator would relay his response to Customer.
+With [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation), Customer's MCP server can ask Bob for additional information while the tool call is in progress. The workbench shows him who's asking and lets him answer or decline.
 
 Bob is deciding what to investigate. He hasn't authorized a refund or an award of points.
 
-As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just another tool. We supply a customer identifier and a question and get back findings and references. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
+As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just another tool. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
 
 **The fact that a bounded context uses an agent internally doesn't mean it needs to expose an agent externally.**
 
@@ -264,7 +266,7 @@ Should we put that in the skill?
 
 **A useful test for an instruction is to ask what happens if the agent ignores it.** Suppose the agent recommends Saturday delivery without mentioning that the extra €45 requires a manager's approval. Should Bob be able to proceed without one?
 
-Knowing about the allowance helps the agent explain the approval process to Bob. Enforcing it is Fulfillment's responsibility. After all, the same rule applies when someone requests a replacement through the website.
+Fulfillment allows up to €20 in extra shipping costs for a damaged order without a manager's approval, whether Bob requests the replacement or Emma does it herself through the website. `GetDeliveryOptions` tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.
 
 Where do we keep these skills?
 
@@ -274,7 +276,7 @@ Customer's agent might have a skill of its own for investigating promises of com
 
 That skill lives with Customer's agent. The Customer team can refine it without changing the orchestrator's instructions.
 
-**The orchestrator knows when to ask. Customer knows how to answer.**
+The orchestrator knows when to ask. Customer knows how to answer.
 
 ## Anatomy of an orchestrator agent
 
@@ -308,24 +310,20 @@ Follow the two arrows pointing to the tool registry in Fig. 6. First, when the C
 
 ```text
 function provideContext(user, session, message):
-    allowed = registry.tools.filter(tool =>
-        enabledForAgent(tool) and permittedByRoles(tool, user.roles))
-    relevantSkills = skills.match(message, allowed)
+    allowed = toolsAvailableTo(user)
+    skills = matchSkills(message, session, allowed)
 
-    pinned = toolsReferencedBy(relevantSkills)
-           ∪ recentlyUsedTools(session.history)
-           ∪ toolsAwaitingConfirmation(session.pendingProposals)
+    selected = toolsReferencedBy(skills)
+             ∪ recentlyUsedTools(session)
+             ∪ relevantTools(message, allowed)
 
-    selected = pinned ∩ allowed
-    ranked = rankByRelevance(message, allowed - selected)
-    addRelevantTools(selected, roundRobinByServer(ranked))
-
-    return { tools: selected, instructions: relevantSkills.instructions }
+    return {
+        tools: selected ∩ allowed,
+        instructions: skills.instructions
+    }
 ```
 
 Why do we keep recently used tools around? Suppose Bob asks *What about the black one?* Nothing in that question suggests we might need `Inventory_FindAlternatives` or `Fulfillment_GetDeliveryOptions`. The conversation history helps us select tools just as it helps the model interpret Bob's question.
-
-We rank the remaining tools by matching Bob's question against their names and descriptions, taking the best match from each server in turn so a dozen similar operations from Orders don't crowd out Inventory.
 
 The second arrow comes into play when the model proposes a call. The agent runtime checks whether the invocation may proceed, looks up the tool in the registry and invokes it through the corresponding MCP client.
 
@@ -352,8 +350,8 @@ Fulfillment_GetDeliveryOptions(
         { product: "DESK-OAK-140", warehouse: "Amsterdam" },
         { product: "DESK-BLACK-140", warehouse: "Utrecht" }
     ])
-    → Amsterdam: Saturday delivery, €45 extra
-      Utrecht: Friday collection, 14:00–18:00, free
+    → Amsterdam: Saturday delivery, €45 extra, manager's approval required
+      Utrecht: Friday collection, 14:00–18:00, free, no approval required
 ```
 
 All four calls happen in one turn. Bob can now compare the options in [Figure 1](#fig1). Neither desk has been reserved.
@@ -364,7 +362,7 @@ Where did *before Monday* come from? Neither Orders nor Fulfillment knew about E
 
 Emma would like to keep the oak finish. Bob asks:
 
-> Request a replacement for ORD-8472 and award Emma 100 goodwill points for the inconvenience.
+> Request another oak desk for ORD-8472. Emma needs it before Monday. Award her 100 goodwill points for the inconvenience.
 
 With **delegated permissions**, the orchestrator acts on Bob's behalf. Customer can let him award points while Fulfillment still requires a manager to approve the extra €45 for Saturday delivery.
 
@@ -373,7 +371,7 @@ We exchange the access token Bob's browser sends to the orchestrator for one int
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" title="Open full-size diagram"><img id="fig7" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" alt="The orchestrator obtains separate access tokens for Orders and Customer on Bob's behalf." /></a>
 <p class="text-center"><small>Figure 7: Calling two systems on behalf of the same user.</small></p>
 
-**The language model never sees the tokens.** The runtime attaches them to outgoing MCP requests.
+The language model never sees the tokens. The runtime attaches them to outgoing MCP requests.
 
 Alice, the store manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
 
@@ -388,9 +386,9 @@ MCP lets us attach application-specific metadata to a tool definition using `_me
 
 The key inside `_meta` is our convention. The context provider checks it against the workbench roles in the orchestrator's access token. Alice has `Fulfillment.Approve`. Bob doesn't.
 
-**Bob's roles limit which tools the agent can use on his behalf. Relevance determines which of those tools we offer the model for a particular turn.** Even if a skill calls for `ListPendingApprovals`, it can't grant Bob access to it.
+Even if a skill calls for `ListPendingApprovals`, it can't grant Bob access to it.
 
-What if a bug lets Bob invoke the tool anyway? **Fulfillment validates the access token and checks the required role on every call.**
+What if a bug lets Bob invoke the tool anyway? Fulfillment validates the access token and checks the required role on every call.
 
 ## Confirming the user's intent
 
@@ -419,7 +417,7 @@ Awarding points isn't destructive, but it changes Emma's balance. Our orchestrat
 
 If Customer introduces `IssueRefund` tomorrow without any annotations, Bob will still have to confirm it.
 
-**The MCP server describes what the tool does. The orchestrator decides when to ask for confirmation.**
+The MCP server describes what the tool does. The orchestrator decides when to ask for confirmation.
 
 We ask Bob to confirm the replacement and the award separately. Here's the exchange for the award:
 
@@ -438,11 +436,19 @@ The Chat API saves the proposal in Bob's session and ends the HTTP request. When
 
 What if Customer awarded the points but we lost the response? Customer allows one goodwill award per order and uses the order number as an *idempotency key*. Retrying won't give Emma points twice. If the replacement succeeds but the award fails, we tell Bob exactly that.
 
-**Bob can confirm that he wants to request a replacement. He still can't authorize the extra €45 it might cost to deliver it.**
+Here's the other proposal Bob sees. Suppose Emma's office opens on Monday, January 4.
+
+```text
+RequestReplacement(
+    orderId = "ORD-8472",
+    product = "DESK-OAK-140",
+    requestedDeliveryBy = "2027-01-03"
+)
+```
+
+Bob checks the finish and the date and confirms. He's asked us to get Emma an oak desk by Sunday. He hasn't promised her Saturday delivery or authorized the extra €45.
 
 ## When the work outlasts the conversation
-
-Bob confirms `RequestReplacement`. He's asking for another oak desk. Fulfillment will check stock again and decide which warehouse to ship it from.
 
 Orders accepts the request. Bob signs out.
 
@@ -457,11 +463,13 @@ When Orders accepts the replacement, it records the change to the order and an `
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/handover.svg" title="Open full-size diagram"><img id="fig8" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/handover.svg" alt="Orders commits the replacement and the outgoing event together. Fulfillment arranges a stock hold in Amsterdam and waits for approval of the €45 expense." /></a>
 <p class="text-center"><small>Figure 8: The business process continues independently of the conversation.</small></p>
 
+While Bob was comparing desks, *before Monday* helped the agent interpret the results. Now the requested delivery date is part of the replacement request. Orders includes it in the event along with the product number and the reason for the replacement. Fulfillment can check stock again and look for a way to get Emma an oak desk by Sunday without ever seeing Bob's chat.
+
 The event starts a *saga* in Fulfillment. A **process manager** keeps track of the work for each order and decides what to do next as messages arrive. Here's how it handles a reply from Inventory saying it has set aside a desk:
 
 ```text
 on StockHeld(offer):
-    if offer.extraCost <= shippingAllowance:
+    if offer.extraCost <= shippingAllowanceFor(process.replacementReason):
         confirmHold(offer)
         return
 
@@ -471,9 +479,9 @@ on StockHeld(offer):
     schedule OfferTimeout(offer.id) at offer.expiresAt
 ```
 
-Shipping the desk from Amsterdam costs an extra €45. That's above Bob's €20 allowance. Fulfillment saves the offer, requests approval and schedules a timeout.
+Fulfillment applies the same rule it used when Bob asked about delivery options, this time to the actual offer. Shipping the desk from Amsterdam costs an extra €45. That's above the €20 allowance for a damaged order, so Fulfillment saves the offer, requests approval and schedules a timeout.
 
-**The process is durable.** We can restart Fulfillment while Alice is having lunch and pick up where we left off when her decision or the timeout arrives.
+The process is durable. We can restart Fulfillment while Alice is having lunch and pick up where we left off when her decision or the timeout arrives.
 
 If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can't revive an expired offer.
 
@@ -498,9 +506,9 @@ If an offer arrived and expired while Alice's laptop was asleep, she doesn't nee
 
 Before authorizing the expense, Alice clicks *Investigate*. She can ask the agent to look for a cheaper alternative while keeping the original offer in view.
 
-<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" alt="Alice's investigation appears alongside the pending offer and its decision buttons." /></a>
+<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" alt="Alice compares alternatives alongside the €45 offer and the requested delivery date of Sunday, January 3." /></a>
 
-How did Alice know Emma needed the desk before Monday? Bob mentioned it in his chat, but Alice can't see his session. If the deadline matters to her decision, we should capture it when Bob requests the replacement and show it alongside the offer.
+How did Alice know Emma needed the desk before Monday? She can see the date Bob confirmed right there alongside the offer. A cheaper shipment arriving on Tuesday won't help Emma open her office.
 
 Remember the instruction *Don't change anything during an investigation*? Here we can enforce it. Clicking *Investigate* tells the orchestrator what kind of interaction Alice is starting. We can restrict the agent runtime to read-only operations for the duration of that investigation.
 
@@ -589,16 +597,20 @@ We've seen an agent start a business process when Bob requested a replacement. C
 
 Suppose Fulfillment asks an agent to compare offers from hundreds of carriers and recommend one. The process manager would still check the allowance, arrange the hold and remember when to release it.
 
-**An agent can start a business process, and a process manager can invoke an agent as one of its steps.**
+An agent can start a business process, and a process manager can invoke an agent as one of its steps.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/spectrum.svg" title="Open full-size diagram"><img id="fig13" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/spectrum.svg" alt="An agent can invoke a stock query, start a fulfillment process or help a case worker explore alternatives." /></a>
 <p class="text-center"><small>Figure 13: A single conversation can take us across the <a href="/2026/12/14/modeling-the-work-between-systems/#processes-cases-and-business-capabilities">spectrum of work</a>.</small></p>
 
 An agent can be particularly useful for the discretionary work in *adaptive case management*. We know what we're trying to accomplish for Emma. The next useful action may depend on what she tells us, what we discover and what we've already tried.
 
-**Does the orchestrator introduce a fifth bounded context?** We have a model of conversations, sessions and tool invocations, but the business rules still belong to Orders, Inventory, Fulfillment and Customer.
+Does adding an orchestrator mean we've discovered a fifth bounded context?
+
+Not necessarily. The orchestrator has a model of conversations, sessions and tool invocations. Whether that model deserves a boundary of its own is a different question from whether we've discovered a model for Customer Support.
 
 Suppose Customer Support starts assigning *cases* and handing them over between shifts. What constitutes a commitment to a customer? When can we close a case? Now we're discovering a language and business decisions of Customer Support's own. That's a good reason to explore another bounded context.
+
+Bob's conversation can end when he signs out. The case might stay open until Emma has a desk. If she calls again tomorrow, another representative can start a new conversation about the same case.
 
 The skill helps Bob investigate. The case tells the next representative what we still owe Emma.
 
@@ -615,6 +627,10 @@ You'll notice two differences from Figure 12. In the sample, the Work API calls 
 Try declining an offer or letting it expire. Does the stock become available again?
 
 How well did the agent handle Emma's call? Did it consider collection? Did it change anything during the investigation? Did it tell Bob the replacement had been *requested* or did it tell him the desk was *on its way*?
+
+Try the call a few times without mentioning collection. Vary the wording, then count how often the agent suggests it. If we change the skill or switch models, we can run the same scenarios again and compare the results.
+
+How often may Fulfillment proceed without approval when the extra shipping cost exceeds the allowance? Never. We can test that rule without running the agent at all. Give Fulfillment an offer at the €20 limit and another one a cent over it. Only the second should land in Alice's inbox.
 
 ## Back to the business
 
