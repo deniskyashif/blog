@@ -16,7 +16,7 @@ main table:has(th:first-child:empty) td:first-child {
 
 Over the years I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, people were the actual integration layer.
 
-People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent doing either. I've come to believe that, for much of our business software, **the less time people spend using it, the better.**
+People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on either. I've come to believe that, for much of our business software, **the less time people spend using it, the better.**
 
 What if we could ask a question in our own words and let the software figure out which systems to consult and what action to take?
 
@@ -52,7 +52,7 @@ The workbench is our *interaction layer*. The browser talks to a single backend 
 
 We don't have to replace the existing applications. The people counting desks in the warehouse may be perfectly happy with the Inventory screens. Bob just needs a way to check stock without switching applications.
 
-Finding Emma a desk is one thing. Getting it to her before Monday is another. Saturday delivery requires a manager's approval and Bob may have gone home by the time she replies. How much of this work should we leave to the agent?
+Finding Emma a desk is one thing. Getting it to her before Monday is another. Saturday delivery requires a manager's approval and Bob may have gone home by the time the manager replies. How much of this work should we leave to the agent?
 
 If you'd like to see where we're heading, here's [the complete architecture](#fig12).
 
@@ -215,6 +215,8 @@ As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just an
 
 **The fact that a bounded context uses an agent internally doesn't mean it needs to expose an agent externally.**
 
+The orchestrator knows when to ask. Customer knows how to answer.
+
 ## Discovering and selecting tools
 
 When the orchestrator connects to an MCP server, it asks for its tools using `tools/list`. We keep the definitions in a **tool registry** along with the clients we'll use to invoke them. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification), we refresh its entries.
@@ -276,8 +278,6 @@ Customer's agent might have a skill of its own for investigating promises of com
 
 That skill lives with Customer's agent. The Customer team can refine it without changing the orchestrator's instructions.
 
-The orchestrator knows when to ask. Customer knows how to answer.
-
 ## Anatomy of an orchestrator agent
 
 Let's put the pieces together.
@@ -303,10 +303,10 @@ on applicationStartup:
              Distinguish estimates, accepted requests and completed work.
              Ask for clarification when information is missing.",
         contextProvider = contextProvider,
-        execute = call => execute(call, registry, toolPolicy))
+        execute = call => invokeTool(call, registry, toolPolicy))
 ```
 
-Follow the two arrows pointing to the tool registry in Fig. 6. First, when the Chat API passes Bob's session and question to the runtime, the context provider consults the registry to choose which tools to offer the model based on the context and the caller:
+Follow the two arrows pointing to the tool registry in [Figure 6](#fig6). First, when the Chat API passes Bob's session and question to the runtime, the context provider consults the registry to choose which tools to offer the model based on the context and the caller:
 
 ```text
 function provideContext(user, session, message):
@@ -327,7 +327,7 @@ Why do we keep recently used tools around? Suppose Bob asks *What about the blac
 
 The second arrow comes into play when the model proposes a call. The agent runtime checks whether the invocation may proceed, looks up the tool in the registry and invokes it through the corresponding MCP client.
 
-**The tool selector determines which operations the model sees. The model proposes which ones to call. The agent runtime enforces the rules for invoking them.**
+**The context provider determines which operations the model sees. The model proposes which ones to call. The agent runtime enforces the rules for invoking them.**
 
 Let's follow Bob's question through the loop:
 
@@ -354,7 +354,7 @@ Fulfillment_GetDeliveryOptions(
       Utrecht: Friday collection, 14:00â€“18:00, free, no approval required
 ```
 
-All four calls happen in one turn. Bob can now compare the options in [Figure 1](#fig1). Neither desk has been reserved.
+All four calls happen while the agent answers Bob's single question. Bob can now compare the options in [Figure 1](#fig1). Neither desk has been reserved.
 
 Where did *before Monday* come from? Neither Orders nor Fulfillment knew about Emma's office opening. Bob supplied that information in the conversation. It changes how we interpret the results without changing the order.
 
@@ -373,7 +373,7 @@ We exchange the access token Bob's browser sends to the orchestrator for one int
 
 The language model never sees the tokens. The runtime attaches them to outgoing MCP requests.
 
-Alice, the store manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
+Alice, the fulfillment manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
 
 MCP lets us attach application-specific metadata to a tool definition using `_meta`. Fulfillment uses it to advertise the role required to list pending approvals:
 
@@ -384,7 +384,7 @@ MCP lets us attach application-specific metadata to a tool definition using `_me
 }
 ```
 
-The key inside `_meta` is our convention. The context provider checks it against the workbench roles in the orchestrator's access token. Alice has `Fulfillment.Approve`. Bob doesn't.
+The key inside `_meta` is our convention. The context provider checks it against the workbench roles in the incoming access token. Alice has `Fulfillment.Approve`. Bob doesn't.
 
 Even if a skill calls for `ListPendingApprovals`, it can't grant Bob access to it.
 
@@ -398,7 +398,7 @@ Bob asked for 100 goodwill points. Suppose the model proposes awarding 1,000. Cu
 
 Remember `execute(call)` in the agent loop? This is where we can intercept a proposed invocation and show Bob the arguments before we send anything to Customer.
 
-<img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/confirmation.svg" alt="Bob can check the customer, number of points and award identifier before confirming the goodwill award." />
+<img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/confirmation.svg" alt="Bob can check the customer, number of points and order number before confirming the goodwill award." />
 
 Which calls should Bob have to confirm? MCP defines a set of [tool annotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations) that describe the effects of an operation. Here's part of the definition Customer publishes:
 
@@ -475,7 +475,7 @@ on StockHeld(offer):
 
     process.stage = "AwaitingApproval"
     process.currentOffer = offer
-    publish WarehouseApprovalRequested(orderId, offer)
+    publish ShippingExpenseApprovalRequested(orderId, offer)
     schedule OfferTimeout(offer.id) at offer.expiresAt
 ```
 
@@ -539,7 +539,7 @@ We could use MCP here without a language model. But when Alice clicks *Approve â
 
 Alice has permission to approve the expense. Should that give the agent investigating cheaper alternatives permission to approve it on her behalf?
 
-Recall the two adapters in Fig. 4. Fulfillment offers `ListPendingApprovals` to the agent but exposes the decision commands only through its HTTP API. Only the Work API has access to those commands from the workbench. Fulfillment checks Alice's permission and verifies that the offer is still pending and hasn't expired.
+Recall the two adapters in [Figure 4](#fig4). Fulfillment offers `ListPendingApprovals` to the agent. The decision commands are only ever invoked by the Work API, which calls them on Alice's behalf. We never register them with the agent, whether Fulfillment exposes them over HTTP or MCP. Fulfillment checks Alice's permission and verifies that the offer is still pending and hasn't expired.
 
 **We can give Alice access to a business capability without giving her agent access to it.**
 
@@ -622,7 +622,7 @@ Here's one way to test our boundaries. If the shipping allowance changes from â‚
 
 I've put together a [sample application](https://github.com/deniskyashif/eshop-nexus) so you can take Bob's call yourself. Follow the [walkthrough](https://github.com/deniskyashif/eshop-nexus/blob/HEAD/doc/walkthroughs/durable-fulfillment.md) to investigate `ORD-8472`, request a replacement and sign out. Sign in as Alice. What's in her inbox?
 
-You'll notice two differences from Figure 12. In the sample, the Work API calls Fulfillment through MCP and Fulfillment hosts the SignalR notification hub.
+You'll notice two differences from [Figure 12](#fig12). In the sample, the Work API calls Fulfillment through MCP and Fulfillment hosts the SignalR notification hub.
 
 Try declining an offer or letting it expire. Does the stock become available again?
 
