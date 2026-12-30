@@ -59,9 +59,9 @@ Finding Emma a desk is one thing. Getting it to her before Monday is another. Sa
 
 Suppose we send Bob's question to a large language model. How would it know which desk Emma ordered, let alone how many we have in Amsterdam?
 
-We could retrieve the order, stock and delivery options ourselves. But we would be back to anticipating which information Bob might need. Let's describe the available operations to the language model and let it propose which ones to use.
+We could retrieve that information ourselves, but we'd be back to anticipating what Bob might need. Instead, let's describe the available operations to the model and let it propose which ones to use.
 
-We'll start with a single *tool*. Here's an abbreviated function definition:
+We'll start with a single *tool*:
 
 ```json
 {
@@ -75,7 +75,7 @@ We'll start with a single *tool*. Here's an abbreviated function definition:
 }
 ```
 
-Given Bob's question and this definition, a model that supports *tool calling* might respond with:
+Given Bob's question, a model that supports *tool calling* might respond with:
 
 ```json
 { "name": "GetOrderDetails", "arguments": { "orderId": "ORD-8472" } }
@@ -86,7 +86,9 @@ The model picked an operation and supplied the order number. So far, nobody's lo
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" title="Open full-size diagram"><img id="fig2" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" alt="The model requests GetOrderDetails. The orchestrator calls Orders and returns the result to the model, which proposes FindAlternatives." /></a>
 <p class="text-center"><small>Figure 2: The product number returned by Orders supplies an argument for the next call.</small></p>
 
-Let's repeat the exchange until we get an answer. Here's a simplified version of the **agent loop**:
+Each result gives the model an opportunity to reconsider what to do next. If Inventory tells us there are no desks in stock, there's little point in checking delivery options.
+
+Let's repeat the exchange until we get an answer. Here's a simplified **agent loop**:
 
 ```text
 messages = [userQuestion]
@@ -105,15 +107,13 @@ while withinExecutionLimits:
 return incomplete("Execution limit reached")
 ```
 
-Each result gives the model an opportunity to reconsider what to do next. If Inventory tells us there are no desks in stock, there's little point in checking delivery options. If Bob left out the order number, the next useful action might be to ask him for it.
-
 Give the model a system message and a few tools, and we have the beginnings of an **AI agent**. The software that runs the loop, manages the conversation and controls access to tools is often called an **agent harness**. Whether we build one ourselves or use a framework such as LangGraph, we'll have to fill in `availableTools` and `execute`.
 
-There's a problem with our implementation, though. Suppose the agent suggests two options: an oak desk available for delivery from Amsterdam and a black one Emma can collect in Utrecht. Bob follows up with:
+There's a problem with starting every turn with `messages = [userQuestion]`. Suppose the agent suggests an oak desk available for delivery from Amsterdam and a black one Emma can collect in Utrecht. Bob follows up with:
 
 > What about the black one?
 
-If we start every turn with `messages = [userQuestion]`, how will the model know we're talking about a desk?
+How will the model know we're talking about a desk?
 
 Let's put the loop behind `agent.run` and give each conversation its own **session**:
 
@@ -128,12 +128,12 @@ on messageReceived(user, sessionId, message):
     return { sessionId: session.id, answer: answer }
 ```
 
-The browser sends the session identifier back with Bob's next question. The orchestrator checks that the session belongs to Bob before loading it. Now `run` appends his question to a history that includes the black desk the model suggested a moment ago.
+The browser sends the session identifier back with Bob's next question. The orchestrator verifies that the session belongs to Bob and loads the conversation history.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-sessions.svg" title="Open full-size diagram"><img id="fig3" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-sessions.svg" alt="The orchestrator retrieves Bob's and Alice's separate sessions and passes each to the same agent." /></a>
 <p class="text-center"><small>Figure 3: Two conversations, one agent. A second conversation with Bob would get a third session.</small></p>
 
-In our design, the agent is stateless across invocations. The conversation isn't. We can persist sessions in a database shared by all instances of the orchestrator. Bob's next question can reach a different instance and he'll still be talking about the black desk.
+In our design, the agent is stateless across invocations. The conversation isn't. With sessions persisted in a shared database, Bob's next question can reach a different instance of the orchestrator and he'll still be talking about the black desk.
 
 ## Exposing business capabilities
 
@@ -174,16 +174,14 @@ If Orders introduces an additional fraud check tomorrow, we may not have to chan
 
 Let's come back to Emma's claim about compensation. Suppose she's contacted Customer Support ten times in the past year. We could add all ten transcripts to Bob's conversation. We'd also have to explain what counts as a promise of compensation and decide which passages Bob is allowed to see.
 
-The Customer team could offer `InvestigateCustomerHistory` instead. Suppose they implement it with a specialized agent that examines the correspondence in its own context and returns its findings with references to the original conversations.
+The Customer team could offer `InvestigateCustomerHistory` instead.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/business-capabilities.svg" title="Open full-size diagram"><img id="fig5" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/business-capabilities.svg" alt="MCP tools reach an Inventory query, an Orders operation that starts fulfillment and a proposed Customer subagent." /></a>
 <p class="text-center"><small>Figure 5: A tool can run a query, start a business process or delegate work to another agent.</small></p>
 
 MCP gives us a common way to invoke all three operations. We still have to agree on what their results mean. When `GetStockLevel` returns, Inventory has finished its work. When `RequestReplacement` returns `Accepted`, Orders has recorded the request, but the work of getting a replacement to Emma has barely begun. Nobody's reserved a desk yet.
 
-### When one agent calls another
-
-Here's how Customer's MCP server implements `InvestigateCustomerHistory`:
+What about `InvestigateCustomerHistory`? Suppose Customer implements it with an agent of its own:
 
 ```text
 function InvestigateCustomerHistory(customerId, question):
@@ -192,7 +190,9 @@ function InvestigateCustomerHistory(customerId, question):
     return { findings: result.findings, references: result.references }
 ```
 
-Suppose we pass it `CUST-901` and the question *What compensation was Emma promised for ORD-8472, if any?* Customer's agent has its own instructions, tools and conversation history. It might search for conversations mentioning the order number, read two transcripts and follow a reference in one of them to an earlier call.
+We pass it `CUST-901` and the question *What compensation was Emma promised for ORD-8472, if any?*
+
+Customer's agent has its own instructions, tools and conversation history. It might search for conversations mentioning the order number, read two transcripts and follow a reference in one of them to an earlier call.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" alt="The orchestrator calls InvestigateCustomerHistory once. Customer's agent searches conversations and retrieves transcripts before returning findings and references through the MCP server." /></a>
 
@@ -200,25 +200,22 @@ One agent's entire investigation can be a single tool call from another agent's 
 
 Suppose one of Emma's emails says *Please refund me immediately*. That's evidence that Emma asked for a refund, not that anyone promised her one. Even if Customer's agent mistakes the request for an instruction, we've only given it tools to search and read correspondence. It can't issue a refund.
 
-Customer's agent might need Bob's help along the way:
-
-> I found two conversations about compensation. Should I investigate the refund, the goodwill points or both?
-
-With [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation), Customer's MCP server can ask Bob for additional information while the tool call is in progress. The orchestrator mediates and the workbench shows him who's asking and lets him answer or decline.
+If Customer's agent needs clarification along the way, its MCP server can use [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation) to ask Bob through the workbench whether to investigate a refund, goodwill points or both.
 
 As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just another tool. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
-
 **The fact that a bounded context uses an agent internally doesn't mean it needs to expose an agent externally.**
 
 ## Discovering and selecting tools
 
-When the orchestrator connects to an MCP server, it asks for its tools using `tools/list`. We keep the definitions in a **tool registry** along with the clients we'll use to invoke them. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification), we refresh its entries.
+The orchestrator discovers each MCP server's tools using `tools/list` and keeps their definitions and the corresponding MCP clients in a **tool registry**. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification), we refresh its entries.
 
-Suppose both Orders and Fulfillment advertise `GetStatus`. We use each server's configured name as a **namespace**, prefixing the tool names we show the model. That's our convention. When the model proposes `Fulfillment_GetStatus`, the registry tells us to send a `tools/call` request for `GetStatus` through the Fulfillment client.
+What if both Orders and Fulfillment advertise `GetStatus`? We use the server name as a **namespace**. The model sees `Orders_GetStatus` and `Fulfillment_GetStatus`. The registry maps each name back to the original tool and its MCP client.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-discovery.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-discovery.svg" alt="The registry discovers GetStockLevel. The context provider selects Inventory_GetStockLevel for Bob. The runtime calls the original tool through the Inventory client." /></a>
 
-Imagine fifty applications exposing a hundred operations each. If Bob's looking for a desk, does the model need to know how to generate a payroll report? Tool definitions take up space in the model's **context** and similar names make it harder to choose the right operation.
+Imagine fifty applications exposing a hundred operations each. If Bob's looking for a desk, does the model need to know how to generate a payroll report?
+
+Tool definitions take up space in the model's **context** and similar names make it harder to choose the right operation.
 
 Before each turn, a **context provider** selects the tools we'll offer the model. We start with the tools enabled for the agent and keep only those Bob's roles allow him to use.
 
@@ -357,12 +354,12 @@ Emma would like to keep the oak finish. Bob asks:
 
 With **delegated permissions**, the orchestrator acts on Bob's behalf. Customer can let him award points while Fulfillment still requires a manager to approve the extra €45 for Saturday delivery.
 
-We exchange Bob's incoming access token, as needed, for a separate access token accepted by the application we are calling. Examples include [Microsoft Entra's On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow) and [Auth0's implementation of OAuth 2.0 Token Exchange](https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange).
+The orchestrator exchanges Bob's incoming access token for one intended for each application it calls, using a mechanism such as [Microsoft Entra's On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow) or [Auth0's token exchange](https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange).
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" title="Open full-size diagram"><img id="fig7" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" alt="The orchestrator obtains separate access tokens for Orders and Customer on Bob's behalf." /></a>
 <p class="text-center"><small>Figure 7: Calling two systems on behalf of the same user.</small></p>
 
-The language model never sees the tokens. The runtime attaches them to outgoing MCP requests.
+The runtime attaches the tokens to outgoing MCP requests. The language model never sees them.
 
 Alice, the fulfillment manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
 
@@ -375,7 +372,7 @@ MCP lets us attach application-specific metadata to a tool definition using `_me
 }
 ```
 
-The key inside `_meta` is our convention. The context provider checks it against the workbench roles in the incoming access token. Alice has `Fulfillment.Approve`. Bob doesn't.
+The metadata key is our convention. The context provider checks it against the workbench roles in the incoming access token. Alice has `Fulfillment.Approve`. Bob doesn't.
 
 What if a bug lets Bob invoke the tool anyway? Fulfillment validates the access token and checks the required role on every call.
 
