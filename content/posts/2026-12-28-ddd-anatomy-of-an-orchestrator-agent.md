@@ -15,7 +15,7 @@ main table:has(th:first-child:empty) td:first-child {
 }
 </style>
 
-Over the years I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, the users were the actual integration layer.
+Over the years, I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, the users were the actual integration layer.
 
 People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on more productive things. I've come to believe that, **for much of our business software, the less time people spend using it, the better.**
 
@@ -33,7 +33,7 @@ Here's what Bob would like to ask instead:
 
 > Emma's desk on ORD-8472 was damaged. What could she get before Monday? Include collection.
 
-We already have most of the information we need. In our example we have four *bounded contexts*, each implemented as a separate application.
+We already have most of the information we need. In our example, we have four *bounded contexts*, each implemented as a separate application.
 
 | Bounded context | What it knows about |
 | --- | --- |
@@ -81,7 +81,7 @@ Given Bob's question and this definition, a model that supports *tool calling* m
 { "name": "GetOrderDetails", "arguments": { "orderId": "ORD-8472" } }
 ```
 
-The model picked an operation and supplied the order number. So far nobody's looked up anything. Our orchestrator executes the function and sends the result back to the model.
+The model picked an operation and supplied the order number. So far, nobody's looked up anything. Our orchestrator executes the function and sends the result back to the model.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" title="Open full-size diagram"><img id="fig2" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" alt="The model requests GetOrderDetails. The orchestrator calls Orders and returns the result to the model, which proposes FindAlternatives." /></a>
 <p class="text-center"><small>Figure 2: The product number returned by Orders supplies an argument for the next call.</small></p>
@@ -243,7 +243,9 @@ Preserve the customer's finish preferences. Stock and estimates aren't promises.
 Don't change anything during an investigation.
 ```
 
-At startup we read each skill's name and description. When Bob mentions a damaged desk, the context provider adds the skill's instructions to the model's context and sets aside room for the four tools it references. We skip the skill if Bob lacks access to any of them.
+At startup we read each skill's name and description. In our implementation, the context provider matches the conversation against skill descriptions and maintains a mapping between skills and the tools they require.
+
+When Bob mentions a damaged desk, the context provider adds the skill's instructions to the model's context and sets aside room for its four tools. We skip the skill if Bob lacks access to any of them.
 
 Suppose Bob simply asks:
 
@@ -263,7 +265,7 @@ Skills are a good place for advice on how to do the work. **A skill can describe
 
 Fulfillment applies the €20 allowance for damaged orders whether Bob requests the replacement through the agent or Emma does it herself through the website. `GetDeliveryOptions` tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.
 
-Where do we keep these skills? `investigate-delivery` describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who teach new Customer Support representatives how to handle Emma's call are well placed to write it.
+Where do we keep these skills? `investigate-delivery` describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who train new Customer Support representatives how to handle Emma's call are well placed to write it.
 
 Customer's agent might have a skill of its own for investigating promises of compensation. It could describe which correspondence to examine, how to distinguish a suggestion from a commitment and what evidence to include in the findings. That skill lives with Customer's agent. The Customer team can refine it without changing the orchestrator's instructions.
 
@@ -314,7 +316,7 @@ function provideContext(user, session, message):
 
 Why do we keep recently used tools around? Suppose Bob asks *What about the black one?* Nothing in that question suggests we might need `Inventory_FindAlternatives` or `Fulfillment_GetDeliveryOptions`. The conversation history helps us select tools just as it helps the model interpret Bob's question.
 
-The second arrow comes into play when the model proposes a call. The agent runtime checks whether the invocation may proceed, looks up the tool in the registry and invokes it through the corresponding MCP client.
+The second arrow shows how the runtime uses the registry to find the MCP client for a proposed call.
 
 **The context provider determines which operations the model sees. The model proposes which ones to call. The agent runtime enforces the rules for invoking them.**
 
@@ -343,7 +345,7 @@ Fulfillment_GetDeliveryOptions(
       Utrecht: Friday collection, 14:00–18:00, free, no approval required
 ```
 
-All four calls happen while the agent answers Bob's single question. Bob can now compare the options in [Figure 1](#fig1). Neither desk has been reserved.
+All four calls happen while the agent answers Bob's single question. Bob can now compare the options in [Figure 1](#fig1).
 
 Where did *before Monday* come from? Neither Orders nor Fulfillment knew about Emma's office opening. Bob gave the agent a deadline, and the agent used it to decide which options to show him. So far, that deadline exists only in Bob's conversation.
 
@@ -441,8 +443,6 @@ Orders accepts the request. Bob signs out.
 
 <img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/after-hours.svg" alt="Bob heads home while a warehouse employee sets aside a desk for ORD-8472." />
 
-We still need to find Emma a desk. The accepted response confirms that the replacement is recorded and fulfillment work has begun. It does not mean a desk is reserved or that Emma has been promised Saturday delivery.
-
 Suppose we'd told the agent to reserve a desk, arrange shipment if the manager approves the extra cost and release the desk if she declines. Who's going to act on her decision now that Bob's gone home? What if she never replies?
 
 When Orders accepts the replacement, it records the change to the order and an `OrderReadyForFulfillment` event in the same local transaction. That's the [transactional outbox pattern](/2026/08/29/crossing-boundaries-with-integration-events/). Once the transaction commits, we can publish the event even if Bob never receives the response.
@@ -452,12 +452,14 @@ When Orders accepts the replacement, it records the change to the order and an `
 
 While Bob was comparing desks, *before Monday* helped the agent interpret the results. Now the requested delivery date is part of the replacement request. Orders includes it in the event along with the product number and the reason for the replacement. Fulfillment can check stock again and look for a way to get Emma an oak desk by Sunday without ever seeing Bob's chat.
 
-The event starts a *saga* in Fulfillment. A **process manager** keeps track of the work for each order and decides what to do next as messages arrive. Here's how it handles a reply from Inventory saying it has set aside a desk:
+The event starts a *saga* in Fulfillment. A **process manager** keeps track of the work for each order and decides what to do next as messages arrive. When Inventory reports that it has set aside a desk, Fulfillment calculates the shipping offer for that hold and Emma's requested delivery date:
 
 ```text
-on StockHeld(offer):
+on StockHeld(hold):
+    offer = calculateShippingOffer(hold, process.requestedDeliveryBy)
+
     if offer.extraCost <= shippingAllowanceFor(process.replacementReason):
-        confirmHold(offer)
+        confirmHold(hold)
         return
 
     process.stage = "AwaitingApproval"
@@ -466,9 +468,11 @@ on StockHeld(offer):
     schedule OfferTimeout(offer.id) at offer.expiresAt
 ```
 
-Fulfillment applies the same rule it used when Bob asked about delivery options, this time to the actual offer. Shipping the desk from Amsterdam costs an extra €45. That's above the €20 allowance for a damaged order, so Fulfillment saves the offer, requests approval and schedules a timeout.
+Shipping the desk from Amsterdam costs an extra €45, so Fulfillment needs Alice's approval before it can confirm the hold.
 
-The process is durable. We can restart Fulfillment while Alice is having lunch and pick up where we left off when her decision or the timeout arrives. If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can't revive an expired offer.
+The process is durable. Fulfillment can restart while Alice is having lunch and pick up where it left off when her decision or the timeout arrives. If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can't revive an expired offer.
+
+Releasing the desk doesn't resolve Emma's problem. If Fulfillment can't find another suitable offer, somebody in Customer Support will have to discuss the alternatives with her.
 
 ## Bringing the work to the user
 
@@ -476,9 +480,7 @@ Alice opens the workbench. There's a €45 shipping expense waiting for her. She
 
 ### A work inbox
 
-Remember what Fulfillment recorded when Inventory set aside the oak desk? For `ORD-8472`, the process manager saved the current stage (`AwaitingApproval`) and the shipping offer, including the extra €45 and the time the offer expires. That's the *state* of Emma's fulfillment process. It's what the process manager needs to pick up where it left off.
-
-We can use the same information to build Alice's **work inbox**. We look for fulfillment processes at the `AwaitingApproval` stage and return the offers that haven't expired. We don't have to keep a second list of tasks in sync with the saga.
+We can build Alice's **work inbox** directly from the state the process manager saves. We look for fulfillment processes at the `AwaitingApproval` stage and return the offers that haven't expired. We don't have to keep a second list of tasks in sync with the saga.
 
 Let's add a **Work API** to the orchestrator alongside the Chat API. When the browser calls `GET /api/work`, the Work API calls `GET /pending-approvals` in Fulfillment on Alice's behalf.
 
@@ -532,9 +534,9 @@ Once Alice leaves the read-only investigation, she could ask the agent:
 
 > Approve the extra €45 for Emma's desk on ORD-8472.
 
-The agent proposes the tool call, Alice confirms it and the orchestrator invokes it on her behalf, just as it did when Bob awarded Emma goodwill points. Whichever interface Alice uses, Fulfillment checks her permission and verifies that the offer is still pending and hasn't expired.
+Whichever interface Alice uses, Fulfillment checks her permission and verifies that the offer is still pending and hasn't expired.
 
-Now we can see both kinds of approval in a single interaction. Alice confirms that the agent may submit her decision. Fulfillment still has to accept it. Suppose the offer expired while Alice was reading the confirmation. She could confirm the call and still have Fulfillment reject the approval.
+Suppose the offer expired while Alice was reading the agent's proposed call. She could confirm the call and still have Fulfillment reject the approval.
 
 **The agent runtime handles tool confirmation. Fulfillment handles business approval.**
 
