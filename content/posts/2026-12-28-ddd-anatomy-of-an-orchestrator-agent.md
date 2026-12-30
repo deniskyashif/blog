@@ -16,7 +16,7 @@ main table:has(th:first-child:empty) td:first-child {
 
 Over the years I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, people were the actual integration layer.
 
-People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on either. I've come to believe that, for much of our business software, **the less time people spend using it, the better.**
+People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on more productive things. I've come to believe that, **for much of our business software, the less time people spend using it, the better.**
 
 What if we could ask a question in our own words and let the software figure out which systems to consult and what action to take?
 
@@ -53,8 +53,6 @@ The workbench is our *interaction layer*. The browser talks to a single backend 
 We don't have to replace the existing applications. The people counting desks in the warehouse may be perfectly happy with the Inventory screens. Bob just needs a way to check stock without switching applications.
 
 Finding Emma a desk is one thing. Getting it to her before Monday is another. Saturday delivery requires a manager's approval and Bob may have gone home by the time the manager replies. How much of this work should we leave to the agent?
-
-If you'd like to see where we're heading, here's [the complete architecture](#fig12).
 
 ## From a language model to an agent
 
@@ -165,7 +163,7 @@ CreateReplacementRecord(orderId, reason)
 NotifyFulfillment(orderId)
 ```
 
-Which status should the model supply? Should it create the replacement record before or after changing the status? What happens if it forgets to notify Fulfillment? We could give the agent step-by-step instructions, but we can't count on the model to follow them every time. We've already implemented the procedure in Orders.
+Which status should the model supply? Should it create the replacement record before or after changing the status? What happens if it forgets to notify Fulfillment? We could give the agent step-by-step instructions, but we can't count on the model to follow them every time.
 
 Bob already has a name for what he wants to accomplish: *request a replacement*. With `RequestReplacement`, the model supplies the order number and any preferences Bob specifies. Orders checks whether the order qualifies, records the request and arranges for Fulfillment to hear about it.
 
@@ -215,8 +213,6 @@ As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just an
 
 **The fact that a bounded context uses an agent internally doesn't mean it needs to expose an agent externally.**
 
-The orchestrator knows when to ask. Customer knows how to answer.
-
 ## Discovering and selecting tools
 
 When the orchestrator connects to an MCP server, it asks for its tools using `tools/list`. We keep the definitions in a **tool registry** along with the clients we'll use to invoke them. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification), we refresh its entries.
@@ -258,9 +254,7 @@ Suppose Bob simply asks:
 
 > Emma's desk on ORD-8472 was damaged. What could she get before Monday?
 
-Bob hasn't mentioned collection this time. The instruction to consider it comes from the Customer Support playbook.
-
-Bob has another piece of advice for his colleague:
+Bob hasn't mentioned collection this time. The instruction to consider it comes from the Customer Support skill. Bob has another piece of advice for his colleague:
 
 > I can spend up to an extra €20 on shipping. Anything above that needs a manager's approval.
 
@@ -268,15 +262,11 @@ Should we put that in the skill?
 
 **A useful test for an instruction is to ask what happens if the agent ignores it.** Suppose the agent recommends Saturday delivery without mentioning that the extra €45 requires a manager's approval. Should Bob be able to proceed without one?
 
-Fulfillment allows up to €20 in extra shipping costs for a damaged order without a manager's approval, whether Bob requests the replacement or Emma does it herself through the website. `GetDeliveryOptions` tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.
+Fulfillment allows up to €20 in extra shipping costs for a damaged order without a manager's approval, whether Bob requests the replacement or Emma does it herself through the website. `GetDeliveryOptions` tool metadata tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.
 
-Where do we keep these skills?
+Where do we keep these skills? `investigate-delivery` describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who teach new Customer Support representatives how to handle Emma's call are well placed to write it.
 
-`investigate-delivery` describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who teach new Customer Support representatives how to handle Emma's call are well placed to write it.
-
-Customer's agent might have a skill of its own for investigating promises of compensation. It could describe which correspondence to examine, how to distinguish a suggestion from a commitment and what evidence to include in the findings.
-
-That skill lives with Customer's agent. The Customer team can refine it without changing the orchestrator's instructions.
+Customer's agent might have a skill of its own for investigating promises of compensation. It could describe which correspondence to examine, how to distinguish a suggestion from a commitment and what evidence to include in the findings. That skill lives with Customer's agent. The Customer team can refine it without changing the orchestrator's instructions.
 
 ## Anatomy of an orchestrator agent
 
@@ -366,7 +356,7 @@ Emma would like to keep the oak finish. Bob asks:
 
 With **delegated permissions**, the orchestrator acts on Bob's behalf. Customer can let him award points while Fulfillment still requires a manager to approve the extra €45 for Saturday delivery.
 
-We exchange the access token Bob's browser sends to the orchestrator for one intended for the application we're calling. Examples include [Microsoft Entra's On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow) and [Auth0's implementation of OAuth 2.0 Token Exchange](https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange).
+We exchange Bob's incoming access token, as needed, for a separate access token accepted by the application we are calling. Examples include [Microsoft Entra's On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow) and [Auth0's implementation of OAuth 2.0 Token Exchange](https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange).
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" title="Open full-size diagram"><img id="fig7" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" alt="The orchestrator obtains separate access tokens for Orders and Customer on Bob's behalf." /></a>
 <p class="text-center"><small>Figure 7: Calling two systems on behalf of the same user.</small></p>
@@ -385,8 +375,6 @@ MCP lets us attach application-specific metadata to a tool definition using `_me
 ```
 
 The key inside `_meta` is our convention. The context provider checks it against the workbench roles in the incoming access token. Alice has `Fulfillment.Approve`. Bob doesn't.
-
-Even if a skill calls for `ListPendingApprovals`, it can't grant Bob access to it.
 
 What if a bug lets Bob invoke the tool anyway? Fulfillment validates the access token and checks the required role on every call.
 
@@ -574,7 +562,6 @@ We've used the word *orchestration* to describe two different parts of our appli
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/two-orchestrations.svg" title="Open full-size diagram"><img id="fig12" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/two-orchestrations.svg" alt="The agent uses MCP clients. The Work API calls Fulfillment's HTTP API. Orders, Inventory and Fulfillment exchange messages. The orchestrator subscribes to events to refresh the workbench." /></a>
 <p class="text-center"><small>Figure 12: Conversational orchestration and durable business process orchestration.</small></p>
-<p class="text-center"><small><a href="#from-a-language-model-to-an-agent">↩ Back to building the agent</a></small></p>
 
 Behind the Chat API, the agent figures out which tools to combine. The Work API already knows how to fill the inbox and submit Alice's decision.
 
