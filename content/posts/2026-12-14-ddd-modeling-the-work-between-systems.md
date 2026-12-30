@@ -6,6 +6,7 @@ images:
   - "/images/posts/2026-12-14-ddd-modeling-the-work-between-systems/featured.png"
 summary: "What people do when our systems fall short, and what that tells us about our domain model."
 tags: ["domain-driven-design", "software-architecture", "business-processes", "enterprise-integration", "product-development"]
+editLink: "https://github.com/deniskyashif/blog/blob/main/content/posts/2026-12-14-ddd-modeling-the-work-between-systems.md"
 ---
 
 In [Modeling Facts and Reactions with Domain Events](/2026/07/25/modeling-facts-and-reactions-with-domain-events/), we saw how a model records a business fact and lets each interested party decide how to react. In [Crossing Boundaries with Integration Events](/2026/08/29/crossing-boundaries-with-integration-events/), we followed one such fact from Ordering to Fulfillment and looked at what it takes to deliver it reliably.

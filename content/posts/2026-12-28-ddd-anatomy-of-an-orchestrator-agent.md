@@ -6,6 +6,7 @@ images:
   - "/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/featured.png"
 summary: "How to build an agent across bounded contexts and decide where its responsibilities end."
 tags: ["software-architecture", "domain-driven-design", "ai-agents", "enterprise-integration", "mcp", "distributed-systems"]
+editLink: "https://github.com/deniskyashif/blog/blob/main/content/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent.md"
 ---
 
 <style>
@@ -442,13 +443,13 @@ Orders accepts the request. Bob signs out.
 
 <img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/after-hours.svg" alt="Bob heads home while a warehouse employee sets aside a desk for ORD-8472." />
 
-We still need to find Emma a desk.
+We still need to find Emma a desk. The accepted response confirms that the replacement is recorded and fulfillment work has begun. It does not mean a desk is reserved or that Emma has been promised Saturday delivery.
 
 Suppose we'd told the agent to reserve a desk, arrange shipment if the manager approves the extra cost and release the desk if she declines. Who's going to act on her decision now that Bob's gone home? What if she never replies?
 
 When Orders accepts the replacement, it records the change to the order and an `OrderReadyForFulfillment` event in the same local transaction. That's the [transactional outbox pattern](/2026/08/29/crossing-boundaries-with-integration-events/). Once the transaction commits, we can publish the event even if Bob never receives the response.
 
-<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/handover.svg" title="Open full-size diagram"><img id="fig8" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/handover.svg" alt="Orders commits the replacement and the outgoing event together. Fulfillment arranges a stock hold in Amsterdam and waits for approval of the €45 expense." /></a>
+<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/handover.svg" title="Open full-size diagram"><img id="fig8" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/handover.svg" alt="Orders commits the replacement and the outgoing event together. Fulfillment arranges a temporary stock hold in Amsterdam and waits for approval of the €45 expense." /></a>
 <p class="text-center"><small>Figure 8: The business process continues independently of the conversation.</small></p>
 
 While Bob was comparing desks, *before Monday* helped the agent interpret the results. Now the requested delivery date is part of the replacement request. Orders includes it in the event along with the product number and the reason for the replacement. Fulfillment can check stock again and look for a way to get Emma an oak desk by Sunday without ever seeing Bob's chat.
@@ -535,7 +536,7 @@ Recall the two adapters in [Figure 4](#fig4). Fulfillment offers `ListPendingApp
 
 Suppose we deleted Bob's chat. Would the €45 offer disappear from Alice's inbox?
 
-No. Orders has accepted the replacement, Inventory is holding the desk and Fulfillment is waiting for Alice's decision. The workbench can rebuild her inbox by asking Fulfillment which offers are still pending.
+No. Orders has accepted the replacement, Inventory is keeping a temporary hold on the desk and Fulfillment is waiting for Alice's decision. The workbench can rebuild her inbox by asking Fulfillment which offers are still pending.
 
 Now Alice approves the expense. Orders checked Bob's permissions when he requested the replacement. Fulfillment checks Alice's when she approves it. **Whose authority does Fulfillment use to confirm the hold with Inventory?**
 
