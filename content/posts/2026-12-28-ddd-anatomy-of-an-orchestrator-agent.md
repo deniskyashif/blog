@@ -15,7 +15,7 @@ main table:has(th:first-child:empty) td:first-child {
 }
 </style>
 
-Over the years I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, people were the actual integration layer.
+Over the years I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, the users were the actual integration layer.
 
 People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on more productive things. I've come to believe that, **for much of our business software, the less time people spend using it, the better.**
 
@@ -137,7 +137,7 @@ In our design, the agent is stateless across invocations. The conversation isn't
 
 ## Exposing business capabilities
 
-We could write a client for each application and maintain tool definitions for every operation ourselves. Or we could let the applications describe their own capabilities.
+We could write a client for each application and maintain tool definitions for every operation in the orchestrator agent ourselves. Or we could let the applications describe their own capabilities.
 
 The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) gives applications a standard way to discover and invoke tools. Let's give each of our four applications an MCP server alongside its HTTP API.
 
@@ -179,9 +179,7 @@ The Customer team could offer `InvestigateCustomerHistory` instead. Suppose they
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/business-capabilities.svg" title="Open full-size diagram"><img id="fig5" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/business-capabilities.svg" alt="MCP tools reach an Inventory query, an Orders operation that starts fulfillment and a proposed Customer subagent." /></a>
 <p class="text-center"><small>Figure 5: A tool can run a query, start a business process or delegate work to another agent.</small></p>
 
-MCP gives us a common way to invoke all three operations. We still have to agree on what their results mean.
-
-When `GetStockLevel` returns, Inventory has finished its work. When `RequestReplacement` returns `Accepted`, Orders has recorded the request, but the work of getting a replacement to Emma has barely begun. Nobody's reserved a desk yet.
+MCP gives us a common way to invoke all three operations. We still have to agree on what their results mean. When `GetStockLevel` returns, Inventory has finished its work. When `RequestReplacement` returns `Accepted`, Orders has recorded the request, but the work of getting a replacement to Emma has barely begun. Nobody's reserved a desk yet.
 
 ### When one agent calls another
 
@@ -206,9 +204,7 @@ Customer's agent might need Bob's help along the way:
 
 > I found two conversations about compensation. Should I investigate the refund, the goodwill points or both?
 
-With [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation), Customer's MCP server can ask Bob for additional information while the tool call is in progress. The workbench shows him who's asking and lets him answer or decline.
-
-Bob is deciding what to investigate. He hasn't authorized a refund or an award of points.
+With [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation), Customer's MCP server can ask Bob for additional information while the tool call is in progress. The orchestrator mediates and the workbench shows him who's asking and lets him answer or decline.
 
 As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just another tool. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
 
@@ -232,9 +228,7 @@ Which of those tools is Bob likely to need? We can learn a great deal from how h
 
 Bob would tell a new colleague to suggest collection even when the customer hasn't asked about it. Some of this *tribal knowledge* makes it into a support playbook. Much of it lives in the heads of experienced representatives. It's useful advice even when we can't spell out exactly when to follow it in application logic.
 
-We can capture that advice in a **skill**, a description of a particular kind of work together with instructions for carrying it out.
-
-In the [Agent Skills](https://agentskills.io/specification) format, each skill has its own directory containing a file named `SKILL.md`. Here's `investigate-delivery/SKILL.md`:
+We can capture that advice in a **skill**, a description of a particular kind of work together with instructions for carrying it out. In the [Agent Skills](https://agentskills.io/specification) format, each skill has its own directory containing a file named `SKILL.md`. Here's `investigate-delivery/SKILL.md`:
 
 ```markdown
 ---
@@ -261,9 +255,13 @@ Bob hasn't mentioned collection this time. The instruction to consider it comes 
 
 Should we put that in the skill?
 
-**A useful test for an instruction is to ask what happens if the agent ignores it.** Suppose the agent recommends Saturday delivery without mentioning that the extra €45 requires a manager's approval. Should Bob be able to proceed without one?
+**A useful test for an instruction is to ask what happens if the agent ignores it.**
 
-Fulfillment allows up to €20 in extra shipping costs for a damaged order without a manager's approval, whether Bob requests the replacement or Emma does it herself through the website. `GetDeliveryOptions` tool metadata tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.
+If the agent forgets to suggest collection, Bob might miss a perfectly good alternative. If it forgets about the €20 allowance, should Bob be able to spend an extra €45 without a manager's approval?
+
+Skills are a good place for advice on how to do the work. **A skill can describe a business rule, but the bounded context that owns the rule must enforce it.**
+
+Fulfillment applies the €20 allowance for damaged orders whether Bob requests the replacement through the agent or Emma does it herself through the website. `GetDeliveryOptions` tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.
 
 Where do we keep these skills? `investigate-delivery` describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who teach new Customer Support representatives how to handle Emma's call are well placed to write it.
 
@@ -347,7 +345,7 @@ Fulfillment_GetDeliveryOptions(
 
 All four calls happen while the agent answers Bob's single question. Bob can now compare the options in [Figure 1](#fig1). Neither desk has been reserved.
 
-Where did *before Monday* come from? Neither Orders nor Fulfillment knew about Emma's office opening. Bob supplied that information in the conversation. It changes how we interpret the results without changing the order.
+Where did *before Monday* come from? Neither Orders nor Fulfillment knew about Emma's office opening. Bob gave the agent a deadline, and the agent used it to decide which options to show him. So far, that deadline exists only in Bob's conversation.
 
 ## Acting on behalf of the user
 
@@ -366,7 +364,7 @@ The language model never sees the tokens. The runtime attaches them to outgoing 
 
 Alice, the fulfillment manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
 
-MCP lets us attach application-specific metadata to a tool definition using `_meta`. Fulfillment uses it to advertise the role required to list pending approvals:
+MCP lets us attach application-specific metadata to a tool definition using `_meta`. Fulfillment uses it to specify the role required to list pending approvals:
 
 ```json
 {
@@ -470,9 +468,7 @@ on StockHeld(offer):
 
 Fulfillment applies the same rule it used when Bob asked about delivery options, this time to the actual offer. Shipping the desk from Amsterdam costs an extra €45. That's above the €20 allowance for a damaged order, so Fulfillment saves the offer, requests approval and schedules a timeout.
 
-The process is durable. We can restart Fulfillment while Alice is having lunch and pick up where we left off when her decision or the timeout arrives.
-
-If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can't revive an expired offer.
+The process is durable. We can restart Fulfillment while Alice is having lunch and pick up where we left off when her decision or the timeout arrives. If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can't revive an expired offer.
 
 ## Bringing the work to the user
 
@@ -480,11 +476,13 @@ Alice opens the workbench. There's a €45 shipping expense waiting for her. She
 
 ### A work inbox
 
-Fulfillment already knows which offers are awaiting approval and when they expire. A query for those still pending gives us Alice's **work inbox**. We don't have to keep a second list of tasks in sync with the saga.
+Remember what Fulfillment recorded when Inventory set aside the oak desk? For `ORD-8472`, the process manager saved the current stage (`AwaitingApproval`) and the shipping offer, including the extra €45 and the time the offer expires. That's the *state* of Emma's fulfillment process. It's what the process manager needs to pick up where it left off.
+
+We can use the same information to build Alice's **work inbox**. We look for fulfillment processes at the `AwaitingApproval` stage and return the offers that haven't expired. We don't have to keep a second list of tasks in sync with the saga.
 
 Let's add a **Work API** to the orchestrator alongside the Chat API. When the browser calls `GET /api/work`, the Work API calls `GET /pending-approvals` in Fulfillment on Alice's behalf.
 
-<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" title="Open full-size diagram"><img id="fig9" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" alt="The orchestrator receives an event and notifies the workbench. The inbox queries the Work API, which calls Fulfillment on Alice's behalf." /></a>
+<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" title="Open full-size diagram"><img id="fig9" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" alt="The Work API calls GET /pending-approvals, which reads the state saved by Fulfillment's process manager. Events from the process manager prompt the workbench to refresh Alice's inbox." /></a>
 <p class="text-center"><small>Figure 9: The notification tells the workbench when to refresh the inbox. Fulfillment tells it what needs attention.</small></p>
 
 When an integration event announces a change to outstanding work, the orchestrator sends the workbench a short notification: `WorkChanged`. The workbench calls `GET /api/work` again.
@@ -501,7 +499,7 @@ How did Alice know Emma needed the desk before Monday? She can see the date Bob 
 
 Remember the instruction *Don't change anything during an investigation*? Here we can enforce it. Clicking *Investigate* tells the orchestrator what kind of interaction Alice is starting. We can restrict the agent runtime to read-only operations for the duration of that investigation.
 
-We've already built a mechanism for asking Bob to confirm a tool invocation. Why don't we use it for Alice's approval as well?
+We've already asked Bob to confirm a tool invocation. How does that differ from asking Alice to approve a shipping expense?
 
 | | Tool confirmation | Business approval |
 | --- | --- | --- |
@@ -524,13 +522,21 @@ Notice how we express business intent here too. Alice approves or declines a shi
 We could use MCP here without a language model. But when Alice clicks *Approve €45*, we already know which operation to invoke and what arguments to supply. An HTTP client will do.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/two-paths.svg" title="Open full-size diagram"><img id="fig10" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/two-paths.svg" alt="The agent investigates delivery options through MCP. The Work API submits Alice's decision through Fulfillment's HTTP API." /></a>
-<p class="text-center"><small>Figure 10: Both paths use Alice's delegated permissions. Only the investigation involves a language model.</small></p>
+<p class="text-center"><small>Figure 10: Both paths use Alice's delegated permissions. In this example, only the investigation involves a language model.</small></p>
 
-Alice has permission to approve the expense. Should that give the agent investigating cheaper alternatives permission to approve it on her behalf?
+Could Alice approve the expense through the agent as well?
 
-Recall the two adapters in [Figure 4](#fig4). Fulfillment offers `ListPendingApprovals` to the agent. The decision commands are only ever invoked by the Work API, which calls them on Alice's behalf. We never register them with the agent, whether Fulfillment exposes them over HTTP or MCP. Fulfillment checks Alice's permission and verifies that the offer is still pending and hasn't expired.
+Certainly. Recall the two adapters in [Figure 4](#fig4). Fulfillment could expose `ApproveShippingExpense` and `DeclineShippingExpense` as MCP tools alongside `ListPendingApprovals`.
 
-**We can give Alice access to a business capability without giving her agent access to it.**
+Once Alice leaves the read-only investigation, she could ask the agent:
+
+> Approve the extra €45 for Emma's desk on ORD-8472.
+
+The agent proposes the tool call, Alice confirms it and the orchestrator invokes it on her behalf, just as it did when Bob awarded Emma goodwill points. Whichever interface Alice uses, Fulfillment checks her permission and verifies that the offer is still pending and hasn't expired.
+
+Now we can see both kinds of approval in a single interaction. Alice confirms that the agent may submit her decision. Fulfillment still has to accept it. Suppose the offer expired while Alice was reading the confirmation. She could confirm the call and still have Fulfillment reject the approval.
+
+**The agent runtime handles tool confirmation. Fulfillment handles business approval.**
 
 ## State and authority
 
@@ -544,9 +550,7 @@ Fulfillment uses its own **service identity**. Neither Bob nor Alice needs permi
 
 **We persist who authorized the work, not their credentials.**
 
-What about Customer's agent? It could use Customer's service identity to investigate what compensation Emma was promised. Or we could give it its own **agent identity** with permission to read correspondence.
-
-Service and agent identities are both *workload identities*. A dedicated service principal would do. [Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-identities) also offers a specialized service principal for agents.
+What about Customer's agent? It could use Customer's service identity to investigate what compensation Emma was promised. Or we could give it its own **agent identity** with permission to read correspondence. Service and agent identities are both *workload identities*. A dedicated service principal would do. [Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-identities) also offers a specialized service principal for agents. Giving each agent its own identity makes it easier to govern its access and audit its activity across the enterprise.
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/identity-and-authority.svg" title="Open full-size diagram"><img id="fig11" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/identity-and-authority.svg" alt="The orchestrator acts on Bob's behalf. Fulfillment confirms the hold under its own authority. Customer's agent can read correspondence using Bob's delegated permissions or its own." /></a>
 <p class="text-center"><small>Figure 11: An agent with its own identity can still act on Bob's behalf.</small></p>
@@ -605,20 +609,6 @@ The skill helps Bob investigate. The case tells the next representative what we 
 Here's one way to test our boundaries. If the shipping allowance changes from €20 to €50, how many teams have to deploy something before Alice stops seeing new requests for €45? Just one. Fulfillment owns that decision.
 
 **Introducing an agent changes how Bob gets the work done, not who owns the business rules.**
-
-## Trying it out
-
-I've put together a [sample application](https://github.com/deniskyashif/eshop-nexus) so you can take Bob's call yourself. Follow the [walkthrough](https://github.com/deniskyashif/eshop-nexus/blob/HEAD/doc/walkthroughs/durable-fulfillment.md) to investigate `ORD-8472`, request a replacement and sign out. Sign in as Alice. What's in her inbox?
-
-You'll notice two differences from [Figure 12](#fig12). In the sample, the Work API calls Fulfillment through MCP and Fulfillment hosts the SignalR notification hub.
-
-Try declining an offer or letting it expire. Does the stock become available again?
-
-How well did the agent handle Emma's call? Did it consider collection? Did it change anything during the investigation? Did it tell Bob the replacement had been *requested* or did it tell him the desk was *on its way*?
-
-Try the call a few times without mentioning collection. Vary the wording, then count how often the agent suggests it. If we change the skill or switch models, we can run the same scenarios again and compare the results.
-
-How often may Fulfillment proceed without approval when the extra shipping cost exceeds the allowance? Never. We can test that rule without running the agent at all. Give Fulfillment an offer at the €20 limit and another one a cent over it. Only the second should land in Alice's inbox.
 
 ## Back to the business
 
