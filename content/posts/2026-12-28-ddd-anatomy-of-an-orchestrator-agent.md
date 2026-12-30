@@ -13,7 +13,59 @@ editLink: "https://github.com/deniskyashif/blog/blob/main/content/posts/2026-12-
 main table:has(th:first-child:empty) td:first-child {
     border-right: 1px solid #ccc;
 }
+
+.reading-guide {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--grey-2);
+    font-size: .93rem;
+}
+
+.reading-guide summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.reading-guide nav {
+    margin-top: .5rem;
+    scroll-margin-top: 3rem;
+}
+
+.back-to-questions {
+    text-align: right;
+    font-size: .85rem;
+}
+
+.back-to-questions a {
+    display: inline-block;
+    padding: .25rem 0;
+    color: var(--default-color);
+}
+
+.reading-guide a {
+    display: block;
+    padding: .3rem 0;
+    color: var(--default-shade);
+    text-decoration: underline var(--grey-1);
+    text-underline-offset: .2em;
+}
 </style>
+
+<aside class="reading-guide">
+<details>
+<summary>Questions explored in this article</summary>
+<nav id="questions" aria-label="Questions in this article">
+<a href="#from-a-language-model-to-an-agent">How does a language model become an agent?</a>
+<a href="#exposing-business-capabilities">What should a bounded context expose to an agent?</a>
+<a href="#teaching-the-agent-how-we-work">How do we teach the agent how we work?</a>
+<a href="#anatomy-of-an-orchestrator-agent">How does an orchestrator agent choose and call tools?</a>
+<a href="#acting-on-behalf-of-the-user">What may the agent do on my behalf?</a>
+<a href="#when-the-work-outlasts-the-conversation">How does work continue after the conversation ends?</a>
+<a href="#bringing-the-work-to-the-user">How do users know when their input is needed?</a>
+<a href="#whos-orchestrating-whom">Where does the agent's responsibility end?</a>
+</nav>
+</details>
+</aside>
 
 Over the years, I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, the users were the actual integration layer.
 
@@ -54,6 +106,8 @@ The workbench is our *interaction layer*. The browser talks to a single backend 
 We don't have to replace the existing applications. The people counting desks in the warehouse may be perfectly happy with the Inventory screens. Bob just needs a way to check stock without switching applications.
 
 Finding Emma a desk is one thing. Getting it to her before Monday is another. Saturday delivery requires a manager's approval and Bob may have gone home by the time the manager replies. How much of this work should we leave to the agent?
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
 ## From a language model to an agent
 
@@ -135,6 +189,8 @@ The browser sends the session identifier back with Bob's next question. The orch
 
 In our design, the agent is stateless across invocations. The conversation isn't. With sessions persisted in a shared database, Bob's next question can reach a different instance of the orchestrator and he'll still be talking about the black desk.
 
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
 ## Exposing business capabilities
 
 We could write a client for each application and maintain tool definitions for every operation in the orchestrator agent ourselves. Or we could let the applications describe their own capabilities.
@@ -205,6 +261,8 @@ If Customer's agent needs clarification along the way, its MCP server can use [M
 As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just another tool. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
 **The fact that a bounded context uses an agent internally doesn't mean it needs to expose an agent externally.**
 
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
 ## Discovering and selecting tools
 
 The orchestrator discovers each MCP server's tools using `tools/list` and keeps their definitions and the corresponding MCP clients in a **tool registry**. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification), we refresh its entries.
@@ -220,6 +278,8 @@ Tool definitions take up space in the model's **context** and similar names make
 Before each turn, a **context provider** selects the tools we'll offer the model. We start with the tools enabled for the agent and keep only those Bob's roles allow him to use.
 
 Which of those tools is Bob likely to need? We can learn a great deal from how his colleagues approach the same kind of work.
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
 ## Teaching the agent how we work
 
@@ -265,6 +325,8 @@ Fulfillment applies the €20 allowance for damaged orders whether Bob requests 
 Where do we keep these skills? `investigate-delivery` describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who train new Customer Support representatives how to handle Emma's call are well placed to write it.
 
 Customer's agent might have a skill of its own for investigating promises of compensation. It could describe which correspondence to examine, how to distinguish a suggestion from a commitment and what evidence to include in the findings. That skill lives with Customer's agent. The Customer team can refine it without changing the orchestrator's instructions.
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
 ## Anatomy of an orchestrator agent
 
@@ -346,6 +408,8 @@ All four calls happen while the agent answers Bob's single question. Bob can now
 
 Where did *before Monday* come from? Neither Orders nor Fulfillment knew about Emma's office opening. Bob gave the agent a deadline, and the agent used it to decide which options to show him. So far, that deadline exists only in Bob's conversation.
 
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
 ## Acting on behalf of the user
 
 Emma would like to keep the oak finish. Bob asks:
@@ -375,6 +439,8 @@ MCP lets us attach application-specific metadata to a tool definition using `_me
 The metadata key is our convention. The context provider checks it against the workbench roles in the incoming access token. Alice has `Fulfillment.Approve`. Bob doesn't.
 
 What if a bug lets Bob invoke the tool anyway? Fulfillment validates the access token and checks the required role on every call.
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
 ## Confirming the user's intent
 
@@ -434,6 +500,8 @@ RequestReplacement(
 
 Bob checks the finish and the date and confirms. He's asked us to get Emma an oak desk by Sunday. He hasn't promised her Saturday delivery or authorized the extra €45.
 
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
 ## When the work outlasts the conversation
 
 Orders accepts the request. Bob signs out.
@@ -470,6 +538,8 @@ Shipping the desk from Amsterdam costs an extra €45, so Fulfillment needs Alic
 The process is durable. Fulfillment can restart while Alice is having lunch and pick up where it left off when her decision or the timeout arrives. If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can't revive an expired offer.
 
 Releasing the desk doesn't resolve Emma's problem. If Fulfillment can't find another suitable offer, somebody in Customer Support will have to discuss the alternatives with her.
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
 ## Bringing the work to the user
 
@@ -537,6 +607,8 @@ Suppose the offer expired while Alice was reading the agent's proposed call. She
 
 **The agent runtime handles tool confirmation. Fulfillment handles business approval.**
 
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
 ## State and authority
 
 Suppose we deleted Bob's chat. Would the €45 offer disappear from Alice's inbox?
@@ -559,6 +631,8 @@ If Customer's agent reads Emma's correspondence, we want the audit log to tell u
 With Bob's delegated permissions, the agent can only read conversations Bob may see. With its own permissions, it might also read internal correspondence. Customer must still decide which findings it can share with Bob.
 
 **Delegating work and delegating authority are two different decisions.**
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
 ## Who's orchestrating whom?
 
@@ -609,6 +683,8 @@ Here's one way to test our boundaries. If the shipping allowance changes from �
 
 **Introducing an agent changes how Bob gets the work done, not who owns the business rules.**
 
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
 ## Back to the business
 
 We started with Bob copying a product number from one application into another. We've built an agent that can do that for him.
@@ -623,3 +699,5 @@ What if Bob and his colleagues keep asking the agent to compare collection with 
 
 <img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/one-less-call.svg" alt="Emma books Friday collection herself. Bob's phone is quiet and his queue shows no calls waiting." />
 
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
