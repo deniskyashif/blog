@@ -63,6 +63,7 @@ main table:has(th:first-child:empty) td:first-child {
 <a href="#when-the-work-outlasts-the-conversation">How does work continue after the conversation ends?</a>
 <a href="#bringing-the-work-to-the-user">How do users know when their input is needed?</a>
 <a href="#whos-orchestrating-whom">Where does the agent's responsibility end?</a>
+<a href="#try-the-demo">How can I run this or build my own?</a>
 </nav>
 </details>
 </aside>
@@ -265,7 +266,7 @@ As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just an
 
 ## Discovering and selecting tools
 
-The orchestrator discovers each MCP server's tools using `tools/list` and keeps their definitions and the corresponding MCP clients in a **tool registry**. It also subscribes to changes using `subscriptions/listen`. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#list-changed-notification), we refresh its entries.
+The orchestrator discovers each MCP server's tools using `tools/list` and keeps their definitions and the corresponding MCP clients in a **tool registry**. If a server's catalog can change, the orchestrator can subscribe using `subscriptions/listen` and refresh its entries when it receives [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#list-changed-notification).
 
 What if both Orders and Fulfillment advertise `GetStatus`? We use the server name as a **namespace**. The model sees `Orders_GetStatus` and `Fulfillment_GetStatus`. The registry maps each name back to the original tool and its MCP client.
 
@@ -290,14 +291,14 @@ We can capture that advice in a **skill**, a description of a particular kind of
 ```markdown
 ---
 name: investigate-delivery
-description: Investigate delayed deliveries, damaged orders, desk alternatives and collection.
+description: Investigate delayed deliveries, damaged orders, desk alternatives, collection, shipping and warehouse approvals.
 ---
 
-Read Orders_GetOrderDetails and Fulfillment_GetStatus.
-Compare Inventory_FindAlternatives against Fulfillment_GetDeliveryOptions.
-Include collection options even if the customer hasn't asked about them.
-Preserve the customer's finish preferences. Stock and estimates aren't promises.
-Don't change anything during an investigation.
+Read Orders_GetOrderDetails and Fulfillment_GetStatus. Look up the ordered product with Inventory_FindAlternatives,
+then pass every alternative and its warehouse to Fulfillment_GetDeliveryOptions.
+Include collection even if the customer hasn't asked about it.
+Preserve the customer's stated deadline and finish preferences. Estimates and stock snapshots are not promises.
+Do not change anything during an investigation. If an offer is pending, the manager must decide using the work inbox.
 ```
 
 At startup we read each skill's name and description. In our implementation, the context provider matches the conversation against skill descriptions and maintains a mapping between skills and the tools they require.
@@ -391,17 +392,17 @@ Fulfillment_GetStatus("ORD-8472")
     → Original shipment delivered. No replacement in progress.
 
 Inventory_FindAlternatives("DESK-OAK-140")
-    → Amsterdam: DESK-OAK-140, 5 available
-      Utrecht: DESK-BLACK-140, 3 available
+    → AMS-01 (Amsterdam): DESK-OAK-140, 5 available
+      UTR-01 (Utrecht): DESK-BLACK-140, 3 available
 
 Fulfillment_GetDeliveryOptions(
     orderId = "ORD-8472",
     alternatives = [
-        { product: "DESK-OAK-140", warehouse: "Amsterdam" },
-        { product: "DESK-BLACK-140", warehouse: "Utrecht" }
+        { product: "DESK-OAK-140", warehouse: "AMS-01" },
+        { product: "DESK-BLACK-140", warehouse: "UTR-01" }
     ])
-    → Amsterdam: Saturday delivery, €45 extra, manager's approval required
-      Utrecht: Friday collection, 14:00–18:00, free, no approval required
+    → AMS-01: Saturday delivery, €45 extra, manager's approval required
+      UTR-01: Friday collection, 14:00–18:00, free, no approval required
 ```
 
 All four calls happen while the agent answers Bob's single question. Bob can now compare the options in [Figure 1](#fig1).
@@ -699,5 +700,13 @@ What if Bob and his colleagues keep asking the agent to compare collection with 
 
 <img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/one-less-call.svg" alt="Emma books Friday collection herself. Bob's phone is quiet and his queue shows no calls waiting." />
 
+
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+
+## Try the demo
+
+Try the [eShop.Nexus reference implementation](https://github.com/deniskyashif/eshop-nexus) to get a feel for how it works. You can also give the [spec file](https://github.com/deniskyashif/eshop-nexus/blob/main/doc/SPEC.md) to a coding agent and build your own version in the stack of your choice.
+
+I'd love to hear [your feedback](https://github.com/deniskyashif/eshop-nexus/issues) and learn where and how you're using AI agents to bring systems together.
 
 <div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
