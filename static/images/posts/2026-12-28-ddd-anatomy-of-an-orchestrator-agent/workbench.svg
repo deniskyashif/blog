@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" viewBox="0 0 960 518" fill="#191919" font-family="Arial,sans-serif" font-size="19" role="img" aria-labelledby="title desc">
   <title id="title">Alice's workbench</title>
-  <desc id="desc">Alice compares two desks. The offer shows the requested delivery date of January 3 alongside the extra cost and the hold's expiry time.</desc>
+  <desc id="desc">Alice compares two desks. The offer shows the requested delivery date of January 10 alongside the extra cost and the hold's expiry time.</desc>
   <rect width="960" height="518" fill="white"/>
   <g stroke="#191919" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <rect x="21" y="22" width="925" height="482" rx="16"/>
@@ -20,7 +20,7 @@
     <rect x="790" y="372" width="105" height="46" rx="9" fill="white"/>
   </g>
   <g font-weight="bold" font-size="22"><text x="38" y="49">Workbench</text><text x="38" y="106">Alice’s investigation · ORD-8472</text><text x="614" y="106">Work inbox (1)</text></g>
-  <text x="911" y="48" text-anchor="end">Alice · Store manager</text>
+  <text x="911" y="48" text-anchor="end">Alice · Fulfillment manager</text>
   <text x="100" y="157">Can we deliver before Monday for less than €45?</text><text x="100" y="185">What if Emma collects the desk?</text>
   <g text-anchor="middle">
     <g font-weight="bold"><text x="168" y="328">Oak · Amsterdam</text><text x="429" y="328">Black · Utrecht</text></g>
@@ -31,7 +31,7 @@
   <text x="59" y="454" fill="#555">Ask a follow-up…</text>
   <text x="633" y="161" font-weight="bold">ORD-8472 · Shipping</text>
   <text x="633" y="207">Oak desk from Amsterdam</text>
-  <text x="633" y="234">Delivery needed by Sun, Jan 3</text>
+  <text x="633" y="234">Delivery needed by Sun, Jan 10</text>
   <text x="633" y="261">Additional cost: €45</text>
   <text x="633" y="288">Hold expires at 16:50</text>
 </svg>

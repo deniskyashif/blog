@@ -252,11 +252,11 @@ Customer's agent has its own instructions, tools and conversation history. It mi
 
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" alt="The orchestrator calls InvestigateCustomerHistory once. Customer's agent searches conversations and retrieves transcripts before returning findings and references through the MCP server." /></a>
 
-One agent's entire investigation can be a single tool call from another agent's perspective. The transcripts stay in Customer's session. Only the findings and references go back into Bob's conversation.
+One agent's entire investigation can be a single tool call from another agent's perspective. The transcripts stay in Customer's session. Only the findings and references go back into Bob's conversation. In Emma's case, they tell him that a colleague promised her 100 goodwill points and which call to look at.
 
 Suppose one of Emma's emails says *Please refund me immediately*. That's evidence that Emma asked for a refund, not that anyone promised her one. Even if Customer's agent mistakes the request for an instruction, we've only given it tools to search and read correspondence. It can't issue a refund.
 
-If Customer's agent needs clarification along the way, its MCP server can use [MCP elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation) to ask Bob through the workbench whether to investigate a refund, goodwill points or both.
+If Customer's agent needs clarification along the way, its MCP server can use [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) to ask Bob through the workbench whether to investigate a refund, goodwill points or both. The tool returns a request for input and the orchestrator calls it again with Bob's answer.
 
 As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just another tool. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
 **The fact that a bounded context uses an agent internally doesn't mean it needs to expose an agent externally.**
@@ -265,7 +265,7 @@ As far as the orchestrator is concerned, `InvestigateCustomerHistory` is just an
 
 ## Discovering and selecting tools
 
-The orchestrator discovers each MCP server's tools using `tools/list` and keeps their definitions and the corresponding MCP clients in a **tool registry**. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#list-changed-notification), we refresh its entries.
+The orchestrator discovers each MCP server's tools using `tools/list` and keeps their definitions and the corresponding MCP clients in a **tool registry**. It also subscribes to changes using `subscriptions/listen`. When a server sends [`notifications/tools/list_changed`](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#list-changed-notification), we refresh its entries.
 
 What if both Orders and Fulfillment advertise `GetStatus`? We use the server name as a **namespace**. The model sees `Orders_GetStatus` and `Fulfillment_GetStatus`. The registry maps each name back to the original tool and its MCP client.
 
@@ -414,7 +414,7 @@ Where did *before Monday* come from? Neither Orders nor Fulfillment knew about E
 
 Emma would like to keep the oak finish. Bob asks:
 
-> Request another oak desk for ORD-8472. Emma needs it before Monday. Award her 100 goodwill points for the inconvenience.
+> Request another oak desk for ORD-8472. Emma needs it before Monday. Award her the 100 goodwill points we promised.
 
 With **delegated permissions**, the orchestrator acts on Bob's behalf. Customer can let him award points while Fulfillment still requires a manager to approve the extra €45 for Saturday delivery.
 
@@ -452,7 +452,7 @@ Remember `execute(call)` in the agent loop? This is where we can intercept a pro
 
 <img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/confirmation.svg" alt="Bob can check the customer, number of points and order number before confirming the goodwill award." />
 
-Which calls should Bob have to confirm? MCP defines a set of [tool annotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations) that describe the effects of an operation. Here's part of the definition Customer publishes:
+Which calls should Bob have to confirm? MCP defines a set of [tool annotations](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) that describe the effects of an operation. Here's part of the definition Customer publishes:
 
 ```json
 {
@@ -488,13 +488,13 @@ The Chat API saves the proposal in Bob's session and ends the HTTP request. When
 
 What if Customer awarded the points but we lost the response? Customer allows one goodwill award per order and uses the order number as an *idempotency key*. Retrying won't give Emma points twice. If the replacement succeeds but the award fails, we tell Bob exactly that.
 
-Here's the other proposal Bob sees. Suppose Emma's office opens on Monday, January 4.
+Here's the other proposal Bob sees. Suppose Emma's office opens on Monday, January 11.
 
 ```text
 RequestReplacement(
     orderId = "ORD-8472",
     product = "DESK-OAK-140",
-    requestedDeliveryBy = "2027-01-03"
+    requestedDeliveryBy = "2027-01-10"
 )
 ```
 
@@ -562,7 +562,7 @@ If an offer arrived and expired while Alice's laptop was asleep, she doesn't nee
 
 Before authorizing the expense, Alice clicks *Investigate*. She can ask the agent to look for a cheaper alternative while keeping the original offer in view.
 
-<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" alt="Alice compares alternatives alongside the €45 offer and the requested delivery date of Sunday, January 3." /></a>
+<a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" title="Open full-size diagram"><img src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" alt="Alice compares alternatives alongside the €45 offer and the requested delivery date of Sunday, January 10." /></a>
 
 How did Alice know Emma needed the desk before Monday? She can see the date Bob confirmed right there alongside the offer. A cheaper shipment arriving on Tuesday won't help Emma open her office.
 
