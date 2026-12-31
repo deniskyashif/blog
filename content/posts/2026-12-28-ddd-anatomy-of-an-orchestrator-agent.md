@@ -276,7 +276,7 @@ Imagine fifty applications exposing a hundred operations each. If Bob's looking 
 
 Tool definitions take up space in the model's **context** and similar names make it harder to choose the right operation.
 
-Before each turn, a **context provider** selects the tools we'll offer the model. We start with the tools enabled for the agent and keep only those Bob's roles allow him to use.
+Before each turn, a **context provider** selects the tools we'll offer the model. We start with the tools enabled for the agent and keep only those [Bob's roles](#acting-on-behalf-of-the-user) allow him to use.
 
 Which of those tools is Bob likely to need? We can learn a great deal from how his colleagues approach the same kind of work.
 
@@ -424,7 +424,7 @@ The orchestrator exchanges Bob's incoming access token for one intended for each
 <a href="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" title="Open full-size diagram"><img id="fig7" src="/images/posts/2026-12-28-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" alt="The orchestrator obtains separate access tokens for Orders and Customer on Bob's behalf." /></a>
 <p class="text-center"><small>Figure 7: Calling two systems on behalf of the same user.</small></p>
 
-The runtime attaches the tokens to outgoing MCP requests. The language model never sees them.
+The exchange happens only when we're about to call an application, and we can reuse the token until it expires. If Bob's question involves three applications out of twenty, we need three tokens. The runtime attaches them to outgoing MCP requests. The language model never sees them.
 
 Alice, the fulfillment manager, can review pending shipping expenses. Bob can't. How does the context provider know when to include `ListPendingApprovals`?
 
@@ -437,9 +437,17 @@ MCP lets us attach application-specific metadata to a tool definition using `_me
 }
 ```
 
-The metadata key is our convention. The context provider checks it against the workbench roles in the incoming access token. Alice has `Fulfillment.Approve`. Bob doesn't.
+The metadata key is our convention. But where do we look up Alice's roles? With twenty applications, we don't want to obtain twenty access tokens just to find out which tools to offer her.
 
-What if a bug lets Bob invoke the tool anyway? Fulfillment validates the access token and checks the required role on every call.
+Let's assign the roles we need for selecting tools on the orchestrator as well. They arrive in the access token Alice's browser already sends with every request. The context provider compares them with the tools' metadata without calling anyone. Alice has `Fulfillment.Approve`. Bob doesn't.
+
+The price is duplication. `Fulfillment.Approve` is now assigned in two places, on the orchestrator and on Fulfillment. Assigning both to the same group of managers in the identity provider helps keep them in sync.
+
+What if they drift apart anyway? We might hide a tool Bob could have used or offer him one he can't. In either case, Fulfillment validates the token issued for it and checks the required role on every call.
+
+The orchestrator's check decides which tools to offer. The bounded context's check decides whether Bob may call them.
+
+Having the right role isn't enough, either. Bob may request replacements, but Orders will still reject one for an order that isn't damaged. **Whoever makes the call, and through whichever interface, protecting the domain invariants remains the responsibility of the bounded context.**
 
 <div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
