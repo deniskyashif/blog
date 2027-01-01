@@ -711,7 +711,7 @@ What if Bob and his colleagues keep asking the agent to compare collection with 
 
 <div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
 
-## Try the demo
+## Try it out
 
 Check out [eShop.Nexus](https://github.com/deniskyashif/eshop-nexus), a sample implementation of this architecture. You can also give its [spec file](https://github.com/deniskyashif/eshop-nexus/blob/main/doc/SPEC.md) to a coding agent and build your own version in the tech stack of your choice.
 
