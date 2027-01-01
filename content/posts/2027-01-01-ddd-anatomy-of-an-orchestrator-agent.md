@@ -713,6 +713,6 @@ What if Bob and his colleagues keep asking the agent to compare collection with 
 
 ## Try the demo
 
-Try the [eShop.Nexus reference implementation](https://github.com/deniskyashif/eshop-nexus) to get a feel for how it works. You can also give the [spec file](https://github.com/deniskyashif/eshop-nexus/blob/main/doc/SPEC.md) to a coding agent and build your own version in the tech stack of your choice.
+Check out [eShop.Nexus](https://github.com/deniskyashif/eshop-nexus), a sample implementation of this architecture. You can also give its [spec file](https://github.com/deniskyashif/eshop-nexus/blob/main/doc/SPEC.md) to a coding agent and build your own version in the tech stack of your choice.
 
-I'd love to hear [your feedback](https://github.com/deniskyashif/eshop-nexus/issues) and learn where and how you're using AI agents to bring systems together.
+I'd love to hear [your feedback](https://github.com/deniskyashif/eshop-nexus/issues) and learn where and how you're using AI agents for system integration - what worked and what didn't.
