@@ -4,7 +4,7 @@ date: 2027-01-01T10:00:00+03:00
 draft: false
 images:
   - "/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/featured.png"
-summary: "When users are the integration layer: how an agent can bring our systems together, and where its responsibilities should end."
+summary: "How an AI agent can bring our systems together, and where its responsibilities should end."
 tags: ["software-architecture", "domain-driven-design", "ai-agents", "enterprise-integration", "mcp", "distributed-systems"]
 editLink: "https://github.com/deniskyashif/blog/blob/main/content/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent.md"
 ---
