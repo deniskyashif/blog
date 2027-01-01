@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+		
+		
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7Z9LV9QY4"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-X7Z9LV9QY4');
+        }
+      </script>
+		
+		<meta property="og:url" content="https://deniskyashif.com/2027/01/01/anatomy-of-an-orchestrator-agent/">
+	<meta property="og:site_name" content="Denis Kyashif&#39;s Blog">
+	<meta property="og:title" content="Anatomy of an Orchestrator Agent">
+	<meta property="og:description" content="When users are the integration layer: how an agent can bring our systems together, and where its responsibilities should end.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2027-01-01T10:00:00+03:00">
+		<meta property="article:modified_time" content="2027-01-01T10:00:00+03:00">
+		<meta property="article:tag" content="Software-Architecture">
+		<meta property="article:tag" content="Domain-Driven-Design">
+		<meta property="article:tag" content="Ai-Agents">
+		<meta property="article:tag" content="Enterprise-Integration">
+		<meta property="article:tag" content="Mcp">
+		<meta property="article:tag" content="Distributed-Systems">
+		<meta property="og:image" content="https://deniskyashif.com/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/featured.png">
+
+	
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>Anatomy of an Orchestrator Agent &middot; Denis Kyashif&#39;s Blog</title>
+
+		
+		<link rel="stylesheet" href="/css/style.css">
+		<link rel="stylesheet" href="/css/fonts.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre&#43;Baskerville:400,400i,700">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto&#43;Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="/assets/my.css">
+		
+		<link rel="icon" href="/favicon.ico"/>
+		<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+		
+		<link href="" rel="alternate" type="application/rss+xml" title="Denis Kyashif&#39;s Blog" />
+
+		
+		<script>document.documentElement.classList.add("light");</script>
+	</head>
+
+    <body>
+        <a href="https://github.com/deniskyashif/blog" class="github-corner" target="_blank" aria-label="View source on GitHub"><svg width="80" height="80" viewBox="0 0 250 250" style="fill:#4a9ae1; color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+
+<nav class="nav">
+	<div class="nav-container">
+        <a href="/">
+			<h2 class="nav-title">Denis Kyashif&#39;s Blog</h2>
+		</a>
+		<ul>
+    <li><a href="/">Posts</a></li>
+    <li><a href="/talks">Talks</a></li>
+    <li><a href="/about">About</a></li>
+</ul>
+
+	</div>
+</nav>
+
+        
+
+<main>
+	
+
+
+        <div class="post">
+		<div class="post-info">
+    <time datetime="2027-01-01 10:00:00 &#43;0300 &#43;0300">January 1, 2027</time>
+    |
+    <a href="https://github.com/deniskyashif/blog/blob/main/content/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent.md" target="_blank">
+        <i class="fa fa-edit"></i>&nbsp;Edit
+    </a>
+
+    
+    <div class="tags">
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/software-architecture/" class="tag">software-architecture</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/domain-driven-design/" class="tag">domain-driven-design</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/ai-agents/" class="tag">ai-agents</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/enterprise-integration/" class="tag">enterprise-integration</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/mcp/" class="tag">mcp</a>
+        
+        
+        
+        
+        <a href="https://deniskyashif.com/tags/distributed-systems/" class="tag">distributed-systems</a>
+        
+        
+    </div>
+</div>
+
+		<h1 class="post-title">Anatomy of an Orchestrator Agent</h1>
+<div class="post-line"></div>
+
+		
+
+<div class="series-disclaimer" role="note" aria-label="Series disclaimer">
+  <p>
+    This article is a part of an ongoing series on Domain-Driven Design.<br />You can check out the rest of the series <a href="/tags/domain-driven-design/">here</a>.
+  </p>
+</div>
+
+
+
+		<style>
+main table:has(th:first-child:empty) td:first-child {
+    border-right: 1px solid #ccc;
+}
+
+.reading-guide {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--grey-2);
+    font-size: .93rem;
+}
+
+.reading-guide summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.reading-guide nav {
+    margin-top: .5rem;
+    scroll-margin-top: 3rem;
+}
+
+.back-to-questions {
+    text-align: right;
+    font-size: .85rem;
+}
+
+.back-to-questions a {
+    display: inline-block;
+    padding: .25rem 0;
+    color: var(--default-color);
+}
+
+.reading-guide a {
+    display: block;
+    padding: .3rem 0;
+    color: var(--default-shade);
+    text-decoration: underline var(--grey-1);
+    text-underline-offset: .2em;
+}
+</style>
+<aside class="reading-guide">
+<details>
+<summary>Questions explored in this article</summary>
+<nav id="questions" aria-label="Questions in this article">
+<a href="#from-a-language-model-to-an-agent">How does a language model become an agent?</a>
+<a href="#exposing-business-capabilities">What should a bounded context expose to an agent?</a>
+<a href="#teaching-the-agent-how-we-work">How do we teach the agent how we work?</a>
+<a href="#anatomy-of-an-orchestrator-agent">How does an orchestrator agent choose and call tools?</a>
+<a href="#acting-on-behalf-of-the-user">What may the agent do on my behalf?</a>
+<a href="#when-the-work-outlasts-the-conversation">How does work continue after the conversation ends?</a>
+<a href="#bringing-the-work-to-the-user">How do users know when their input is needed?</a>
+<a href="#whos-orchestrating-whom">Where does the agent's responsibility end?</a>
+<a href="#try-the-demo">How can I run this or build my own?</a>
+</nav>
+</details>
+</aside>
+<p>Over the years, I&rsquo;ve worked on quite a few systems integration projects. Even after we&rsquo;d connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn&rsquo;t anticipated, the users were the actual integration layer.</p>
+<p>People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on more productive things. I&rsquo;ve come to believe that, <strong>for much of our business software, the less time people spend using it, the better.</strong></p>
+<p>What if we could ask a question in our own words and let the software figure out which systems to consult and what action to take?</p>
+<h2 id="a-unified-workbench">A unified workbench</h2>
+<p>Bob works in Customer Support. Emma&rsquo;s just called him about an oak desk that arrived damaged. She&rsquo;s opening her office on Monday. She&rsquo;d prefer the same finish but would consider another one and can collect the desk herself if necessary.</p>
+<p>Bob opens the order management application, copies the product number into the inventory application and opens the fulfillment application to compare delivery options.</p>
+<img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/call.svg" alt="Emma calls from her empty office while Bob copies a product number between applications." />
+<p>Here&rsquo;s what Bob would like to ask instead:</p>
+<blockquote>
+<p>Emma&rsquo;s desk on ORD-8472 was damaged. What could she get before Monday? Include collection.</p>
+</blockquote>
+<p>We already have most of the information we need. In our example, we have four <em>bounded contexts</em>, each implemented as a separate application.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Bounded context</th>
+					<th>What it knows about</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Orders</td>
+					<td>What Emma ordered and what happened to the order</td>
+			</tr>
+			<tr>
+					<td>Inventory</td>
+					<td>Which desks are in stock and where we can reserve one</td>
+			</tr>
+			<tr>
+					<td>Fulfillment</td>
+					<td>Delivery and collection options, and the progress of a shipment</td>
+			</tr>
+			<tr>
+					<td>Customer</td>
+					<td>Previous interactions with Emma and her loyalty points</td>
+			</tr>
+	</tbody>
+</table>
+<p>We could build a screen that retrieves the order, checks the stock and lists the delivery options. Then Emma mentions that someone promised her compensation the last time she called. There goes Bob, opening a fourth application. We know which operations our systems support. We don&rsquo;t necessarily know which ones Bob will need during the call or in what order.</p>
+<p>In <a href="/2026/12/14/modeling-the-work-between-systems/">Modeling the Work Between Systems</a> we explored how to discover the work people do across bounded contexts. Let&rsquo;s build a <strong>workbench</strong> that gives Bob a single place to do it.</p>
+<img id="fig1" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/bob-workbench.svg" alt="Bob compares Saturday delivery of an oak desk, which needs a manager's approval, with free Friday collection of a black one." />
+<p class="text-center"><small>Figure 1: Bob can compare the options and ask a follow-up question.</small></p>
+<p>The workbench is our <em>interaction layer</em>. The browser talks to a single backend we&rsquo;ll call the <em>orchestrator</em>. The agent that helps Bob investigate Emma&rsquo;s options is one of its components.</p>
+<p>We don&rsquo;t have to replace the existing applications. The people counting desks in the warehouse may be perfectly happy with the Inventory screens. Bob just needs a way to check stock without switching applications.</p>
+<p>Finding Emma a desk is one thing. Getting it to her before Monday is another. Saturday delivery requires a manager&rsquo;s approval and Bob may have gone home by the time the manager replies. How much of this work should we leave to the agent?</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="from-a-language-model-to-an-agent">From a language model to an agent</h2>
+<p>Suppose we send Bob&rsquo;s question to a large language model. How would it know which desk Emma ordered, let alone how many we have in Amsterdam?</p>
+<p>We could retrieve that information ourselves, but we&rsquo;d be back to anticipating what Bob might need. Instead, let&rsquo;s describe the available operations to the model and let it propose which ones to use.</p>
+<p>We&rsquo;ll start with a single <em>tool</em>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;GetOrderDetails&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;description&#34;</span><span class="p">:</span> <span class="s2">&#34;Retrieve an order by its order number.&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;parameters&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;object&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;properties&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;orderId&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;string&#34;</span> <span class="p">}</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;required&#34;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&#34;orderId&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Given Bob&rsquo;s question, a model that supports <em>tool calling</em> might respond with:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span> <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;GetOrderDetails&#34;</span><span class="p">,</span> <span class="nt">&#34;arguments&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;orderId&#34;</span><span class="p">:</span> <span class="s2">&#34;ORD-8472&#34;</span> <span class="p">}</span> <span class="p">}</span>
+</span></span></code></pre></div><p>The model picked an operation and supplied the order number. So far, nobody&rsquo;s looked up anything. Our orchestrator executes the function and sends the result back to the model.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" title="Open full-size diagram"><img id="fig2" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/tool-call.svg" alt="The model requests GetOrderDetails. The orchestrator calls Orders and returns the result to the model, which proposes FindAlternatives." /></a></p>
+<p class="text-center"><small>Figure 2: The product number returned by Orders supplies an argument for the next call.</small></p>
+<p>Each result gives the model an opportunity to reconsider what to do next. If Inventory tells us there are no desks in stock, there&rsquo;s little point in checking delivery options.</p>
+<p>Let&rsquo;s repeat the exchange until we get an answer. Here&rsquo;s a simplified <strong>agent loop</strong>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">messages = [userQuestion]
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">while withinExecutionLimits:
+</span></span><span class="line"><span class="cl">    response = model.generate(messages, availableTools)
+</span></span><span class="line"><span class="cl">    messages.add(response)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    if response contains no tool calls:
+</span></span><span class="line"><span class="cl">        return response.text
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    for call in response.toolCalls:
+</span></span><span class="line"><span class="cl">        result = execute(call)
+</span></span><span class="line"><span class="cl">        messages.add(toolResult(call.id, result))
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">return incomplete(&#34;Execution limit reached&#34;)
+</span></span></code></pre></div><p>Give the model a system message and a few tools, and we have the beginnings of an <strong>AI agent</strong>. The software that runs the loop, manages the conversation and controls access to tools is often called an <strong>agent harness</strong>. Whether we build one ourselves or use a framework such as LangGraph, we&rsquo;ll have to fill in <code>availableTools</code> and <code>execute</code>.</p>
+<p>There&rsquo;s a problem with starting every turn with <code>messages = [userQuestion]</code>. Suppose the agent suggests an oak desk available for delivery from Amsterdam and a black one Emma can collect in Utrecht. Bob follows up with:</p>
+<blockquote>
+<p>What about the black one?</p>
+</blockquote>
+<p>How will the model know we&rsquo;re talking about a desk?</p>
+<p>Let&rsquo;s put the loop behind <code>agent.run</code> and give each conversation its own <strong>session</strong>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on applicationStartup:
+</span></span><span class="line"><span class="cl">    agent = createAgent(model, instructions, tools)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">on messageReceived(user, sessionId, message):
+</span></span><span class="line"><span class="cl">    session = sessions.getOrCreate(user, sessionId)
+</span></span><span class="line"><span class="cl">    answer = agent.run(session, message)
+</span></span><span class="line"><span class="cl">    sessions.save(session)
+</span></span><span class="line"><span class="cl">    return { sessionId: session.id, answer: answer }
+</span></span></code></pre></div><p>The browser sends the session identifier back with Bob&rsquo;s next question. The orchestrator verifies that the session belongs to Bob and loads the conversation history.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/agent-sessions.svg" title="Open full-size diagram"><img id="fig3" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/agent-sessions.svg" alt="The orchestrator retrieves Bob's and Alice's separate sessions and passes each to the same agent." /></a></p>
+<p class="text-center"><small>Figure 3: Two conversations, one agent. A second conversation with Bob would get a third session.</small></p>
+<p>In our design, the agent is stateless across invocations. The conversation isn&rsquo;t. With sessions persisted in a shared database, Bob&rsquo;s next question can reach a different instance of the orchestrator and he&rsquo;ll still be talking about the black desk.</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="exposing-business-capabilities">Exposing business capabilities</h2>
+<p>We could write a client for each application and maintain tool definitions for every operation in the orchestrator agent ourselves. Or we could let the applications describe their own capabilities.</p>
+<p>The <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> (MCP) gives applications a standard way to discover and invoke tools. Let&rsquo;s give each of our four applications an MCP server alongside its HTTP API.</p>
+<p>Take Orders. We already have an operation for requesting a replacement. The order management application calls it through <code>POST /orders/{orderId}/replacement</code>. Our orchestrator can now reach it through an MCP tool called <code>RequestReplacement</code>.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/two-interfaces.svg" title="Open full-size diagram"><img id="fig4" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/two-interfaces.svg" alt="An HTTP endpoint and an MCP tool both delegate to RequestReplacement in Orders." /></a></p>
+<p class="text-center"><small>Figure 4: Two interfaces to the same application operation.</small></p>
+<p>This is <a href="https://alistair.cockburn.us/hexagonal-architecture/">Ports and Adapters</a>, also known as <em>Hexagonal Architecture</em>. Both adapters delegate to the same application operation. If the order isn&rsquo;t damaged, Orders rejects the request through either interface.</p>
+<p>In Domain-Driven Design we develop a <em>ubiquitous language</em> with the people who understand the business. That language finds its way into our domain model, our application operations and, eventually, our tool definitions.</p>
+<p><strong>An application designed around business intent rather than data manipulation is a much better fit for a language model.</strong></p>
+<p>Suppose Bob asks:</p>
+<blockquote>
+<p>Request a replacement for ORD-8472.</p>
+</blockquote>
+<p>What if, instead of <code>RequestReplacement</code>, we&rsquo;d exposed the following tools?</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ChangeOrderStatus(orderId, status)
+</span></span><span class="line"><span class="cl">CreateReplacementRecord(orderId, reason)
+</span></span><span class="line"><span class="cl">NotifyFulfillment(orderId)
+</span></span></code></pre></div><p>Which status should the model supply? Should it create the replacement record before or after changing the status? What happens if it forgets to notify Fulfillment? We could give the agent step-by-step instructions, but we can&rsquo;t count on the model to follow them every time.</p>
+<p>Bob already has a name for what he wants to accomplish: <em>request a replacement</em>. With <code>RequestReplacement</code>, the model supplies the order number and any preferences Bob specifies. Orders checks whether the order qualifies, records the request and arranges for Fulfillment to hear about it.</p>
+<p>If Orders introduces an additional fraud check tomorrow, we may not have to change a single instruction in the agent.</p>
+<h3 id="whats-behind-a-tool">What&rsquo;s behind a tool?</h3>
+<p>Let&rsquo;s come back to Emma&rsquo;s claim about compensation. Suppose she&rsquo;s contacted Customer Support ten times in the past year. We could add all ten transcripts to Bob&rsquo;s conversation. We&rsquo;d also have to explain what counts as a promise of compensation and decide which passages Bob is allowed to see.</p>
+<p>The Customer team could offer <code>InvestigateCustomerHistory</code> instead.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/business-capabilities.svg" title="Open full-size diagram"><img id="fig5" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/business-capabilities.svg" alt="MCP tools reach an Inventory query, an Orders operation that starts fulfillment and a proposed Customer subagent." /></a></p>
+<p class="text-center"><small>Figure 5: A tool can run a query, start a business process or delegate work to another agent.</small></p>
+<p>MCP gives us a common way to invoke all three operations. We still have to agree on what their results mean. When <code>GetStockLevel</code> returns, Inventory has finished its work. When <code>RequestReplacement</code> returns <code>Accepted</code>, Orders has recorded the request, but the work of getting a replacement to Emma has barely begun. Nobody&rsquo;s reserved a desk yet.</p>
+<p>What about <code>InvestigateCustomerHistory</code>? Suppose Customer implements it with an agent of its own:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function InvestigateCustomerHistory(customerId, question):
+</span></span><span class="line"><span class="cl">    session = createSession()
+</span></span><span class="line"><span class="cl">    result = customerAgent.run(session, customerId, question)
+</span></span><span class="line"><span class="cl">    return { findings: result.findings, references: result.references }
+</span></span></code></pre></div><p>We pass it <code>CUST-901</code> and the question <em>What compensation was Emma promised for ORD-8472, if any?</em></p>
+<p>Customer&rsquo;s agent has its own instructions, tools and conversation history. It might search for conversations mentioning the order number, read two transcripts and follow a reference in one of them to an earlier call.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" title="Open full-size diagram"><img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/agent-as-tool.svg" alt="The orchestrator calls InvestigateCustomerHistory once. Customer's agent searches conversations and retrieves transcripts before returning findings and references through the MCP server." /></a></p>
+<p>One agent&rsquo;s entire investigation can be a single tool call from another agent&rsquo;s perspective. The transcripts stay in Customer&rsquo;s session. Only the findings and references go back into Bob&rsquo;s conversation. In Emma&rsquo;s case, they tell him that a colleague promised her 100 goodwill points and which call to look at.</p>
+<p>Suppose one of Emma&rsquo;s emails says <em>Please refund me immediately</em>. That&rsquo;s evidence that Emma asked for a refund, not that anyone promised her one. Even if Customer&rsquo;s agent mistakes the request for an instruction, we&rsquo;ve only given it tools to search and read correspondence. It can&rsquo;t issue a refund.</p>
+<p>If Customer&rsquo;s agent needs clarification along the way, its MCP server can use <a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation">MCP elicitation</a> to ask Bob through the workbench whether to investigate a refund, goodwill points or both. The tool returns a request for input and the orchestrator calls it again with Bob&rsquo;s answer.</p>
+<p>As far as the orchestrator is concerned, <code>InvestigateCustomerHistory</code> is just another tool. Customer could replace its agent with a search engine tomorrow without changing the orchestrator.
+<strong>The fact that a bounded context uses an agent internally doesn&rsquo;t mean it needs to expose an agent externally.</strong></p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="discovering-and-selecting-tools">Discovering and selecting tools</h2>
+<p>The orchestrator discovers each MCP server&rsquo;s tools using <code>tools/list</code> and keeps their definitions and the corresponding MCP clients in a <strong>tool registry</strong>. If a server&rsquo;s catalog can change, the orchestrator can subscribe using <code>subscriptions/listen</code> and refresh its entries when it receives <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#list-changed-notification"><code>notifications/tools/list_changed</code></a>.</p>
+<p>What if both Orders and Fulfillment advertise <code>GetStatus</code>? We use the server name as a <strong>namespace</strong>. The model sees <code>Orders_GetStatus</code> and <code>Fulfillment_GetStatus</code>. The registry maps each name back to the original tool and its MCP client.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/tool-discovery.svg" title="Open full-size diagram"><img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/tool-discovery.svg" alt="The registry discovers GetStockLevel. The context provider selects Inventory_GetStockLevel for Bob. The runtime calls the original tool through the Inventory client." /></a></p>
+<p>Imagine fifty applications exposing a hundred operations each. If Bob&rsquo;s looking for a desk, does the model need to know how to generate a payroll report?</p>
+<p>Tool definitions take up space in the model&rsquo;s <strong>context</strong> and similar names make it harder to choose the right operation.</p>
+<p>Before each turn, a <strong>context provider</strong> selects the tools we&rsquo;ll offer the model. We start with the tools enabled for the agent and keep only those <a href="#acting-on-behalf-of-the-user">Bob&rsquo;s roles</a> allow him to use.</p>
+<p>Which of those tools is Bob likely to need? We can learn a great deal from how his colleagues approach the same kind of work.</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="teaching-the-agent-how-we-work">Teaching the agent how we work</h2>
+<p>Bob would tell a new colleague to suggest collection even when the customer hasn&rsquo;t asked about it. Some of this <em>tribal knowledge</em> makes it into a support playbook. Much of it lives in the heads of experienced representatives. It&rsquo;s useful advice even when we can&rsquo;t spell out exactly when to follow it in application logic.</p>
+<p>We can capture that advice in a <strong>skill</strong>, a description of a particular kind of work together with instructions for carrying it out. In the <a href="https://agentskills.io/specification">Agent Skills</a> format, each skill has its own directory containing a file named <code>SKILL.md</code>. Here&rsquo;s <code>investigate-delivery/SKILL.md</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">investigate-delivery</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l">Investigate delayed deliveries, damaged orders, desk alternatives, collection, shipping and warehouse approvals.</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Read Orders_GetOrderDetails and Fulfillment_GetStatus. Look up the ordered product with Inventory_FindAlternatives,
+</span></span><span class="line"><span class="cl">then pass every alternative and its warehouse to Fulfillment_GetDeliveryOptions.
+</span></span><span class="line"><span class="cl">Include collection even if the customer hasn&#39;t asked about it.
+</span></span><span class="line"><span class="cl">Preserve the customer&#39;s stated deadline and finish preferences. Estimates and stock snapshots are not promises.
+</span></span><span class="line"><span class="cl">Do not change anything during an investigation. If an offer is pending, the manager must decide using the work inbox.
+</span></span></code></pre></div><p>At startup we read each skill&rsquo;s name and description. In our implementation, the context provider matches the conversation against skill descriptions and maintains a mapping between skills and the tools they require.</p>
+<p>When Bob mentions a damaged desk, the context provider adds the skill&rsquo;s instructions to the model&rsquo;s context and sets aside room for its four tools. We skip the skill if Bob lacks access to any of them.</p>
+<p>Suppose Bob simply asks:</p>
+<blockquote>
+<p>Emma&rsquo;s desk on ORD-8472 was damaged. What could she get before Monday?</p>
+</blockquote>
+<p>Bob hasn&rsquo;t mentioned collection this time. The instruction to consider it comes from the Customer Support skill. Bob has another piece of advice for his colleague:</p>
+<blockquote>
+<p>I can spend up to an extra €20 on shipping. Anything above that needs a manager&rsquo;s approval.</p>
+</blockquote>
+<p>Should we put that in the skill?</p>
+<p><strong>A useful test for an instruction is to ask what happens if the agent ignores it.</strong></p>
+<p>If the agent forgets to suggest collection, Bob might miss a perfectly good alternative. If it forgets about the €20 allowance, should Bob be able to spend an extra €45 without a manager&rsquo;s approval?</p>
+<p>Skills are a good place for advice on how to do the work. <strong>A skill can describe a business rule, but the bounded context that owns the rule must enforce it.</strong></p>
+<p>Fulfillment applies the €20 allowance for damaged orders whether Bob requests the replacement through the agent or Emma does it herself through the website. <code>GetDeliveryOptions</code> tells us which options require approval. The agent can explain that to Bob without us ever putting €20 in the skill.</p>
+<p>Where do we keep these skills? <code>investigate-delivery</code> describes work spanning Orders, Inventory and Fulfillment. We ship it with the orchestrator. The people who train new Customer Support representatives how to handle Emma&rsquo;s call are well placed to write it.</p>
+<p>Customer&rsquo;s agent might have a skill of its own for investigating promises of compensation. It could describe which correspondence to examine, how to distinguish a suggestion from a commitment and what evidence to include in the findings. That skill lives with Customer&rsquo;s agent. The Customer team can refine it without changing the orchestrator&rsquo;s instructions.</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="anatomy-of-an-orchestrator-agent">Anatomy of an orchestrator agent</h2>
+<p>Let&rsquo;s put the pieces together.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/orchestrator-anatomy.svg" title="Open full-size diagram"><img id="fig6" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/orchestrator-anatomy.svg" alt="The browser calls the Chat API, which loads Bob's session and runs the agent. The context provider uses the registry to select tools. The runtime calls the model and uses the registry to invoke tools through MCP clients." /></a></p>
+<p class="text-center"><small>Figure 6: The orchestrator and its dependencies. Arrows point from the caller to the component it uses. Responses are omitted.</small></p>
+<p>Customer Support won&rsquo;t be the only department using the workbench. Let&rsquo;s keep the agent&rsquo;s general instructions independent of any particular department and supply the specialized knowledge through skills.</p>
+<p>Here&rsquo;s how we assemble the agent at startup:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on applicationStartup:
+</span></span><span class="line"><span class="cl">    registry = discoverTools(mcpClients)
+</span></span><span class="line"><span class="cl">    skills = loadSkills(&#34;skills/&#34;)
+</span></span><span class="line"><span class="cl">    contextProvider = createContextProvider(registry, skills)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    agent = createAgent(
+</span></span><span class="line"><span class="cl">        model = languageModel,
+</span></span><span class="line"><span class="cl">        instructions =
+</span></span><span class="line"><span class="cl">            &#34;Help people investigate questions and carry out their work
+</span></span><span class="line"><span class="cl">             using the available business capabilities.
+</span></span><span class="line"><span class="cl">             Distinguish estimates, accepted requests and completed work.
+</span></span><span class="line"><span class="cl">             Ask for clarification when information is missing.&#34;,
+</span></span><span class="line"><span class="cl">        contextProvider = contextProvider,
+</span></span><span class="line"><span class="cl">        execute = call =&gt; invokeTool(call, registry, toolPolicy))
+</span></span></code></pre></div><p>Follow the two arrows pointing to the tool registry in <a href="#fig6">Figure 6</a>. First, when the Chat API passes Bob&rsquo;s session and question to the runtime, the context provider consults the registry to choose which tools to offer the model based on the context and the caller:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">function provideContext(user, session, message):
+</span></span><span class="line"><span class="cl">    allowed = toolsAvailableTo(user)
+</span></span><span class="line"><span class="cl">    skills = matchSkills(message, session, allowed)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    selected = toolsReferencedBy(skills)
+</span></span><span class="line"><span class="cl">             ∪ recentlyUsedTools(session)
+</span></span><span class="line"><span class="cl">             ∪ relevantTools(message, allowed)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    return {
+</span></span><span class="line"><span class="cl">        tools: selected ∩ allowed,
+</span></span><span class="line"><span class="cl">        instructions: skills.instructions
+</span></span><span class="line"><span class="cl">    }
+</span></span></code></pre></div><p>Why do we keep recently used tools around? Suppose Bob asks <em>What about the black one?</em> Nothing in that question suggests we might need <code>Inventory_FindAlternatives</code> or <code>Fulfillment_GetDeliveryOptions</code>. The conversation history helps us select tools just as it helps the model interpret Bob&rsquo;s question.</p>
+<p>The second arrow shows how the runtime uses the registry to find the MCP client for a proposed call.</p>
+<p><strong>The context provider determines which operations the model sees. The model proposes which ones to call. The agent runtime enforces the rules for invoking them.</strong></p>
+<p>Let&rsquo;s follow Bob&rsquo;s question through the loop:</p>
+<blockquote>
+<p>Emma&rsquo;s desk on ORD-8472 was damaged. What could she get before Monday? Include collection.</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Orders_GetOrderDetails(&#34;ORD-8472&#34;)
+</span></span><span class="line"><span class="cl">    → Customer: CUST-901, product: DESK-OAK-140, status: Damaged
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Fulfillment_GetStatus(&#34;ORD-8472&#34;)
+</span></span><span class="line"><span class="cl">    → Original shipment delivered. No replacement in progress.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Inventory_FindAlternatives(&#34;DESK-OAK-140&#34;)
+</span></span><span class="line"><span class="cl">    → AMS-01 (Amsterdam): DESK-OAK-140, 5 available
+</span></span><span class="line"><span class="cl">      UTR-01 (Utrecht): DESK-BLACK-140, 3 available
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Fulfillment_GetDeliveryOptions(
+</span></span><span class="line"><span class="cl">    orderId = &#34;ORD-8472&#34;,
+</span></span><span class="line"><span class="cl">    alternatives = [
+</span></span><span class="line"><span class="cl">        { product: &#34;DESK-OAK-140&#34;, warehouse: &#34;AMS-01&#34; },
+</span></span><span class="line"><span class="cl">        { product: &#34;DESK-BLACK-140&#34;, warehouse: &#34;UTR-01&#34; }
+</span></span><span class="line"><span class="cl">    ])
+</span></span><span class="line"><span class="cl">    → AMS-01: Saturday delivery, €45 extra, manager&#39;s approval required
+</span></span><span class="line"><span class="cl">      UTR-01: Friday collection, 14:00–18:00, free, no approval required
+</span></span></code></pre></div><p>All four calls happen while the agent answers Bob&rsquo;s single question. Bob can now compare the options in <a href="#fig1">Figure 1</a>.</p>
+<p>Where did <em>before Monday</em> come from? Neither Orders nor Fulfillment knew about Emma&rsquo;s office opening. Bob gave the agent a deadline, and the agent used it to decide which options to show him. So far, that deadline exists only in Bob&rsquo;s conversation.</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="acting-on-behalf-of-the-user">Acting on behalf of the user</h2>
+<p>Emma would like to keep the oak finish. Bob asks:</p>
+<blockquote>
+<p>Request another oak desk for ORD-8472. Emma needs it before Monday. Award her the 100 goodwill points we promised.</p>
+</blockquote>
+<p>With <strong>delegated permissions</strong>, the orchestrator acts on Bob&rsquo;s behalf. Customer can let him award points while Fulfillment still requires a manager to approve the extra €45 for Saturday delivery.</p>
+<p>The orchestrator exchanges Bob&rsquo;s incoming access token for one intended for each application it calls, using a mechanism such as <a href="https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow">Microsoft Entra&rsquo;s On-Behalf-Of flow</a> or <a href="https://auth0.com/docs/secure/call-apis-on-users-behalf/on-behalf-of-token-exchange">Auth0&rsquo;s token exchange</a>.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" title="Open full-size diagram"><img id="fig7" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/on-behalf-of.svg" alt="The orchestrator obtains separate access tokens for Orders and Customer on Bob's behalf." /></a></p>
+<p class="text-center"><small>Figure 7: Calling two systems on behalf of the same user.</small></p>
+<p>The exchange happens only when we&rsquo;re about to call an application, and we can reuse the token until it expires. If Bob&rsquo;s question involves three applications out of twenty, we need three tokens. The runtime attaches them to outgoing MCP requests. The language model never sees them.</p>
+<p>Alice, the fulfillment manager, can review pending shipping expenses. Bob can&rsquo;t. How does the context provider know when to include <code>ListPendingApprovals</code>?</p>
+<p>MCP lets us attach application-specific metadata to a tool definition using <code>_meta</code>. Fulfillment uses it to specify the role required to list pending approvals:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;ListPendingApprovals&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;_meta&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;eshop.nexus/requiredRole&#34;</span><span class="p">:</span> <span class="s2">&#34;Fulfillment.Approve&#34;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>The metadata key is our convention. But where do we look up Alice&rsquo;s roles? With twenty applications, we don&rsquo;t want to obtain twenty access tokens just to find out which tools to offer her.</p>
+<p>Let&rsquo;s assign the roles we need for selecting tools on the orchestrator as well. They arrive in the access token Alice&rsquo;s browser already sends with every request. The context provider compares them with the tools&rsquo; metadata without calling anyone. Alice has <code>Fulfillment.Approve</code>. Bob doesn&rsquo;t.</p>
+<p>The price is duplication. <code>Fulfillment.Approve</code> is now assigned in two places, on the orchestrator and on Fulfillment. Assigning both to the same group of managers in the identity provider helps keep them in sync.</p>
+<p>What if they drift apart anyway? We might hide a tool Bob could have used or offer him one he can&rsquo;t. In either case, Fulfillment validates the token issued for it and checks the required role on every call.</p>
+<p>The orchestrator&rsquo;s check decides which tools to offer. The bounded context&rsquo;s check decides whether Bob may call them.</p>
+<p>Having the right role isn&rsquo;t enough, either. Bob may request replacements, but Orders will still reject one for an order that isn&rsquo;t damaged. <strong>Whoever makes the call, and through whichever interface, protecting the domain invariants remains the responsibility of the bounded context.</strong></p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="confirming-the-users-intent">Confirming the user&rsquo;s intent</h2>
+<p>Bob asked for 100 goodwill points. Suppose the model proposes awarding 1,000. Customer might accept either amount.</p>
+<p><strong>Authorization tells us whether Bob may award points. It doesn&rsquo;t tell us how many he meant to award.</strong></p>
+<p>Remember <code>execute(call)</code> in the agent loop? This is where we can intercept a proposed invocation and show Bob the arguments before we send anything to Customer.</p>
+<img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/confirmation.svg" alt="Bob can check the customer, number of points and order number before confirming the goodwill award." />
+<p>Which calls should Bob have to confirm? MCP defines a set of <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations">tool annotations</a> that describe the effects of an operation. Here&rsquo;s part of the definition Customer publishes:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;AwardGoodwillPoints&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;annotations&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;readOnlyHint&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;destructiveHint&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;idempotentHint&#34;</span><span class="p">:</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Awarding points isn&rsquo;t destructive, but it changes Emma&rsquo;s balance. Our orchestrator requires confirmation whenever <code>readOnlyHint</code> is <code>false</code> or missing. We accept <code>true</code> only from MCP servers whose annotations we trust, such as Customer&rsquo;s.</p>
+<p>If Customer introduces <code>IssueRefund</code> tomorrow without any annotations, Bob will still have to confirm it.</p>
+<p>The MCP server describes what the tool does. The orchestrator decides when to ask for confirmation.</p>
+<p>We ask Bob to confirm the replacement and the award separately. Here&rsquo;s the exchange for the award:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Workbench → Chat API    Award Emma 100 goodwill points for ORD-8472.
+</span></span><span class="line"><span class="cl">Chat API → Workbench    Confirm AwardGoodwillPoints(&#34;CUST-901&#34;, 100, &#34;ORD-8472&#34;)?
+</span></span><span class="line"><span class="cl">                        Request ID: R-42
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Workbench → Chat API    Confirm R-42
+</span></span><span class="line"><span class="cl">Chat API → Customer     AwardGoodwillPoints(&#34;CUST-901&#34;, 100, &#34;ORD-8472&#34;)
+</span></span><span class="line"><span class="cl">Customer → Chat API     Awarded
+</span></span><span class="line"><span class="cl">Chat API → Workbench    Emma has received 100 goodwill points.
+</span></span></code></pre></div><p>The Chat API saves the proposal in Bob&rsquo;s session and ends the HTTP request. When Bob clicks <em>Confirm</em>, the browser sends back only his decision and the request identifier. The runtime consumes the proposal once, rechecks permissions and invokes the tool with the arguments Bob reviewed. The agent loop resumes with the result or Bob&rsquo;s cancellation.</p>
+<p>What if Customer awarded the points but we lost the response? Customer allows one goodwill award per order and uses the order number as an <em>idempotency key</em>. Retrying won&rsquo;t give Emma points twice. If the replacement succeeds but the award fails, we tell Bob exactly that.</p>
+<p>Here&rsquo;s the other proposal Bob sees. Suppose Emma&rsquo;s office opens on Monday, January 11.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">RequestReplacement(
+</span></span><span class="line"><span class="cl">    orderId = &#34;ORD-8472&#34;,
+</span></span><span class="line"><span class="cl">    product = &#34;DESK-OAK-140&#34;,
+</span></span><span class="line"><span class="cl">    requestedDeliveryBy = &#34;2027-01-10&#34;
+</span></span><span class="line"><span class="cl">)
+</span></span></code></pre></div><p>Bob checks the finish and the date and confirms. He&rsquo;s asked us to get Emma an oak desk by Sunday. He hasn&rsquo;t promised her Saturday delivery or authorized the extra €45.</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="when-the-work-outlasts-the-conversation">When the work outlasts the conversation</h2>
+<p>Orders accepts the request. Bob signs out.</p>
+<img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/after-hours.svg" alt="Bob heads home while a warehouse employee sets aside a desk for ORD-8472." />
+<p>Suppose we&rsquo;d told the agent to reserve a desk, arrange shipment if the manager approves the extra cost and release the desk if she declines. Who&rsquo;s going to act on her decision now that Bob&rsquo;s gone home? What if she never replies?</p>
+<p>When Orders accepts the replacement, it records the change to the order and an <code>OrderReadyForFulfillment</code> event in the same local transaction. That&rsquo;s the <a href="/2026/08/29/crossing-boundaries-with-integration-events/">transactional outbox pattern</a>. Once the transaction commits, we can publish the event even if Bob never receives the response.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/handover.svg" title="Open full-size diagram"><img id="fig8" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/handover.svg" alt="Orders commits the replacement and the outgoing event together. Fulfillment arranges a temporary stock hold in Amsterdam and waits for approval of the €45 expense." /></a></p>
+<p class="text-center"><small>Figure 8: The business process continues independently of the conversation.</small></p>
+<p>While Bob was comparing desks, <em>before Monday</em> helped the agent interpret the results. Now the requested delivery date is part of the replacement request. Orders includes it in the event along with the product number and the reason for the replacement. Fulfillment can check stock again and look for a way to get Emma an oak desk by Sunday without ever seeing Bob&rsquo;s chat.</p>
+<p>The event starts a <em>saga</em> in Fulfillment. A <strong>process manager</strong> keeps track of the work for each order and decides what to do next as messages arrive. When Inventory reports that it has set aside a desk, Fulfillment calculates the shipping offer for that hold and Emma&rsquo;s requested delivery date:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">on StockHeld(hold):
+</span></span><span class="line"><span class="cl">    offer = calculateShippingOffer(hold, process.requestedDeliveryBy)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    if offer.extraCost &lt;= shippingAllowanceFor(process.replacementReason):
+</span></span><span class="line"><span class="cl">        confirmHold(hold)
+</span></span><span class="line"><span class="cl">        return
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    process.stage = &#34;AwaitingApproval&#34;
+</span></span><span class="line"><span class="cl">    process.currentOffer = offer
+</span></span><span class="line"><span class="cl">    publish ShippingExpenseApprovalRequested(orderId, offer)
+</span></span><span class="line"><span class="cl">    schedule OfferTimeout(offer.id) at offer.expiresAt
+</span></span></code></pre></div><p>Shipping the desk from Amsterdam costs an extra €45, so Fulfillment needs Alice&rsquo;s approval before it can confirm the hold.</p>
+<p>The process is durable. Fulfillment can restart while Alice is having lunch and pick up where it left off when her decision or the timeout arrives. If Alice approves, Fulfillment asks Inventory to confirm the hold. If she declines or the offer expires, it asks Inventory to release the desk. Fulfillment processes competing replies and timeouts one at a time for each offer. A late approval can&rsquo;t revive an expired offer.</p>
+<p>Releasing the desk doesn&rsquo;t resolve Emma&rsquo;s problem. If Fulfillment can&rsquo;t find another suitable offer, somebody in Customer Support will have to discuss the alternatives with her.</p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="bringing-the-work-to-the-user">Bringing the work to the user</h2>
+<p>Alice opens the workbench. There&rsquo;s a €45 shipping expense waiting for her. She&rsquo;s never participated in Bob&rsquo;s conversation and she might not even have been signed in when Fulfillment requested the approval.</p>
+<h3 id="a-work-inbox">A work inbox</h3>
+<p>We can build Alice&rsquo;s <strong>work inbox</strong> directly from the state the process manager saves. We look for fulfillment processes at the <code>AwaitingApproval</code> stage and return the offers that haven&rsquo;t expired. We don&rsquo;t have to keep a second list of tasks in sync with the saga.</p>
+<p>Let&rsquo;s add a <strong>Work API</strong> to the orchestrator alongside the Chat API. When the browser calls <code>GET /api/work</code>, the Work API calls <code>GET /pending-approvals</code> in Fulfillment on Alice&rsquo;s behalf.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" title="Open full-size diagram"><img id="fig9" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/work-inbox.svg" alt="The Work API calls GET /pending-approvals, which reads the state saved by Fulfillment's process manager. Events from the process manager prompt the workbench to refresh Alice's inbox." /></a></p>
+<p class="text-center"><small>Figure 9: The notification tells the workbench when to refresh the inbox. Fulfillment tells it what needs attention.</small></p>
+<p>When an integration event announces a change to outstanding work, the orchestrator sends the workbench a short notification: <code>WorkChanged</code>. The workbench calls <code>GET /api/work</code> again.</p>
+<p>If an offer arrived and expired while Alice&rsquo;s laptop was asleep, she doesn&rsquo;t need to replay both notifications. A fresh query on reconnect gives her everything she needs.</p>
+<h3 id="two-kinds-of-approval">Two kinds of approval</h3>
+<p>Before authorizing the expense, Alice clicks <em>Investigate</em>. She can ask the agent to look for a cheaper alternative while keeping the original offer in view.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" title="Open full-size diagram"><img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/workbench.svg" alt="Alice compares alternatives alongside the €45 offer and the requested delivery date of Sunday, January 10." /></a></p>
+<p>How did Alice know Emma needed the desk before Monday? She can see the date Bob confirmed right there alongside the offer. A cheaper shipment arriving on Tuesday won&rsquo;t help Emma open her office.</p>
+<p>Remember the instruction <em>Don&rsquo;t change anything during an investigation</em>? Here we can enforce it. Clicking <em>Investigate</em> tells the orchestrator what kind of interaction Alice is starting. We can restrict the agent runtime to read-only operations for the duration of that investigation.</p>
+<p>We&rsquo;ve already asked Bob to confirm a tool invocation. How does that differ from asking Alice to approve a shipping expense?</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Tool confirmation</th>
+					<th>Business approval</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Question</strong></td>
+					<td>May I execute this proposed call?</td>
+					<td>May we spend the extra €45?</td>
+			</tr>
+			<tr>
+					<td><strong>Requested by</strong></td>
+					<td>Agent runtime</td>
+					<td>Fulfillment context</td>
+			</tr>
+			<tr>
+					<td><strong>Answered by</strong></td>
+					<td>Current user</td>
+					<td>Authorized manager</td>
+			</tr>
+			<tr>
+					<td><strong>Pending state</strong></td>
+					<td>Agent session</td>
+					<td>Fulfillment database</td>
+			</tr>
+			<tr>
+					<td><strong>On acceptance</strong></td>
+					<td>Invoke the tool</td>
+					<td>Resume the process</td>
+			</tr>
+	</tbody>
+</table>
+<p>Alice can approve the expense without ever starting a conversation. Here&rsquo;s the part of Fulfillment&rsquo;s HTTP API the Work API uses on her behalf:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET  /pending-approvals
+</span></span><span class="line"><span class="cl">POST /shipping-offers/{offerId}/approve
+</span></span><span class="line"><span class="cl">POST /shipping-offers/{offerId}/decline
+</span></span></code></pre></div><p>Notice how we express business intent here too. Alice approves or declines a shipping expense. She doesn&rsquo;t set the status of a fulfillment record.</p>
+<p>We could use MCP here without a language model. But when Alice clicks <em>Approve €45</em>, we already know which operation to invoke and what arguments to supply. An HTTP client will do.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/two-paths.svg" title="Open full-size diagram"><img id="fig10" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/two-paths.svg" alt="The agent investigates delivery options through MCP. The Work API submits Alice's decision through Fulfillment's HTTP API." /></a></p>
+<p class="text-center"><small>Figure 10: Both paths use Alice's delegated permissions. In this example, only the investigation involves a language model.</small></p>
+<p>Could Alice approve the expense through the agent as well?</p>
+<p>Certainly. Recall the two adapters in <a href="#fig4">Figure 4</a>. Fulfillment could expose <code>ApproveShippingExpense</code> and <code>DeclineShippingExpense</code> as MCP tools alongside <code>ListPendingApprovals</code>.</p>
+<p>Once Alice leaves the read-only investigation, she could ask the agent:</p>
+<blockquote>
+<p>Approve the extra €45 for Emma&rsquo;s desk on ORD-8472.</p>
+</blockquote>
+<p>Whichever interface Alice uses, Fulfillment checks her permission and verifies that the offer is still pending and hasn&rsquo;t expired.</p>
+<p>Suppose the offer expired while Alice was reading the agent&rsquo;s proposed call. She could confirm the call and still have Fulfillment reject the approval.</p>
+<p><strong>The agent runtime handles tool confirmation. Fulfillment handles business approval.</strong></p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="state-and-authority">State and authority</h2>
+<p>Suppose we deleted Bob&rsquo;s chat. Would the €45 offer disappear from Alice&rsquo;s inbox?</p>
+<p>No. Orders has accepted the replacement, Inventory is keeping a temporary hold on the desk and Fulfillment is waiting for Alice&rsquo;s decision. The workbench can rebuild her inbox by asking Fulfillment which offers are still pending.</p>
+<p>Now Alice approves the expense. Orders checked Bob&rsquo;s permissions when he requested the replacement. Fulfillment checks Alice&rsquo;s when she approves it. <strong>Whose authority does Fulfillment use to confirm the hold with Inventory?</strong></p>
+<p>Fulfillment uses its own <strong>service identity</strong>. Neither Bob nor Alice needs permission to reserve stock. Their access tokens may expire long before the business process completes.</p>
+<p><strong>We persist who authorized the work, not their credentials.</strong></p>
+<p>What about Customer&rsquo;s agent? It could use Customer&rsquo;s service identity to investigate what compensation Emma was promised. Or we could give it its own <strong>agent identity</strong> with permission to read correspondence. Service and agent identities are both <em>workload identities</em>. A dedicated service principal would do. <a href="https://learn.microsoft.com/en-us/entra/agent-id/agent-identities">Microsoft Entra ID</a> also offers a specialized service principal for agents. Giving each agent its own identity makes it easier to govern its access and audit its activity across the enterprise.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/identity-and-authority.svg" title="Open full-size diagram"><img id="fig11" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/identity-and-authority.svg" alt="The orchestrator acts on Bob's behalf. Fulfillment confirms the hold under its own authority. Customer's agent can read correspondence using Bob's delegated permissions or its own." /></a></p>
+<p class="text-center"><small>Figure 11: An agent with its own identity can still act on Bob's behalf.</small></p>
+<p>If Customer&rsquo;s agent reads Emma&rsquo;s correspondence, we want the audit log to tell us <strong>which agent accessed it, on whose behalf and under whose authority</strong>. A separate identity also lets us review and revoke the agent&rsquo;s access without affecting the rest of Customer.</p>
+<p>With Bob&rsquo;s delegated permissions, the agent can only read conversations Bob may see. With its own permissions, it might also read internal correspondence. Customer must still decide which findings it can share with Bob.</p>
+<p><strong>Delegating work and delegating authority are two different decisions.</strong></p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="whos-orchestrating-whom">Who&rsquo;s orchestrating whom?</h2>
+<p>We&rsquo;ve used the word <em>orchestration</em> to describe two different parts of our application. Let&rsquo;s put them in the same picture.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/two-orchestrations.svg" title="Open full-size diagram"><img id="fig12" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/two-orchestrations.svg" alt="The agent uses MCP clients. The Work API calls Fulfillment's HTTP API. Orders, Inventory and Fulfillment exchange messages. The orchestrator subscribes to events to refresh the workbench." /></a></p>
+<p class="text-center"><small>Figure 12: Conversational orchestration and durable business process orchestration.</small></p>
+<p>Behind the Chat API, the agent figures out which tools to combine. The Work API already knows how to fill the inbox and submit Alice&rsquo;s decision.</p>
+<p>Now follow <code>RequestReplacement</code> into Orders. The handover happens when Orders commits the replacement together with the outgoing <code>OrderReadyForFulfillment</code> message. The <code>Accepted</code> response tells the orchestrator that this happened. Losing the response wouldn&rsquo;t undo the handover.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Orchestrator agent</th>
+					<th>Process manager</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>What do we remember?</strong></td>
+					<td>Conversation and tool results</td>
+					<td>Process state and outstanding work</td>
+			</tr>
+			<tr>
+					<td><strong>How do we decide what comes next?</strong></td>
+					<td>Language model, instructions and observations</td>
+					<td>Explicit business rules</td>
+			</tr>
+			<tr>
+					<td><strong>What identifies the work?</strong></td>
+					<td>A conversation and its tool calls</td>
+					<td>A process instance and its current step</td>
+			</tr>
+			<tr>
+					<td><strong>What happens when Bob leaves?</strong></td>
+					<td>The interaction can end</td>
+					<td>The process continues</td>
+			</tr>
+	</tbody>
+</table>
+<p>Couldn&rsquo;t we persist the agent&rsquo;s session and resume it when Alice replies? Certainly. But what if she never replies? We could run the agent on a durable execution engine and schedule a timeout. That still leaves us with a modeling question: who owns the shipping allowance and the obligation to release the desk?</p>
+<p>There&rsquo;s a difference between <em>not knowing what will happen next</em> and <em>not knowing what to do about it</em>. We don&rsquo;t know whether Alice will approve the expense. We know exactly what to do in either case.</p>
+<p><strong>Consider an agent when it&rsquo;s easier to describe the goal than to prescribe how to reach it. Model a process manager when the business cares how we coordinate the steps and what happens if one of them never completes.</strong></p>
+<p>We&rsquo;ve seen an agent start a business process when Bob requested a replacement. Could it work the other way around?</p>
+<p>Suppose Fulfillment asks an agent to compare offers from hundreds of carriers and recommend one. The process manager would still check the allowance, arrange the hold and remember when to release it.</p>
+<p>An agent can start a business process, and a process manager can invoke an agent as one of its steps.</p>
+<p><a href="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/spectrum.svg" title="Open full-size diagram"><img id="fig13" src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/spectrum.svg" alt="An agent can invoke a stock query, start a fulfillment process or help a case worker explore alternatives." /></a></p>
+<p class="text-center"><small>Figure 13: A single conversation can take us across the <a href="/2026/12/14/modeling-the-work-between-systems/#processes-cases-and-business-capabilities">spectrum of work</a>.</small></p>
+<p>An agent can be particularly useful for the discretionary work in <em>adaptive case management</em>. We know what we&rsquo;re trying to accomplish for Emma. The next useful action may depend on what she tells us, what we discover and what we&rsquo;ve already tried.</p>
+<p>Does adding an orchestrator mean we&rsquo;ve discovered a fifth bounded context?</p>
+<p>Not necessarily. The orchestrator has a model of conversations, sessions and tool invocations. Whether that model deserves a boundary of its own is a different question from whether we&rsquo;ve discovered a model for Customer Support.</p>
+<p>Suppose Customer Support starts assigning <em>cases</em> and handing them over between shifts. What constitutes a commitment to a customer? When can we close a case? Now we&rsquo;re discovering a language and business decisions of Customer Support&rsquo;s own. That&rsquo;s a good reason to explore another bounded context.</p>
+<p>Bob&rsquo;s conversation can end when he signs out. The case might stay open until Emma has a desk. If she calls again tomorrow, another representative can start a new conversation about the same case.</p>
+<p>The skill helps Bob investigate. The case tells the next representative what we still owe Emma.</p>
+<p>Here&rsquo;s one way to test our boundaries. If the shipping allowance changes from €20 to €50, how many teams have to deploy something before Alice stops seeing new requests for €45? Just one. Fulfillment owns that decision.</p>
+<p><strong>Introducing an agent changes how Bob gets the work done, not who owns the business rules.</strong></p>
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="back-to-the-business">Back to the business</h2>
+<p>We started with Bob copying a product number from one application into another. We&rsquo;ve built an agent that can do that for him.</p>
+<p>But why did Bob have to do it in the first place?</p>
+<p>Suppose Alice checks three dashboards every morning to find out which orders need her attention. We could give her an agent that checks them on her behalf. Or we could ask the people in Fulfillment how they know when an order needs attention. That&rsquo;s how we ended up with a work inbox. We didn&rsquo;t need a language model to build it.</p>
+<p>What if Bob and his colleagues keep asking the agent to compare collection with expedited delivery? Perhaps we&rsquo;ve discovered a missing business capability. Could we offer customers that choice before they have to call us at all?</p>
+<p><strong>An agent can help us discover work we shouldn&rsquo;t have to do.</strong></p>
+<img src="/images/posts/2027-01-01-ddd-anatomy-of-an-orchestrator-agent/one-less-call.svg" alt="Emma books Friday collection herself. Bob's phone is quiet and his queue shows no calls waiting." />
+<div class="back-to-questions"><a href="#questions">↑ Back to questions</a></div>
+<h2 id="try-the-demo">Try the demo</h2>
+<p>Try the <a href="https://github.com/deniskyashif/eshop-nexus">eShop.Nexus reference implementation</a> to get a feel for how it works. You can also give the <a href="https://github.com/deniskyashif/eshop-nexus/blob/main/doc/SPEC.md">spec file</a> to a coding agent and build your own version in the tech stack of your choice.</p>
+<p>I&rsquo;d love to hear <a href="https://github.com/deniskyashif/eshop-nexus/issues">your feedback</a> and learn where and how you&rsquo;re using AI agents to bring systems together.</p>
+
+
+		<section class="social-share">
+    
+    
+    <a href="mailto:?subject=Check out 'Anatomy%20of%20an%20Orchestrator%20Agent' by Denis%20Kyashif&amp;body=https%3a%2f%2fdeniskyashif.com%2f2027%2f01%2f01%2fanatomy-of-an-orchestrator-agent%2f" target="_blank" class="share-btn email" title="Share via Email" aria-label="Share via Email">
+        <i class="fa fa-2x fa-envelope"></i>
+    </a>
+    
+    
+    
+    <a href="//www.linkedin.com/shareArticle?url=https%3a%2f%2fdeniskyashif.com%2f2027%2f01%2f01%2fanatomy-of-an-orchestrator-agent%2f&amp;title=Anatomy%20of%20an%20Orchestrator%20Agent" target="_blank" class="share-btn linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+        <i class="fa fa-2x fa-linkedin"></i>
+    </a>
+    
+    
+    
+    
+    
+    <a href="//reddit.com/submit?url=https%3a%2f%2fdeniskyashif.com%2f2027%2f01%2f01%2fanatomy-of-an-orchestrator-agent%2f&amp;title=Anatomy%20of%20an%20Orchestrator%20Agent" target="_blank" class="share-btn reddit" title="Share on Reddit" aria-label="Share on Reddit">
+        <i class="fa fa-2x fa-reddit-alien"></i>
+    </a>
+    
+    
+    
+    <a href="//news.ycombinator.com/submitlink?u=https%3a%2f%2fdeniskyashif.com%2f2027%2f01%2f01%2fanatomy-of-an-orchestrator-agent%2f&amp;t=Anatomy%20of%20an%20Orchestrator%20Agent" target="_blank" class="share-btn hacker-news" title="Share on Hacker News" aria-label="Share on Hacker News">
+        <i class="fa fa-2x fa-hacker-news"></i>
+    </a>
+    
+    
+    
+    <a href="//lobste.rs/stories/new?url=https%3a%2f%2fdeniskyashif.com%2f2027%2f01%2f01%2fanatomy-of-an-orchestrator-agent%2f&amp;title=Anatomy%20of%20an%20Orchestrator%20Agent" target="_blank" class="share-btn lobsters" title="Share on Lobsters" aria-label="Share on Lobsters">
+        <span class="share-glyph" aria-hidden="true">L</span>
+    </a>
+    
+     
+    
+    <a href="https://bsky.app/intent/compose?text=Anatomy%20of%20an%20Orchestrator%20Agent https%3a%2f%2fdeniskyashif.com%2f2027%2f01%2f01%2fanatomy-of-an-orchestrator-agent%2f" target="_blank" class="share-btn bluesky" title="Share on Bluesky" aria-label="Share on Bluesky">
+        <span class="share-glyph" aria-hidden="true">B</span>
+    </a>
+    
+    
+    
+    
+    
+</section>
+
+
+
+
+
+
+	</div>
+
+	<div class="pagination">
+		<a href="/2026/12/14/modeling-the-work-between-systems/" class="left arrow">&#8592;</a>
+
+		<a href="#" class="top">Top</a>
+	</div>
+	<div class="comments">
+		<script src="https://giscus.app/client.js"
+        data-repo="deniskyashif/blog"
+        data-repo-id="MDEwOlJlcG9zaXRvcnkxNjcwMDY3NzQ="
+        data-category="General"
+        data-category-id="DIC_kwDOCfRSNs4DB_xM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+	</div>
+</main>
+
+
+        <footer>
+	<span>
+		&copy;&nbsp;<time datetime="2027-01-01 10:19:27.729999 &#43;0200 EET m=&#43;0.265423126">2027</time>&nbsp;<a href="/about">Denis Kyashif</a>
+		&middot;&nbsp;<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a>
+	</span>
+    <br/>
+</footer>
+
+    </body>
+</html>

@@ -10,9 +10,51 @@
 		
 		
 		
-			<lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0300</lastBuildDate>
+			<lastBuildDate>Fri, 01 Jan 2027 10:00:00 +0300</lastBuildDate>
 		
 			<atom:link href="https://deniskyashif.com/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Ai-Agents</title>
+				<link>https://deniskyashif.com/tags/ai-agents/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/tags/ai-agents/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Distributed-Systems</title>
+				<link>https://deniskyashif.com/tags/distributed-systems/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/tags/distributed-systems/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Domain-Driven-Design</title>
+				<link>https://deniskyashif.com/tags/domain-driven-design/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/tags/domain-driven-design/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Enterprise-Integration</title>
+				<link>https://deniskyashif.com/tags/enterprise-integration/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/tags/enterprise-integration/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Mcp</title>
+				<link>https://deniskyashif.com/tags/mcp/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/tags/mcp/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Software-Architecture</title>
+				<link>https://deniskyashif.com/tags/software-architecture/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/tags/software-architecture/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Business-Processes</title>
 				<link>https://deniskyashif.com/tags/business-processes/</link>
@@ -21,38 +63,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Domain-Driven-Design</title>
-				<link>https://deniskyashif.com/tags/domain-driven-design/</link>
-				<pubDate>Mon, 14 Dec 2026 08:00:00 +0300</pubDate>
-				<guid>https://deniskyashif.com/tags/domain-driven-design/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Enterprise-Integration</title>
-				<link>https://deniskyashif.com/tags/enterprise-integration/</link>
-				<pubDate>Mon, 14 Dec 2026 08:00:00 +0300</pubDate>
-				<guid>https://deniskyashif.com/tags/enterprise-integration/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Product-Development</title>
 				<link>https://deniskyashif.com/tags/product-development/</link>
 				<pubDate>Mon, 14 Dec 2026 08:00:00 +0300</pubDate>
 				<guid>https://deniskyashif.com/tags/product-development/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Software-Architecture</title>
-				<link>https://deniskyashif.com/tags/software-architecture/</link>
-				<pubDate>Mon, 14 Dec 2026 08:00:00 +0300</pubDate>
-				<guid>https://deniskyashif.com/tags/software-architecture/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Distributed-Systems</title>
-				<link>https://deniskyashif.com/tags/distributed-systems/</link>
-				<pubDate>Sat, 29 Aug 2026 07:00:00 +0300</pubDate>
-				<guid>https://deniskyashif.com/tags/distributed-systems/</guid>
 				<description></description>
 			</item>
 			<item>

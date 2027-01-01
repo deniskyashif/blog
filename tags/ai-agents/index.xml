@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ai-Agents on Denis Kyashif&#39;s Blog</title>
+		<link>https://deniskyashif.com/tags/ai-agents/</link>
+		<description>Recent content in Ai-Agents on Denis Kyashif&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 01 Jan 2027 10:00:00 +0300</lastBuildDate>
+		
+			<atom:link href="https://deniskyashif.com/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Anatomy of an Orchestrator Agent</title>
+				<link>https://deniskyashif.com/2027/01/01/anatomy-of-an-orchestrator-agent/</link>
+				<pubDate>Fri, 01 Jan 2027 10:00:00 +0300</pubDate>
+				<guid>https://deniskyashif.com/2027/01/01/anatomy-of-an-orchestrator-agent/</guid>
+				<description>When users are the integration layer: how an agent can bring our systems together, and where its responsibilities should end.</description>
+			</item>
+	</channel>
+</rss>
