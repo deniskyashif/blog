@@ -68,7 +68,7 @@ main table:has(th:first-child:empty) td:first-child {
 </details>
 </aside>
 
-Over the years, I've worked on quite a few systems integration projects. Even after we'd connected the applications, I kept hearing the same complaint: doing complex work still meant jumping between several applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, the users were the actual integration layer.
+Over the years, I've worked on quite a few systems integration projects. Once the integrations were in place, I still heard the same complaint: doing complex work meant jumping between applications, checking dashboards and, of course, working with spreadsheets. For the cases we hadn't anticipated, the users were the actual integration layer.
 
 People rarely come to work looking forward to spending the day using business software. They have customers to serve and a business to run. Every minute they spend navigating screens and copying information between forms is a minute they could have spent on more productive things. I've come to believe that, **for much of our business software, the less time people spend using it, the better.**
 
